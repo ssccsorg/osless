@@ -1,0 +1,5 @@
+# Timing has to be comparable run to run, so the clock and the tick are fixed.
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_FREERTOS_HZ=1000
+CONFIG_PM_ENABLE=n
+CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM=8
