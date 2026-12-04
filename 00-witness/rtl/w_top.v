@@ -23,7 +23,6 @@ module w_top #(
     output wire       led2
 );
     localparam integer DIV     = (CLK_HZ + (BAUD / 2)) / BAUD;
-    localparam [63:0]  DEPTH64 = {32'd0, DEPTH};
     localparam [31:0]  DEPTH32 = DEPTH;
 
     wire rst = ~rst_n;
@@ -242,7 +241,7 @@ module w_top #(
                         s_base   <= hash_base;
                         s_uptime <= uptime;
                         s_head   <= {{(32-AW){1'b0}}, wptr};
-                        s_len    <= (total_events >= DEPTH64) ? DEPTH32 : total_events[31:0];
+                        s_len    <= (total_events[63:32] != 32'd0 || total_events[31:0] >= DEPTH) ? DEPTH32 : total_events[31:0];
                         s_ordv   <= order_viol;
                         s_balv   <= bal_viol;
                         s_nest   <= nest_open;

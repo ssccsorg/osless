@@ -39,7 +39,6 @@ module w_core #(
     output wire [15:0]         nest_open,
     output wire                ev_pulse
 );
-    localparam [63:0] DEPTH64 = {32'd0, DEPTH};
     localparam [63:0] H0     = 64'hCBF2_9CE4_8422_2325;
     localparam [63:0] GOLDEN = 64'h9E37_79B9_7F4A_7C15;
 
@@ -89,6 +88,7 @@ module w_core #(
     wire [15:0] d16      = (|d64[63:16]) ? 16'hFFFF : d64[15:0];
 
     wire [15:0] budget_sel = dl_budget[rid*16 +: 16];
+    wire        past_window = (total_events[63:32] != 32'd0) || (total_events[31:0] >= DEPTH);
     wire        rid_ok     = ~(|eid[3:2]);
     wire        has_dl     = rid_ok && dl_en[rid];
     wire        dl_bad     = has_dl && !first && ((|d64[63:16]) || (d64[15:0] > budget_sel));
@@ -142,7 +142,7 @@ module w_core #(
                 total_events <= total_events + 64'd1;
                 hash_total   <= h2;
                 // The first eviction at n == DEPTH starts the base chain.
-                if (total_events >= DEPTH64) hash_base <= hb;
+                if (past_window) hash_base <= hb;
                 wptr_r       <= wptr_r + {{(AW-1){1'b0}}, 1'b1};
 
                 if (cnt_sel != 16'hFFFF) counts[eid*16 +: 16] <= cnt_sel + 16'd1;

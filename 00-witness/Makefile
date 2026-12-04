@@ -5,6 +5,9 @@ CC        ?= cc
 
 BUILD := build
 RTL   := rtl/w_top.v rtl/w_core.v rtl/w_ring.v rtl/w_crc32.v rtl/w_uart_tx.v rtl/w_uart_rx.v
+# Absolute paths: older Verilator resolves object deps from the build directory.
+RTL_ABS := $(abspath $(RTL))
+SIM_ABS := $(abspath sim/tb_witness.cpp)
 
 # Simulation runs the link fast: DIV = CLK_HZ / BAUD = 16.
 SIM_DIV  := 16
@@ -13,7 +16,7 @@ SIM_BAUD := 115200
 
 # Board clock for synthesis. Set per carrier board.
 BOARD_CLK := 48000000
-DEVICE    := --25k --package CABGA256 --speed 6
+DEVICE    := --25k --package CABGA256 --speed 6   # nextpnr-ecp5, unused by synth
 
 LINT_FLAGS := -Wall -Wno-fatal -Wno-PINMISSING -Wno-UNUSEDSIGNAL -Wno-DECLFILENAME
 
@@ -28,10 +31,10 @@ $(BUILD)/obj_dir/witness_sim: $(RTL) sim/tb_witness.cpp | $(BUILD)
 	$(VERILATOR) --cc --exe --build -O3 -j 0 $(LINT_FLAGS) \
 		--top-module w_top -GCLK_HZ=$(SIM_CLK) -GBAUD=$(SIM_BAUD) \
 		-CFLAGS "-DTB_DIV=$(SIM_DIV)" \
-		-Mdir $(BUILD)/obj_dir $(RTL) sim/tb_witness.cpp -o witness_sim
+		-Mdir $(BUILD)/obj_dir $(RTL_ABS) $(SIM_ABS) -o witness_sim
 
 lint:
-	$(VERILATOR) --lint-only $(LINT_FLAGS) --top-module w_top $(RTL)
+	$(VERILATOR) --lint-only $(LINT_FLAGS) --top-module w_top $(RTL_ABS)
 
 sim: $(BUILD)/obj_dir/witness_sim
 	./$(BUILD)/obj_dir/witness_sim
@@ -47,10 +50,10 @@ test: $(BUILD)/test_witness $(BUILD)/witness sim
 	./$(BUILD)/witness verify $(BUILD)/capture.bin
 
 $(BUILD)/witness.json: $(RTL) | $(BUILD)
-	$(YOSYS) -q -p "read_verilog $(RTL); synth_ecp5 $(DEVICE) -top w_top -json $(BUILD)/witness.json"
+	$(YOSYS) -q -p "read_verilog $(RTL); synth_ecp5 -top w_top -json $(BUILD)/witness.json"
 
 synth: $(BUILD)/witness.json
-	$(YOSYS) -p "read_verilog $(RTL); synth_ecp5 $(DEVICE) -top w_top -json $(BUILD)/witness.json" 2>&1 | tail -30
+	$(YOSYS) -p "read_verilog $(RTL); synth_ecp5 -top w_top -json $(BUILD)/witness.json" 2>&1 | tail -30
 
 clean:
 	rm -rf $(BUILD)
