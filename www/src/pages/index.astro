@@ -1,286 +1,228 @@
 ---
 import Base from '../layouts/Base.astro';
 
-const title = 'osless.net: Welcome to the limit';
+const title = 'osless.net: the operating system is optional';
 const description =
-  'An open community for bare-metal runtimes, direct state, and reproducible checks without an operating system.';
+  'An open-source community for the idea that the operating system is an optional layer: bare-metal runtimes, direct state, and reproducible checks.';
 ---
 
 <Base title={title} description={description}>
-  <header class="masthead">
-    <div class="masthead__inner shell">
-      <a class="wordmark" href="/" aria-label="osless.net home">osless<span>.net</span></a>
-      <p class="masthead__status" aria-hidden="true">kernel: none</p>
-      <nav class="nav" aria-label="Sections">
-        <a href="#why">Why</a>
-        <a href="#scope">Focus</a>
-        <a href="#start">Start</a>
-      </nav>
-    </div>
+  <header class="site-header">
+    <a class="wordmark" href="/">osless.net</a>
+    <nav aria-label="Sections">
+      <a href="#why">Why</a>
+      <a href="#scope">Focus</a>
+      <a href="#start">Start</a>
+    </nav>
   </header>
 
   <main id="main">
-    <section class="hero shell" aria-labelledby="hero-title">
-      <div class="hero__copy">
-        <p class="eyebrow">osless.net</p>
-        <h1 id="hero-title">Welcome to <span>the limit.<i class="cursor" aria-hidden="true"></i></span></h1>
-        <p class="subline">Code where there is no operating system.</p>
-        <p class="lede">
-          Build bare-metal runtimes, hold state in flash or memory, and check the result against
-          emulators, host runners, and real boards. No kernel, no database, no hidden layer between
-          the code and the machine.
-        </p>
-        <div class="hero__actions">
-          <a class="action action--primary" href="#start">Start here</a>
-          <a class="action" href="#why">Why the limit</a>
-        </div>
-      </div>
-
-      <aside class="machine" aria-label="Example bare-metal memory map">
-        <p class="machine__label">cortex-m / example map</p>
-        <dl>
-          <div><dt>reset</dt><dd>0x0000_0000</dd></div>
-          <div><dt>flash</dt><dd>0x0800_0000</dd></div>
-          <div><dt>ram</dt><dd>0x2000_0000</dd></div>
-          <div><dt>mmio</dt><dd>0x4000_0000</dd></div>
-        </dl>
-        <p class="machine__note">A map is a contract. The code either honors it or faults.</p>
-      </aside>
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">osless.net</p>
+      <h1 id="hero-title">Welcome to the limit.</h1>
+      <p class="subline">Code where there is no operating system.</p>
+      <p class="lede">
+        osless.net is an open-source community for the idea that the operating system is an
+        optional layer. The subject is a movement, not a product: bare-metal runtimes, direct
+        state, and checks that reproduce outside the machine they were written on.
+      </p>
+      <p class="actions">
+        <a href="#start">Start here</a>
+        <a href="#why">Why the limit</a>
+      </p>
     </section>
 
-    <section id="why" class="section shell" aria-labelledby="why-title">
-      <div class="section__head">
-        <p class="kicker">01 / why</p>
-        <h2 id="why-title">Why the limit</h2>
-      </div>
-      <div class="section__body">
-        <p class="lead">
-          An operating system is a negotiation with hardware you did not write. Remove it and the
-          negotiation becomes code: visible, measurable, and yours to verify.
-        </p>
-        <ol class="reasons">
-          <li>
-            <span class="index" aria-hidden="true">01</span>
-            <div>
-              <h3>The abstraction tax ends.</h3>
-              <p>
-                Every syscall, driver, and scheduler is a layer you did not measure. At the limit,
-                the path from an instruction to a device is the path you wrote. Fewer layers mean
-                less code between cause and effect.
-              </p>
-            </div>
-          </li>
-          <li>
-            <span class="index" aria-hidden="true">02</span>
-            <div>
-              <h3>Hidden state gets an address.</h3>
-              <p>
-                Memory maps, flash pages, registers, and timing stop being implementation details.
-                State has a location, a lifetime, and an owner. That makes it inspectable, and it
-                makes it possible to corrupt.
-              </p>
-            </div>
-          </li>
-          <li>
-            <span class="index" aria-hidden="true">03</span>
-            <div>
-              <h3>Recovery is a design decision.</h3>
-              <p>
-                There is no service manager to restart. Reset vectors, watchdogs, fallback images,
-                and power-loss behavior are part of the architecture. They are tested like
-                everything else.
-              </p>
-            </div>
-          </li>
-          <li>
-            <span class="index" aria-hidden="true">04</span>
-            <div>
-              <h3>Verification is the artifact.</h3>
-              <p>
-                A binary that boots once proves little. A repeatable build, a fixed toolchain, a
-                recorded trace, and a reproducible failure are what make a claim about the system.
-              </p>
-            </div>
-          </li>
-        </ol>
-        <p class="counterpoint">
-          <span>Cost</span>The limit is not a virtue by itself. You own the boot sequence, the
-          linker script, the recovery path, and the evidence. That ownership is the work.
-        </p>
-      </div>
+    <section id="why" class="section" aria-labelledby="why-title">
+      <h2 id="why-title">Why the limit</h2>
+      <p class="lead">
+        The operating system is an optional layer, not a law of nature. The question is not
+        whether every OS can be removed, but which workloads become simpler, faster, or more
+        verifiable when it is.
+      </p>
+      <p>
+        This is not a rejection of operating systems. It is a rejection of the assumption that
+        every workload needs one.
+      </p>
+      <p class="example">
+        <strong>Recent representative case.</strong> Qwen booted without Linux. A model running
+        on the machine with no operating system in between. The point is not the demo. The point
+        is the record that lets someone else rebuild it.
+      </p>
+
+      <ol class="reasons">
+        <li>
+          <h3>The abstraction tax ends.</h3>
+          <p>
+            Every syscall, driver, and scheduler is a layer you did not measure. At the limit, the
+            path from an instruction to a device is the path you wrote. Fewer layers mean less
+            code between cause and effect.
+          </p>
+        </li>
+        <li>
+          <h3>Hidden state gets an address.</h3>
+          <p>
+            Memory maps, flash pages, registers, and timing stop being implementation details.
+            State has a location, a lifetime, and an owner. That makes it inspectable, and it
+            makes it possible to corrupt.
+          </p>
+        </li>
+        <li>
+          <h3>Recovery is a design decision.</h3>
+          <p>
+            There is no service manager to restart. Reset vectors, watchdogs, fallback images, and
+            power-loss behavior are part of the architecture. They are tested like everything
+            else.
+          </p>
+        </li>
+        <li>
+          <h3>Verification is the artifact.</h3>
+          <p>
+            A binary that boots once proves little. A repeatable build, a fixed toolchain, a
+            recorded trace, and a reproducible failure are what make a claim about the system.
+          </p>
+        </li>
+      </ol>
+
+      <p class="note">
+        <strong>Cost.</strong> The limit is not a virtue by itself. You own the boot sequence, the
+        linker script, the recovery path, and the evidence. That ownership is the work.
+      </p>
     </section>
 
-    <section id="scope" class="section shell" aria-labelledby="scope-title">
-      <div class="section__head">
-        <p class="kicker">02 / focus</p>
-        <h2 id="scope-title">Focus areas</h2>
-      </div>
-      <div class="section__body">
-        <p class="lead">
-          Four surfaces, one machine. The work crosses them because a boot image, a state format,
-          and a test harness fail together.
-        </p>
-        <ol class="scope">
-          <li>
-            <span class="index" aria-hidden="true">01</span>
-            <div>
-              <h3>Bare-metal execution</h3>
-              <p>
-                Bootloaders, reset vectors, linker scripts, freestanding and no_std runtimes, and
-                firmware that owns the machine from the first instruction.
-              </p>
-              <p class="tags"><span>boot</span><span>vectors</span><span>no_std</span><span>linker</span></p>
-            </div>
-          </li>
-          <li>
-            <span class="index" aria-hidden="true">02</span>
-            <div>
-              <h3>Direct state and storage</h3>
-              <p>
-                Memory-mapped I/O, flash layout, wear, atomic records, and deterministic formats.
-                State lives at an address, not behind a query layer.
-              </p>
-              <p class="tags"><span>flash</span><span>mmio</span><span>records</span><span>power loss</span></p>
-            </div>
-          </li>
-          <li>
-            <span class="index" aria-hidden="true">03</span>
-            <div>
-              <h3>Reproducible checks</h3>
-              <p>
-                QEMU, Renode, host-side harnesses, logic analyzers, and hardware-in-the-loop. Same
-                image, same inputs, same observed state.
-              </p>
-              <p class="tags"><span>qemu</span><span>renode</span><span>hil</span><span>traces</span></p>
-            </div>
-          </li>
-          <li>
-            <span class="index" aria-hidden="true">04</span>
-            <div>
-              <h3>Open record</h3>
-              <p>
-                Design proposals, target manifests, toolchain pins, and the failures that shaped
-                them. The record travels with the artifact.
-              </p>
-              <p class="tags"><span>rfc</span><span>manifest</span><span>pin</span><span>postmortem</span></p>
-            </div>
-          </li>
-        </ol>
-        <p class="scope__note">
-          The work starts small: 8- and 16-bit microcontrollers, Cortex-M, RISC-V, application-class
-          x86-64, and emulated platforms. The target manifest carries the details.
-        </p>
-      </div>
+    <section id="scope" class="section" aria-labelledby="scope-title">
+      <h2 id="scope-title">Focus areas</h2>
+      <p class="lead">
+        Four surfaces, one machine. The work crosses them because a boot image, a state format,
+        and a test harness fail together.
+      </p>
+
+      <ul class="scope">
+        <li>
+          <h3>Bare-metal execution</h3>
+          <p>
+            Bootloaders, reset vectors, linker scripts, freestanding and no_std runtimes, and
+            model or inference runtimes brought up without an OS.
+          </p>
+          <p class="tags">boot, vectors, no_std, linker</p>
+        </li>
+        <li>
+          <h3>Direct state and storage</h3>
+          <p>
+            Memory-mapped I/O, flash layout, wear, atomic records, and deterministic formats.
+            State lives at an address, not behind a query layer.
+          </p>
+          <p class="tags">flash, mmio, records, power loss</p>
+        </li>
+        <li>
+          <h3>Reproducible checks</h3>
+          <p>
+            QEMU, Renode, host-side harnesses, logic analyzers, and hardware-in-the-loop. Same
+            image, same inputs, same observed state.
+          </p>
+          <p class="tags">qemu, renode, hil, traces</p>
+        </li>
+        <li>
+          <h3>Open record</h3>
+          <p>
+            Design proposals, target manifests, toolchain pins, and the failures that shaped them.
+            The record travels with the artifact.
+          </p>
+          <p class="tags">rfc, manifest, pin, postmortem</p>
+        </li>
+      </ul>
+
+      <p class="note">
+        The work starts small: 8- and 16-bit microcontrollers, Cortex-M, RISC-V, application-class
+        x86-64, and emulated platforms. The target manifest carries the details.
+      </p>
     </section>
 
-    <section id="start" class="section shell" aria-labelledby="start-title">
-      <div class="section__head">
-        <p class="kicker">03 / start</p>
-        <h2 id="start-title">Start here</h2>
-      </div>
-      <div class="section__body">
-        <p class="lead">The first useful contribution is a reproducible failure, not a feature.</p>
-        <div class="start__grid">
-          <div>
-            <ol class="steps">
-              <li>
-                <span class="index" aria-hidden="true">01</span>
-                <div>
-                  <h3>Pick a minimal target.</h3>
-                  <p>
-                    Choose a board or emulator with a documented memory map and an observable
-                    reset. A target small enough to hold in one head is a target you can verify.
-                  </p>
-                  <p class="tags"><span>qemu-virt</span><span>cortex-m</span><span>renode</span></p>
-                </div>
-              </li>
-              <li>
-                <span class="index" aria-hidden="true">02</span>
-                <div>
-                  <h3>Make the build repeatable.</h3>
-                  <p>
-                    Pin the toolchain. Record the commit. Hash the image. If two machines do not
-                    produce the same bytes, fix that before writing more code.
-                  </p>
-                  <p class="tags"><span>toolchain</span><span>lockfile</span><span>sha256</span></p>
-                </div>
-              </li>
-              <li>
-                <span class="index" aria-hidden="true">03</span>
-                <div>
-                  <h3>Write the reproduction.</h3>
-                  <p>
-                    An <a href="https://github.com/ssccsorg/osless/issues">issue or RFC</a> names
-                    the target, the toolchain, the commit, the command, the expected state, and the
-                    observed state. Attach the smallest image that shows the difference.
-                  </p>
-                  <p class="tags"><span>target</span><span>command</span><span>expected</span><span>observed</span></p>
-                </div>
-              </li>
-              <li>
-                <span class="index" aria-hidden="true">04</span>
-                <div>
-                  <h3>Contribute a target, a test, or a note.</h3>
-                  <p>
-                    A target manifest, a boot log, a failing vector table, a corrected linker
-                    script, or a paragraph that saves the next person a day.
-                  </p>
-                  <p class="tags"><span>targets</span><span>tests</span><span>docs</span></p>
-                </div>
-              </li>
-            </ol>
+    <section id="start" class="section" aria-labelledby="start-title">
+      <h2 id="start-title">Start here</h2>
+      <p class="lead">The first useful contribution is a reproducible failure, not a feature.</p>
 
-            <p class="template__label">Reproduction record</p>
-            <pre class="template"><code>target:    qemu-riscv64-virt
+      <ol class="steps">
+        <li>
+          <h3>Pick a minimal target.</h3>
+          <p>
+            Choose a board or emulator with a documented memory map and an observable reset. A
+            target small enough to hold in one head is a target you can verify.
+          </p>
+          <p class="tags">qemu-virt, cortex-m, renode</p>
+        </li>
+        <li>
+          <h3>Make the build repeatable.</h3>
+          <p>
+            Pin the toolchain. Record the commit. Hash the image. If two machines do not produce
+            the same bytes, fix that before writing more code.
+          </p>
+          <p class="tags">toolchain, lockfile, sha256</p>
+        </li>
+        <li>
+          <h3>Write the reproduction.</h3>
+          <p>
+            An <a href="https://github.com/ssccsorg/osless/issues">issue or RFC</a> names the
+            target, the toolchain, the commit, the command, the expected state, and the observed
+            state. Attach the smallest image that shows the difference.
+          </p>
+          <p class="tags">target, command, expected, observed</p>
+        </li>
+        <li>
+          <h3>Contribute a target, a test, or a note.</h3>
+          <p>
+            A target manifest, a boot log, a failing vector table, a corrected linker script, or a
+            paragraph that saves the next person a day.
+          </p>
+          <p class="tags">targets, tests, docs</p>
+        </li>
+      </ol>
+
+      <p class="record-label">Reproduction record</p>
+      <pre><code>target:    qemu-riscv64-virt
 toolchain: &lt;compiler and version&gt;
 commit:    &lt;sha&gt;
 command:   make run
 expected:  reset at 0x80000000; uart prints &quot;ok&quot;
 observed:  reset at 0x00000000; no uart output
 image:     sha256:&lt;digest&gt;</code></pre>
-          </div>
 
-          <aside class="check" aria-labelledby="check-title">
-            <p class="kicker">host check / local</p>
-            <h3 id="check-title">What this browser can reach</h3>
-            <p class="check__intro">
-              A presence check for interfaces that matter when a board is attached, an emulator
-              runs in the page, or a trace is inspected. No device permission is requested and
-              nothing leaves this page.
-            </p>
-            <button type="button" class="check__button" id="run-check">Run check</button>
-            <p class="check__summary" id="check-summary" aria-live="polite">No checks run yet.</p>
-            <ul class="check__list" id="check-results" aria-live="polite">
-              <li data-check="wasm"><span>WebAssembly</span><span class="check__state">not checked</span></li>
-              <li data-check="webgl2"><span>WebGL2</span><span class="check__state">not checked</span></li>
-              <li data-check="workers"><span>Web Workers</span><span class="check__state">not checked</span></li>
-              <li data-check="sab"><span>SharedArrayBuffer</span><span class="check__state">not checked</span></li>
-              <li data-check="isolated"><span>Cross-origin isolated</span><span class="check__state">not checked</span></li>
-              <li data-check="serial"><span>Web Serial</span><span class="check__state">not checked</span></li>
-              <li data-check="usb"><span>WebUSB</span><span class="check__state">not checked</span></li>
-              <li data-check="hid"><span>WebHID</span><span class="check__state">not checked</span></li>
-              <li data-check="idb"><span>IndexedDB</span><span class="check__state">not checked</span></li>
-              <li data-check="bigint"><span>BigInt</span><span class="check__state">not checked</span></li>
-              <li data-check="secure"><span>Secure context</span><span class="check__state">not checked</span></li>
-            </ul>
-            <p class="check__note">
-              Serial, USB, and HID also require HTTPS and explicit user permission. A present
-              interface is not a granted one.
-            </p>
-            <noscript>
-              <p class="check__note">The host check needs JavaScript. The rest of the page does not.</p>
-            </noscript>
-          </aside>
-        </div>
-      </div>
+      <section class="check" aria-labelledby="check-title">
+        <h3 id="check-title">Host capability check</h3>
+        <p>
+          A presence check for browser interfaces that matter when a board is attached, an
+          emulator runs in the page, or a trace is inspected. No device permission is requested
+          and nothing leaves this page.
+        </p>
+        <button type="button" id="run-check">Run check</button>
+        <p class="check__summary" id="check-summary" aria-live="polite">No checks run yet.</p>
+        <ul class="check__list" id="check-results" aria-live="polite">
+          <li data-check="wasm"><span>WebAssembly</span><span class="check__state">not checked</span></li>
+          <li data-check="webgl2"><span>WebGL2</span><span class="check__state">not checked</span></li>
+          <li data-check="workers"><span>Web Workers</span><span class="check__state">not checked</span></li>
+          <li data-check="sab"><span>SharedArrayBuffer</span><span class="check__state">not checked</span></li>
+          <li data-check="isolated"><span>Cross-origin isolated</span><span class="check__state">not checked</span></li>
+          <li data-check="serial"><span>Web Serial</span><span class="check__state">not checked</span></li>
+          <li data-check="usb"><span>WebUSB</span><span class="check__state">not checked</span></li>
+          <li data-check="hid"><span>WebHID</span><span class="check__state">not checked</span></li>
+          <li data-check="idb"><span>IndexedDB</span><span class="check__state">not checked</span></li>
+          <li data-check="bigint"><span>BigInt</span><span class="check__state">not checked</span></li>
+          <li data-check="secure"><span>Secure context</span><span class="check__state">not checked</span></li>
+        </ul>
+        <p class="note">
+          Serial, USB, and HID also require HTTPS and explicit user permission. A present
+          interface is not a granted one.
+        </p>
+        <noscript>
+          <p class="note">The host check needs JavaScript. The rest of the page does not.</p>
+        </noscript>
+      </section>
     </section>
   </main>
 
-  <footer class="footer shell">
+  <footer class="site-footer">
     <p>
-      osless.net / open systems without an operating system. Work and RFCs:
+      osless.net. Open systems without an operating system. Work and RFCs:
       <a href="https://github.com/ssccsorg/osless">github.com/ssccsorg/osless</a>.
-      <span class="footer__eof" aria-hidden="true">EOF</span>
     </p>
   </footer>
 
