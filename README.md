@@ -43,5 +43,4 @@ DNS and HTTPS setup: `.github/workflows/cf-setup.yml`, run manually with
 
 ## Contribute
 
-Open a PR. There is no required folder structure. The reproduction record on the
-site is one example, not a format.
+Open a PR. There is no required folder structure.
