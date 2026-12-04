@@ -7,6 +7,14 @@ Branch, open a PR, let the check pass, and merge it yourself. There is no review
 3. Open a PR against `main`. The `check` job runs on every PR.
 4. Merge with squash, or enable auto-merge, once the check is green. The branch is deleted after merge.
 
+After opening the PR, enable auto-merge:
+
+```
+gh pr merge --auto --squash --delete-branch
+```
+
+GitHub merges when the check passes. No approval is required.
+
 Workflow and CODEOWNERS changes need the owner's review. Everything else can self-merge.
 
 Write access is required to merge. If you contribute regularly, ask for it. Until then, open the PR and a maintainer will merge it.
