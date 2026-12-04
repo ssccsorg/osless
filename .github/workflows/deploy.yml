@@ -46,7 +46,7 @@ jobs:
   deploy:
     if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
-    environment: cloudflare-pages
+    environment: ${{ vars.DEPLOY_ENVIRONMENT }}
     defaults:
       run:
         working-directory: www
