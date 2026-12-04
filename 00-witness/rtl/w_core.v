@@ -16,6 +16,7 @@ module w_core #(
 
     input  wire [NRULE-1:0]    dl_en,
     input  wire [NRULE*16-1:0] dl_budget,
+    input  wire [NRULE*16-1:0] warn_budget,
     input  wire [NRULE-1:0]    ord_en,
     input  wire [3:0]          bal_en,
 
@@ -35,6 +36,7 @@ module w_core #(
     output reg  [NRULE*16-1:0] i_min,
     output reg  [NRULE*16-1:0] i_max,
     output reg  [NRULE*16-1:0] i_viol,
+    output reg  [NRULE*16-1:0] i_warn,
     output reg  [63:0]         uptime,
     output wire [15:0]         nest_open,
     output wire                ev_pulse
@@ -92,6 +94,8 @@ module w_core #(
     wire        rid_ok     = ~(|eid[3:2]);
     wire        has_dl     = rid_ok && dl_en[rid];
     wire        dl_bad     = has_dl && !first && ((|d64[63:16]) || (d64[15:0] > budget_sel));
+    wire [15:0] warn_sel   = warn_budget[rid*16 +: 16];
+    wire        warn_bad   = has_dl && !first && ((|d64[63:16]) || (d64[15:0] > warn_sel));
 
     wire        ord_on  = rid_ok && ord_en[rid];
     wire        ord_bad = ord_on && (eid != {2'b00, phase});
@@ -131,6 +135,7 @@ module w_core #(
             i_min         <= {(NRULE*16){1'b1}};
             i_max         <= {(NRULE*16){1'b0}};
             i_viol        <= {(NRULE*16){1'b0}};
+            i_warn        <= {(NRULE*16){1'b0}};
             uptime        <= 64'd0;
             phase         <= 2'd0;
             wptr_r        <= {AW{1'b0}};
@@ -153,6 +158,8 @@ module w_core #(
                         if (d16 > i_max[rid*16 +: 16]) i_max[rid*16 +: 16] <= d16;
                     end
                     if (dl_bad) i_viol[rid*16 +: 16] <= i_viol[rid*16 +: 16] + 16'd1;
+                    if (warn_bad && i_warn[rid*16 +: 16] != 16'hFFFF)
+                        i_warn[rid*16 +: 16] <= i_warn[rid*16 +: 16] + 16'd1;
                 end
 
                 if (dl_bad) deadline_viol <= deadline_viol + 32'd1;
