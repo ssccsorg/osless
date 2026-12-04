@@ -8,10 +8,12 @@ Systems that execute, store state, and verify a run without an operating system.
 
 OSless is a space for developers who build without an operating system. Some are
 here to get one board to boot; some are here to rethink the execution layer.
-Both belong.
+Both belong. Nobody knows yet what will come out of it, and there is no required
+folder structure. We assume you are already an experienced developer. Open a
+pull request.
 
-Start here: https://osless.net/#start
 Open a PR: https://github.com/ssccsorg/osless
+Start here: https://osless.net/#start
 
 
 WHY THE LIMIT
