@@ -126,5 +126,18 @@ observed:  reset at 0x00000000; no uart output
 image:     sha256:<digest>
 
 
+EXAMPLES
+
+A few examples, one line each. Send a link by PR to add yours.
+
+llm.asm: LLM inference and a bare-metal OS in pure x86-64 assembly, zero libc. https://github.com/alesha-pro/llm.asm
+coreboot: firmware initialization and payload handoff. https://github.com/coreboot/coreboot
+U-Boot: bootloader for embedded and application processors. https://github.com/u-boot/u-boot
+MCUboot: secure bootloader and recovery for microcontrollers. https://github.com/mcu-tools/mcuboot
+Embassy: no_std async framework for embedded Rust. https://github.com/embassy-rs/embassy
+Memtest86+: bare-metal memory diagnostics. https://github.com/memtest86plus/memtest86plus
+rust-raspberrypi-OS-tutorials: bare-metal Raspberry Pi tutorials in Rust. https://github.com/rust-embedded/rust-raspberrypi-OS-tutorials
+
+
 OSless. osless.net. Owned by participants via PR:
 https://github.com/ssccsorg/osless

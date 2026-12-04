@@ -255,6 +255,15 @@
         color: var(--muted);
       }
 
+      .examples li {
+        margin-bottom: 10px;
+        color: var(--muted);
+      }
+
+      .examples a {
+        color: var(--link);
+      }
+
       code {
         font-family: var(--mono);
         font-size: 0.92em;
@@ -361,6 +370,7 @@
           <a href="#scope">Focus</a>
           <a href="#contract">Contract</a>
           <a href="#start">Start</a>
+          <a href="#examples">Examples</a>
         </nav>
         <a class="repo-link" href="https://github.com/ssccsorg/osless">GitHub</a>
       </header>
@@ -550,6 +560,22 @@ command:   make run
 expected:  reset at 0x80000000; uart prints "ok"
 observed:  reset at 0x00000000; no uart output
 image:     sha256:&lt;digest&gt;</code></pre>
+        </section>
+
+        <section id="examples" class="section" aria-labelledby="examples-title">
+          <h2 id="examples-title">Examples</h2>
+          <p class="lead">
+            A few examples, one line each. Send a link by PR to add yours.
+          </p>
+          <ul class="examples">
+            <li><a href="https://github.com/alesha-pro/llm.asm">llm.asm</a>: LLM inference and a bare-metal OS in pure x86-64 assembly, zero libc.</li>
+            <li><a href="https://github.com/coreboot/coreboot">coreboot</a>: firmware initialization and payload handoff.</li>
+            <li><a href="https://github.com/u-boot/u-boot">U-Boot</a>: bootloader for embedded and application processors.</li>
+            <li><a href="https://github.com/mcu-tools/mcuboot">MCUboot</a>: secure bootloader and recovery for microcontrollers.</li>
+            <li><a href="https://github.com/embassy-rs/embassy">Embassy</a>: no_std async framework for embedded Rust.</li>
+            <li><a href="https://github.com/memtest86plus/memtest86plus">Memtest86+</a>: bare-metal memory diagnostics.</li>
+            <li><a href="https://github.com/rust-embedded/rust-raspberrypi-OS-tutorials">rust-raspberrypi-OS-tutorials</a>: bare-metal Raspberry Pi tutorials in Rust.</li>
+          </ul>
         </section>
       </main>
 
