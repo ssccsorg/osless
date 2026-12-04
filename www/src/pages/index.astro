@@ -9,12 +9,13 @@ const description =
 <Base title={title} description={description}>
   <header class="site-header">
     <a class="wordmark" href="/">OSless</a>
+    <p class="status" aria-hidden="true">kernel: none</p>
     <nav aria-label="Sections">
       <a href="#why">Why</a>
       <a href="#scope">Focus</a>
       <a href="#contract">Contract</a>
       <a href="#notes">Notes</a>
-      <a href="#start">Join</a>
+      <a href="#start">Start</a>
     </nav>
   </header>
 
@@ -29,12 +30,13 @@ const description =
         bounded and inspectable.
       </p>
       <p class="actions">
-        <a href="#start">Join the work</a>
+        <a href="#start">Start here</a>
         <a href="#why">Why the limit</a>
       </p>
     </section>
 
     <section id="why" class="section" aria-labelledby="why-title">
+      <p class="section-label">01 / why</p>
       <h2 id="why-title">Why the limit</h2>
       <p class="lead">
         Generating instructions is cheap; proving what a machine actually did is the bottleneck.
@@ -74,9 +76,15 @@ const description =
           </p>
         </li>
       </ol>
+
+      <p class="note">
+        The limit is not a virtue by itself. You own the boot sequence, the linker script, the
+        recovery path, and the evidence.
+      </p>
     </section>
 
     <section id="scope" class="section" aria-labelledby="scope-title">
+      <p class="section-label">02 / focus</p>
       <h2 id="scope-title">Focus areas</h2>
       <p class="lead">
         Four technical surfaces connect engineers working without an operating system across shared
@@ -90,6 +98,7 @@ const description =
             Reset vectors, startup stubs, linker scripts, freestanding and no_std binaries, and
             model or inference execution without a host OS.
           </p>
+          <p class="tags">boot, vectors, no_std, linker</p>
         </li>
         <li>
           <h3>Direct state and storage</h3>
@@ -97,6 +106,7 @@ const description =
             MMIO, flash erase and program cycles, wear behavior, atomic state updates, and
             self-contained record formats without an external database engine.
           </p>
+          <p class="tags">flash, mmio, records, power loss</p>
         </li>
         <li>
           <h3>Reproducible verification</h3>
@@ -104,6 +114,7 @@ const description =
             QEMU, Renode, deterministic host harnesses, logic captures, and hardware runs checked
             against identical inputs and recorded state.
           </p>
+          <p class="tags">qemu, renode, hil, traces</p>
         </li>
         <li>
           <h3>Open records and RFCs</h3>
@@ -111,6 +122,7 @@ const description =
             Target manifests, toolchain pins, build scripts, and failure logs published alongside the
             code so another engineer can run the same check.
           </p>
+          <p class="tags">rfc, manifest, pin, postmortem</p>
         </li>
       </ul>
 
@@ -121,6 +133,7 @@ const description =
     </section>
 
     <section id="contract" class="section" aria-labelledby="contract-title">
+      <p class="section-label">03 / contract</p>
       <h2 id="contract-title">Target contract</h2>
       <p class="lead">
         A target is only portable and verifiable when its assumptions are written down in a
@@ -162,12 +175,24 @@ const description =
         </tbody>
       </table>
 
+      <div class="map">
+        <p class="map__label">cortex-m / example map</p>
+        <dl>
+          <div><dt>reset</dt><dd>0x0000_0000</dd></div>
+          <div><dt>flash</dt><dd>0x0800_0000</dd></div>
+          <div><dt>ram</dt><dd>0x2000_0000</dd></div>
+          <div><dt>mmio</dt><dd>0x4000_0000</dd></div>
+        </dl>
+        <p class="map__note">A map is a contract. The code either honors it or faults.</p>
+      </div>
+
       <p class="note">
         Any omitted field leaves an unverified assumption in the build.
       </p>
     </section>
 
     <section id="notes" class="section" aria-labelledby="notes-title">
+      <p class="section-label">04 / notes</p>
       <h2 id="notes-title">Field notes</h2>
 
       <dl class="notes">
@@ -192,7 +217,8 @@ const description =
     </section>
 
     <section id="start" class="section" aria-labelledby="start-title">
-      <h2 id="start-title">How to join the work</h2>
+      <p class="section-label">05 / start</p>
+      <h2 id="start-title">Start here</h2>
       <p class="lead">
         Start with a target whose state you can observe. The first contribution is a reproducible
         failure.
@@ -202,10 +228,12 @@ const description =
         <li>
           <h3>Select a target with observable state.</h3>
           <p>Use hardware or an emulator where reset, memory, and I/O or trace output can be observed.</p>
+          <p class="tags">qemu-virt, cortex-m, renode</p>
         </li>
         <li>
           <h3>Pin the build and hash the output.</h3>
           <p>Record exact toolchain versions, source revisions, build flags, and image digests.</p>
+          <p class="tags">toolchain, lockfile, sha256</p>
         </li>
         <li>
           <h3>Submit a minimal reproduction.</h3>
@@ -214,6 +242,7 @@ const description =
             target, toolchain, commit, command, expected state, observed state, and minimal
             reproducing artifact.
           </p>
+          <p class="tags">target, command, expected, observed</p>
         </li>
         <li>
           <h3>Maintain shared targets and checks.</h3>
@@ -221,6 +250,7 @@ const description =
             Contribute target manifests, startup and linker files, test cases, and failure records
             that other members can run without guessing.
           </p>
+          <p class="tags">targets, tests, docs</p>
         </li>
       </ol>
 
@@ -232,6 +262,37 @@ command:   make run
 expected:  reset at 0x80000000; uart prints &quot;ok&quot;
 observed:  reset at 0x00000000; no uart output
 image:     sha256:&lt;digest&gt;</code></pre>
+
+      <section class="check" aria-labelledby="check-title">
+        <h3 id="check-title">Host capability check</h3>
+        <p>
+          A presence check for browser interfaces that matter when a board is attached, an
+          emulator runs in the page, or a trace is inspected. No device permission is requested
+          and nothing leaves this page.
+        </p>
+        <button type="button" id="run-check">Run check</button>
+        <p class="check__summary" id="check-summary" aria-live="polite">No checks run yet.</p>
+        <ul class="check__list" id="check-results" aria-live="polite">
+          <li data-check="wasm"><span>WebAssembly</span><span class="check__state">not checked</span></li>
+          <li data-check="webgl2"><span>WebGL2</span><span class="check__state">not checked</span></li>
+          <li data-check="workers"><span>Web Workers</span><span class="check__state">not checked</span></li>
+          <li data-check="sab"><span>SharedArrayBuffer</span><span class="check__state">not checked</span></li>
+          <li data-check="isolated"><span>Cross-origin isolated</span><span class="check__state">not checked</span></li>
+          <li data-check="serial"><span>Web Serial</span><span class="check__state">not checked</span></li>
+          <li data-check="usb"><span>WebUSB</span><span class="check__state">not checked</span></li>
+          <li data-check="hid"><span>WebHID</span><span class="check__state">not checked</span></li>
+          <li data-check="idb"><span>IndexedDB</span><span class="check__state">not checked</span></li>
+          <li data-check="bigint"><span>BigInt</span><span class="check__state">not checked</span></li>
+          <li data-check="secure"><span>Secure context</span><span class="check__state">not checked</span></li>
+        </ul>
+        <p class="note">
+          Serial, USB, and HID also require HTTPS and explicit user permission. A present
+          interface is not a granted one.
+        </p>
+        <noscript>
+          <p class="note">The host check needs JavaScript. The rest of the page does not.</p>
+        </noscript>
+      </section>
     </section>
   </main>
 
@@ -241,4 +302,6 @@ image:     sha256:&lt;digest&gt;</code></pre>
       <a href="https://github.com/ssccsorg/osless">repository</a>.
     </p>
   </footer>
+
+  <script is:inline src="/check.js" defer></script>
 </Base>
