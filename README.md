@@ -1,8 +1,8 @@
 # osless
 
-Source for [osless.net](https://osless.net), an open-source technical community
-for systems that run without an operating system. The site covers bare-metal
-runtimes, direct state, and reproducible execution contracts.
+Source for [osless.net](https://osless.net), the home of OSless: an open-source
+technical community for systems that run without an operating system. The site
+covers bare-metal runtimes, direct state, and reproducible execution contracts.
 
 The site is an Astro project under `www/`. Astro is the build step. The shipped
 page is static HTML, CSS, and a small amount of vanilla JavaScript. It loads no

@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#f6f8fa"/>
-  <text x="64" y="104" fill="#5f6368" font-family="Menlo, Consolas, monospace" font-size="24">osless.net</text>
-  <text x="64" y="280" fill="#151515" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="88" font-weight="700" letter-spacing="-3">Welcome to the limit.</text>
-  <text x="64" y="360" fill="#5f6368" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30">No OS is required to execute, store state, or verify a run.</text>
-  <text x="64" y="540" fill="#5f6368" font-family="Menlo, Consolas, monospace" font-size="20">bare metal / direct state / execution contracts</text>
+  <text x="64" y="104" fill="#151515" font-family="Menlo, Consolas, monospace" font-size="24" font-weight="700">OSless</text>
+  <text x="1020" y="104" fill="#5f6368" font-family="Menlo, Consolas, monospace" font-size="20">osless.net</text>
+  <text x="64" y="280" fill="#151515" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="88" font-weight="700" letter-spacing="-3">Systems without an</text>
+  <text x="64" y="380" fill="#151515" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="88" font-weight="700" letter-spacing="-3">operating system.</text>
+  <text x="64" y="480" fill="#5f6368" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="28">Execute, store state, and verify a run without the OS layer.</text>
+  <text x="64" y="570" fill="#5f6368" font-family="Menlo, Consolas, monospace" font-size="20">bare metal / direct state / execution contracts</text>
 </svg>
