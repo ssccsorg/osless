@@ -44,7 +44,8 @@ turns memory, timing, recovery, and verification into explicit contracts.
 
    A pinned toolchain, build command, image digest, execution trace, and
    observed state make a claim checkable. Bring the evidence in whatever form
-   fits the work.
+   fits the work. A record is strongest when it is recomputable from its inputs
+   and its permissions are explicit.
 
 
 FOCUS AREAS
