@@ -1,0 +1,3 @@
+# CI files can reach repository and organization secrets.
+/.github/CODEOWNERS @metasmile
+/.github/workflows/ @metasmile

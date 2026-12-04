@@ -43,5 +43,6 @@ DNS and HTTPS setup: `.github/workflows/cf-setup.yml`, run manually with
 
 ## Contribute
 
-Open a PR from a branch and self-merge once the check passes. There is no
-required folder structure. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Open a PR from a branch and self-merge once the check passes. Workflow changes
+need the owner's review. There is no required folder structure. See
+[CONTRIBUTING.md](CONTRIBUTING.md).
