@@ -10,6 +10,7 @@ const description =
   <header class="masthead">
     <div class="masthead__inner shell">
       <a class="wordmark" href="/" aria-label="osless.net home">osless<span>.net</span></a>
+      <p class="masthead__status" aria-hidden="true">kernel: none</p>
       <nav class="nav" aria-label="Sections">
         <a href="#why">Why</a>
         <a href="#scope">Focus</a>
@@ -22,7 +23,7 @@ const description =
     <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero__copy">
         <p class="eyebrow">osless.net</p>
-        <h1 id="hero-title">Welcome to <span>the limit.</span></h1>
+        <h1 id="hero-title">Welcome to <span>the limit.<i class="cursor" aria-hidden="true"></i></span></h1>
         <p class="subline">Code where there is no operating system.</p>
         <p class="lede">
           Build bare-metal runtimes, hold state in flash or memory, and check the result against
@@ -279,6 +280,7 @@ image:     sha256:&lt;digest&gt;</code></pre>
     <p>
       osless.net / open systems without an operating system. Work and RFCs:
       <a href="https://github.com/ssccsorg/osless">github.com/ssccsorg/osless</a>.
+      <span class="footer__eof" aria-hidden="true">EOF</span>
     </p>
   </footer>
 
