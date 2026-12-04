@@ -6,8 +6,8 @@ Welcome to the limit.
 
 Systems that execute, store state, and verify a run without an operating system.
 
-OSless is a space for developers who build without an operating system. Some are
-here to get one board to boot; some are here to rethink the execution layer.
+OSless is a gathering of developers who build without an operating system. Some
+are here to get one board to boot; some are here to rethink the execution layer.
 Both belong. Nobody knows yet what will come out of it, and there is no required
 folder structure. We assume you are already an experienced developer. Open a
 pull request.
@@ -43,8 +43,8 @@ turns memory, timing, recovery, and verification into explicit contracts.
 4. Claims rest on reproducible artifacts.
 
    A pinned toolchain, build command, image digest, execution trace, and
-   observed state establish what happened. Descriptions without reproducible
-   evidence do not settle a claim.
+   observed state make a claim checkable. Bring the evidence in whatever form
+   fits the work.
 
 
 FOCUS AREAS
@@ -88,8 +88,8 @@ evidence  toolchain version, exact build and run commands, trace, observed state
 
 START HERE
 
-Start with a target whose state you can observe. The first contribution is a
-reproducible failure.
+Start with a target whose state you can observe. A reproducible failure is a
+good place to start.
 
 1. Select a target with observable state.
 
@@ -103,8 +103,7 @@ reproducible failure.
 
 3. Submit a minimal reproduction.
 
-   Open an issue or RFC stating the target, toolchain, commit, command,
-   expected state, observed state, and minimal reproducing artifact.
+   Open an issue or RFC with what you have. The fields below are one example.
    https://github.com/ssccsorg/osless/issues
 
 4. Contribute by PR.
@@ -115,7 +114,7 @@ reproducible failure.
    https://github.com/ssccsorg/osless
 
 
-REPRODUCTION RECORD
+EXAMPLE REPRODUCTION RECORD
 
 target:    qemu-riscv64-virt
 toolchain: <compiler and version>

@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>OSless: Welcome to the limit.</title>
-    <meta name="description" content="OSless is a space for developers building without an operating system. Bare-metal runtimes, direct state, and reproducible execution contracts.">
+    <meta name="description" content="OSless is a gathering of developers building without an operating system. Bare-metal runtimes, direct state, and reproducible execution contracts.">
     <link rel="canonical" href="https://osless.net/">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -15,7 +15,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="OSless">
     <meta property="og:title" content="OSless: Welcome to the limit.">
-    <meta property="og:description" content="OSless is a space for developers building without an operating system. Bare-metal runtimes, direct state, and reproducible execution contracts.">
+    <meta property="og:description" content="OSless is a gathering of developers building without an operating system. Bare-metal runtimes, direct state, and reproducible execution contracts.">
     <meta property="og:url" content="https://osless.net/">
     <meta property="og:image" content="https://osless.net/og.png">
     <meta property="og:image:alt" content="OSless: Welcome to the limit.">
@@ -370,10 +370,10 @@
           <h1 id="hero-title">Welcome to the limit.</h1>
           <p class="subline">Systems that execute, store state, and verify a run without an operating system.</p>
           <p class="lede">
-            OSless is a space for developers who build without an operating system. Some are here to
-            get one board to boot; some are here to rethink the execution layer. Both belong. Nobody
-            knows yet what will come out of it, and there is no required folder structure. We assume
-            you are already an experienced developer. Open a pull request.
+            OSless is a gathering of developers who build without an operating system. Some are here
+            to get one board to boot; some are here to rethink the execution layer. Both belong.
+            Nobody knows yet what will come out of it, and there is no required folder structure. We
+            assume you are already an experienced developer. Open a pull request.
           </p>
           <p class="actions">
             <a href="https://github.com/ssccsorg/osless">Open a PR</a>
@@ -417,8 +417,7 @@
               <h3>Claims rest on reproducible artifacts.</h3>
               <p>
                 A pinned toolchain, build command, image digest, execution trace, and observed state
-                establish what happened. Descriptions without reproducible evidence do not settle a
-                claim.
+                make a claim checkable. Bring the evidence in whatever form fits the work.
               </p>
             </li>
           </ol>
@@ -511,8 +510,8 @@
         <section id="start" class="section" aria-labelledby="start-title">
           <h2 id="start-title">Start here</h2>
           <p class="lead">
-            Start with a target whose state you can observe. The first contribution is a reproducible
-            failure.
+            Start with a target whose state you can observe. A reproducible failure is a good place
+            to start.
           </p>
 
           <ol>
@@ -527,9 +526,8 @@
             <li>
               <h3>Submit a minimal reproduction.</h3>
               <p>
-                Open an <a href="https://github.com/ssccsorg/osless/issues">issue or RFC</a> stating
-                the target, toolchain, commit, command, expected state, observed state, and minimal
-                reproducing artifact.
+                Open an <a href="https://github.com/ssccsorg/osless/issues">issue or RFC</a> with
+                what you have. The fields below are one example.
               </p>
             </li>
             <li>
@@ -543,7 +541,7 @@
             </li>
           </ol>
 
-          <p class="record-label">Reproduction record</p>
+          <p class="record-label">Example reproduction record</p>
           <pre><code>target:    qemu-riscv64-virt
 toolchain: &lt;compiler and version&gt;
 commit:    &lt;sha&gt;
