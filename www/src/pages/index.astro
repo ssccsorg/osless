@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 
-const title = 'OSless: systems without an operating system';
+const title = 'OSless: Welcome to the limit.';
 const description =
   'OSless is the practice of building and verifying systems without an operating system. Bare-metal runtimes, direct state, and reproducible execution contracts.';
 ---
@@ -21,7 +21,7 @@ const description =
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title">OSless</h1>
+      <h1 id="hero-title">Welcome to the limit.</h1>
       <p class="subline">Systems that execute, store state, and verify a run without an operating system.</p>
       <p class="lede">
         In the 2027 AI era, OSless is an open community: engineers who build and verify systems
@@ -263,36 +263,6 @@ expected:  reset at 0x80000000; uart prints &quot;ok&quot;
 observed:  reset at 0x00000000; no uart output
 image:     sha256:&lt;digest&gt;</code></pre>
 
-      <section class="check" aria-labelledby="check-title">
-        <h3 id="check-title">Host capability check</h3>
-        <p>
-          A presence check for browser interfaces that matter when a board is attached, an
-          emulator runs in the page, or a trace is inspected. No device permission is requested
-          and nothing leaves this page.
-        </p>
-        <button type="button" id="run-check">Run check</button>
-        <p class="check__summary" id="check-summary" aria-live="polite">No checks run yet.</p>
-        <ul class="check__list" id="check-results" aria-live="polite">
-          <li data-check="wasm"><span>WebAssembly</span><span class="check__state">not checked</span></li>
-          <li data-check="webgl2"><span>WebGL2</span><span class="check__state">not checked</span></li>
-          <li data-check="workers"><span>Web Workers</span><span class="check__state">not checked</span></li>
-          <li data-check="sab"><span>SharedArrayBuffer</span><span class="check__state">not checked</span></li>
-          <li data-check="isolated"><span>Cross-origin isolated</span><span class="check__state">not checked</span></li>
-          <li data-check="serial"><span>Web Serial</span><span class="check__state">not checked</span></li>
-          <li data-check="usb"><span>WebUSB</span><span class="check__state">not checked</span></li>
-          <li data-check="hid"><span>WebHID</span><span class="check__state">not checked</span></li>
-          <li data-check="idb"><span>IndexedDB</span><span class="check__state">not checked</span></li>
-          <li data-check="bigint"><span>BigInt</span><span class="check__state">not checked</span></li>
-          <li data-check="secure"><span>Secure context</span><span class="check__state">not checked</span></li>
-        </ul>
-        <p class="note">
-          Serial, USB, and HID also require HTTPS and explicit user permission. A present
-          interface is not a granted one.
-        </p>
-        <noscript>
-          <p class="note">The host check needs JavaScript. The rest of the page does not.</p>
-        </noscript>
-      </section>
     </section>
   </main>
 
@@ -303,5 +273,4 @@ image:     sha256:&lt;digest&gt;</code></pre>
     </p>
   </footer>
 
-  <script is:inline src="/check.js" defer></script>
 </Base>
