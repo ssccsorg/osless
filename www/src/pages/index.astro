@@ -3,13 +3,12 @@ import Base from '../layouts/Base.astro';
 
 const title = 'OSless: Welcome to the limit.';
 const description =
-  'OSless is the practice of building and verifying systems without an operating system. Bare-metal runtimes, direct state, and reproducible execution contracts.';
+  'OSless is a space for developers building without an operating system. Bare-metal runtimes, direct state, and reproducible execution contracts.';
 ---
 
 <Base title={title} description={description}>
   <header class="site-header">
     <a class="wordmark" href="/">OSless</a>
-    <p class="status" aria-hidden="true">kernel: none</p>
     <nav aria-label="Sections">
       <a href="#why">Why</a>
       <a href="#scope">Focus</a>
@@ -24,10 +23,8 @@ const description =
       <h1 id="hero-title">Welcome to the limit.</h1>
       <p class="subline">Systems that execute, store state, and verify a run without an operating system.</p>
       <p class="lede">
-        In the 2027 AI era, OSless is an open community: engineers who build and verify systems
-        without an operating system. AI generates code; engineers own the execution boundary, state,
-        and evidence. The work is a ground layer for physical autonomous agents that must remain
-        bounded and inspectable.
+        OSless is a space for developers who build without an operating system. Some are here to get
+        one board to boot; some are here to rethink the execution layer. Both belong.
       </p>
       <p class="actions">
         <a href="#start">Start here</a>
@@ -176,12 +173,11 @@ const description =
       </table>
 
       <div class="map">
-        <p class="map__label">cortex-m / example map</p>
+        <p class="map__label">cortex-m / illustrative map</p>
         <dl>
-          <div><dt>reset</dt><dd>0x0000_0000</dd></div>
           <div><dt>flash</dt><dd>0x0800_0000</dd></div>
-          <div><dt>ram</dt><dd>0x2000_0000</dd></div>
-          <div><dt>mmio</dt><dd>0x4000_0000</dd></div>
+          <div><dt>sram</dt><dd>0x2000_0000</dd></div>
+          <div><dt>periph</dt><dd>0x4000_0000</dd></div>
         </dl>
         <p class="map__note">A map is a contract. The code either honors it or faults.</p>
       </div>
@@ -206,7 +202,8 @@ const description =
         <dd>
           Ivan Verevkin produced a 16 KB macOS arm64 <code>ls</code> binary directly without a
           compiler, linker, or libc. Header layout, relocations, code signing, and kernel syscall
-          numbers had to be constructed explicitly in the output artifact.
+          numbers had to be constructed explicitly in the output artifact.{' '}
+          <a href="https://www.linkedin.com/posts/verevkin_some-people-say-models-will-soon-write-machine-activity-7534388975936045056-MdrZ">Source</a>.
         </dd>
       </dl>
 
@@ -228,12 +225,10 @@ const description =
         <li>
           <h3>Select a target with observable state.</h3>
           <p>Use hardware or an emulator where reset, memory, and I/O or trace output can be observed.</p>
-          <p class="tags">qemu-virt, cortex-m, renode</p>
         </li>
         <li>
           <h3>Pin the build and hash the output.</h3>
           <p>Record exact toolchain versions, source revisions, build flags, and image digests.</p>
-          <p class="tags">toolchain, lockfile, sha256</p>
         </li>
         <li>
           <h3>Submit a minimal reproduction.</h3>
@@ -242,7 +237,6 @@ const description =
             target, toolchain, commit, command, expected state, observed state, and minimal
             reproducing artifact.
           </p>
-          <p class="tags">target, command, expected, observed</p>
         </li>
         <li>
           <h3>Maintain shared targets and checks.</h3>
@@ -250,7 +244,6 @@ const description =
             Contribute target manifests, startup and linker files, test cases, and failure records
             that other members can run without guessing.
           </p>
-          <p class="tags">targets, tests, docs</p>
         </li>
       </ol>
 
@@ -262,7 +255,6 @@ command:   make run
 expected:  reset at 0x80000000; uart prints &quot;ok&quot;
 observed:  reset at 0x00000000; no uart output
 image:     sha256:&lt;digest&gt;</code></pre>
-
     </section>
   </main>
 
@@ -272,5 +264,4 @@ image:     sha256:&lt;digest&gt;</code></pre>
       <a href="https://github.com/ssccsorg/osless">repository</a>.
     </p>
   </footer>
-
 </Base>
