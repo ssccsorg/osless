@@ -87,7 +87,7 @@ struct Report {
     uint32_t head, len, dlv, crc;
     uint16_t ordv, balv, nest;
     uint16_t cnt[16];
-    uint16_t imin[4], imax[4], iviol[4];
+    uint16_t imin[4], imax[4], iviol[4], iwarn[4];
 };
 
 static uint64_t rd64(const uint8_t *p) {
@@ -135,6 +135,7 @@ static void get_report(Report &r) {
         r.imin[i]  = rd16(r.raw + 96 + 8 * i);
         r.imax[i]  = rd16(r.raw + 98 + 8 * i);
         r.iviol[i] = rd16(r.raw + 100 + 8 * i);
+        r.iwarn[i] = rd16(r.raw + 102 + 8 * i);
     }
 }
 
@@ -241,6 +242,15 @@ int main(int argc, char **argv) {
     get_report(r);
     CHECK(r.balv == 1, "bal_viol %u", r.balv);
     CHECK(r.ordv == 1, "order_viol %u", r.ordv);
+
+    // A gap inside the warning band: counted, but not a deadline miss.
+    arm();
+    emit(0, 0, 5); emit(1, 0, 5);
+    tick_n(1500);
+    emit(0, 0, 5); emit(1, 0, 5);
+    get_report(r);
+    CHECK(r.iwarn[1] == 1, "warn count %u", r.iwarn[1]);
+    CHECK(r.iviol[1] == 0, "warn band tripped the budget %u", r.iviol[1]);
 
     // Deadline on id 1 (budget 2000 cycles).
     arm();

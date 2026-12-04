@@ -47,7 +47,8 @@ $(BUILD)/test_witness: host/witness.c host/witness.h tests/test_witness.c | $(BU
 
 test: $(BUILD)/test_witness $(BUILD)/witness sim
 	./$(BUILD)/test_witness
-	./$(BUILD)/witness verify $(BUILD)/capture.bin
+	./$(BUILD)/witness baseline $(BUILD)/capture.bin --out $(BUILD)/capture.json
+	./$(BUILD)/witness verify $(BUILD)/capture.bin --baseline $(BUILD)/capture.json
 
 $(BUILD)/witness.json: $(RTL) | $(BUILD)
 	$(YOSYS) -q -p "read_verilog $(RTL); synth_ecp5 -top w_top -json $(BUILD)/witness.json"

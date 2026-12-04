@@ -8,6 +8,7 @@ module w_top #(
     parameter integer AW     = 10,
     parameter [3:0]   DL_EN  = 4'b1010,
     parameter [63:0]  DL_BUD = {16'd8000, 16'd0, 16'd2000, 16'd0},
+    parameter [63:0]  WARN_BUD = {16'd4800, 16'd0, 16'd1200, 16'd0},
     parameter [3:0]   ORD_EN = 4'b1111,
     parameter [3:0]   BAL_EN = 4'b0011
 ) (
@@ -35,7 +36,7 @@ module w_top #(
     wire [15:0]   order_viol, bal_viol, nest_open;
     wire [31:0]   deadline_viol;
     wire [255:0]  counts;
-    wire [63:0]   i_min, i_max, i_viol;
+    wire [63:0]   i_min, i_max, i_viol, i_warn;
     wire          ev_pulse;
     reg           arm_w;
     reg  [AW-1:0] d_addr;
@@ -43,12 +44,13 @@ module w_top #(
     w_core #(.NID(16), .NRULE(4), .DEPTH(DEPTH), .AW(AW)) core (
         .clk(clk), .rst(rst), .arm(arm_w),
         .ev_strobe(ev_strobe), .ev_id(ev_id), .ev_tag(ev_tag),
-        .dl_en(DL_EN), .dl_budget(DL_BUD), .ord_en(ORD_EN), .bal_en(BAL_EN),
+        .dl_en(DL_EN), .dl_budget(DL_BUD), .warn_budget(WARN_BUD),
+        .ord_en(ORD_EN), .bal_en(BAL_EN),
         .ring_we(ring_we), .ring_wa(ring_wa), .ring_wd(ring_wd),
         .wptr(wptr), .evict_rec(ring_evict),
         .total_events(total_events), .hash_total(hash_total), .hash_base(hash_base),
         .order_viol(order_viol), .bal_viol(bal_viol), .deadline_viol(deadline_viol),
-        .counts(counts), .i_min(i_min), .i_max(i_max), .i_viol(i_viol),
+        .counts(counts), .i_min(i_min), .i_max(i_max), .i_viol(i_viol), .i_warn(i_warn),
         .uptime(uptime), .nest_open(nest_open), .ev_pulse(ev_pulse)
     );
 
@@ -60,7 +62,7 @@ module w_top #(
 
     // ---- report snapshot ----------------------------------------------
     reg [63:0] s_total, s_hash, s_base, s_uptime;
-    reg [63:0] s_imin, s_imax, s_iviol;
+    reg [63:0] s_imin, s_imax, s_iviol, s_iwarn;
     reg [31:0] s_head, s_len, s_dlv, s_crc;
     reg [15:0] s_ordv, s_balv, s_nest;
     reg [255:0] s_cnt;
@@ -80,13 +82,13 @@ module w_top #(
             5'd9:  rword = s_cnt[127:64];
             5'd10: rword = s_cnt[191:128];
             5'd11: rword = s_cnt[255:192];
-            5'd12: rword = {16'h0, s_iviol[15:0],  s_imax[15:0],  s_imin[15:0]};
-            5'd13: rword = {16'h0, s_iviol[31:16], s_imax[31:16], s_imin[31:16]};
-            5'd14: rword = {16'h0, s_iviol[47:32], s_imax[47:32], s_imin[47:32]};
-            5'd15: rword = {16'h0, s_iviol[63:48], s_imax[63:48], s_imin[63:48]};
+            5'd12: rword = {s_iwarn[15:0],  s_iviol[15:0],  s_imax[15:0],  s_imin[15:0]};
+            5'd13: rword = {s_iwarn[31:16], s_iviol[31:16], s_imax[31:16], s_imin[31:16]};
+            5'd14: rword = {s_iwarn[47:32], s_iviol[47:32], s_imax[47:32], s_imin[47:32]};
+            5'd15: rword = {s_iwarn[63:48], s_iviol[63:48], s_imax[63:48], s_imin[63:48]};
             5'd16: rword = DL_BUD;
             5'd17: rword = {40'h0, {4'h0, ORD_EN}, {4'h0, BAL_EN}, {4'h0, DL_EN}};
-            5'd18: rword = 64'h0;
+            5'd18: rword = WARN_BUD;
             5'd19: rword = {32'h0, s_crc};
             default: rword = 64'h0;
             endcase
@@ -218,6 +220,7 @@ module w_top #(
             s_imin   <= 64'd0;
             s_imax   <= 64'd0;
             s_iviol  <= 64'd0;
+            s_iwarn  <= 64'd0;
             s_head   <= 32'd0;
             s_len    <= 32'd0;
             s_dlv    <= 32'd0;
@@ -250,6 +253,7 @@ module w_top #(
                         s_imin   <= i_min;
                         s_imax   <= i_max;
                         s_iviol  <= i_viol;
+                        s_iwarn  <= i_warn;
                         idx      <= 8'd0;
                         crc_r    <= 32'hFFFF_FFFF;
                         state    <= T_PRE;

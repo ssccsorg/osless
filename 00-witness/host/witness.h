@@ -16,7 +16,7 @@ struct w_report {
     uint32_t head, len, dlv, crc;
     uint16_t ordv, balv, nest;
     uint16_t cnt[16];
-    uint16_t imin[4], imax[4], iviol[4];
+    uint16_t imin[4], imax[4], iviol[4], iwarn[4], wbud[4];
 };
 
 struct w_record { uint64_t cyc; uint8_t id, flags, tag; };
@@ -31,5 +31,14 @@ int w_parse_record(const uint8_t *b, struct w_record *r);
 /* Returns 0 when every contract holds and the commitment replays. */
 int w_verify(const struct w_report *r, const struct w_record *recs, size_t n,
              char *why, size_t why_len);
+
+/* A baseline is the run shape without timestamps or the chain: the fields a
+   scenario must reproduce. The reader accepts the subset this tool writes. */
+int w_base_write(const struct w_report *r, const char *path);
+int w_base_read(const char *path, struct w_report *r);
+
+/* Hard contracts are exact. Distribution fields allow the stated tolerance. */
+int w_compare(const struct w_report *run, const struct w_report *base, double tol,
+              char *why, size_t why_len);
 
 #endif
