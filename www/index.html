@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>OSless: Welcome to the limit.</title>
-    <meta name="description" content="OSless is a gathering of developers building without an operating system. Bare-metal runtimes, direct state, and reproducible execution contracts.">
+    <meta name="description" content="OSless is a gathering of developers building without an operating system. Bare-metal code, direct hardware, and raw execution.">
     <link rel="canonical" href="https://osless.net/">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -15,7 +15,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="OSless">
     <meta property="og:title" content="OSless: Welcome to the limit.">
-    <meta property="og:description" content="OSless is a gathering of developers building without an operating system. Bare-metal runtimes, direct state, and reproducible execution contracts.">
+    <meta property="og:description" content="OSless is a gathering of developers building without an operating system. Bare-metal code, direct hardware, and raw execution.">
     <meta property="og:url" content="https://osless.net/">
     <meta property="og:image" content="https://osless.net/og.png">
     <meta property="og:image:alt" content="OSless: Welcome to the limit.">
@@ -146,7 +146,23 @@
 
       .hero {
         padding: 64px 0 52px;
-        border-bottom: 1px solid var(--line);
+      }
+
+      .hero-figure {
+        margin: 0 0 16px;
+      }
+
+      .hero-figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .hero-figure figcaption {
+        margin-top: 8px;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 12px;
       }
 
       h1,
@@ -255,12 +271,12 @@
         color: var(--muted);
       }
 
-      .examples li {
+      .fellows li {
         margin-bottom: 10px;
         color: var(--muted);
       }
 
-      .examples a {
+      .fellows a {
         color: var(--link);
       }
 
@@ -368,9 +384,9 @@
         <nav class="site-nav" aria-label="Sections">
           <a href="#why">Why</a>
           <a href="#scope">Focus</a>
-          <a href="#contract">Contract</a>
+          <a href="#contract">Target</a>
           <a href="#start">Start</a>
-          <a href="#examples">Examples</a>
+          <a href="#fellows">Fellows</a>
         </nav>
         <a class="repo-link" href="https://github.com/ssccsorg/osless">GitHub</a>
       </header>
@@ -378,57 +394,59 @@
       <main id="main">
         <section class="hero" aria-labelledby="hero-title">
           <h1 id="hero-title">Welcome to the limit.</h1>
-          <p class="subline">Systems that execute, store state, and verify a run without an operating system.</p>
+          <p class="subline">Building, booting, and running code without an operating system.</p>
           <p class="lede">
-            OSless is a gathering of developers who build without an operating system. Some are here
-            to get one board to boot; some are here to rethink the execution layer. Both belong.
-            Nobody knows yet what will come out of it, and there is no required folder structure. We
-            assume you are already an experienced developer.
+              OSless is a gathering of developers building without a host OS. Full AI or pure hand-coded assembly—only physical and electrical behavior on hardware or emulators proves what ran. No fixed folder structure or roadmap yet; whatever comes of it is welcome. 
           </p>
+          <figure class="hero-figure">
+            <img src="./nw.jpeg" alt="Illustration of rangers with drawn swords in a snowy forest.">
+            <figcaption>
+              &copy; Tomasz Jedruszek, Fantasy Flight Games
+            </figcaption>
+          </figure>
+          Night's Watch without the fantasy: no OS beneath your feet, only bare metal, serial silence, and a linker script fighting back.
           <p class="actions">
+              
             <a href="https://github.com/ssccsorg/osless">Open a PR</a>
             <a href="#start">Start here</a>
           </p>
         </section>
 
         <section id="why" class="section" aria-labelledby="why-title">
-          <h2 id="why-title">Why the limit</h2>
+          <h2 id="why-title">Why build without an OS</h2>
           <p class="lead">
-            Generating instructions is cheap; proving what a machine actually did is the bottleneck.
-            When an operating system, runtime daemon, or database sits in the path, execution depends
-            on layers you did not write or audit. Removing the OS turns memory, timing, recovery, and
-            verification into explicit contracts.
+            An operating system brings scheduling, abstractions, and background machinery you did not
+            ask for or write. Stepping past it leaves the cold edge to people who want memory
+            layout, hardware access, and execution flow in their own hands.
           </p>
 
           <ol>
             <li>
-              <h3>AI generates code; engineers own the boundary.</h3>
+              <h3>No hidden layers between code and machine.</h3>
               <p>
-                Model output without hardware contracts, memory bounds, and reproducible checks
-                cannot be trusted on physical machines. We use AI to generate code while keeping
-                authority and verification in engineering hands.
+                Syscalls, background daemons, and implicit abstractions obscure what is actually
+                running. Without an OS, the execution path is the one you put in place.
               </p>
             </li>
             <li>
-              <h3>State is bound to addresses and media.</h3>
+              <h3>Memory and hardware are addressed directly.</h3>
               <p>
-                Registers, SRAM, flash sectors, and blocks have explicit addresses, lifetimes, and
-                write limits. Nothing hides behind an implicit cache or background service.
+                Sections, stacks, registers, MMIO, and flash behave on their own terms. You place
+                code and state where they belong instead of negotiating with a kernel.
               </p>
             </li>
             <li>
-              <h3>Failure and recovery are defined up front.</h3>
+              <h3>Startup, interrupts, and faults are explicit.</h3>
               <p>
-                Reset vectors, watchdogs, brownouts, power loss, and fallback images are built and
-                tested as part of the system rather than left to an external layer.
+                Reset entry, stack setup, traps, timers, and failure paths are part of the binary
+                itself, not outsourced to a general-purpose runtime.
               </p>
             </li>
             <li>
-              <h3>Claims rest on reproducible artifacts.</h3>
+              <h3>Generated code meets real constraints.</h3>
               <p>
-                A pinned toolchain, build command, image digest, execution trace, and observed state
-                make a claim checkable. Bring the evidence in whatever form fits the work. A record is
-                strongest when it is recomputable from its inputs and its permissions are explicit.
+                LLMs can draft routines fast, but hardware and emulators do not care about plausible
+                text. Running on a target or simulator tells you what actually works.
               </p>
             </li>
           </ol>
@@ -437,47 +455,46 @@
         <section id="scope" class="section" aria-labelledby="scope-title">
           <h2 id="scope-title">Focus areas</h2>
           <p class="lead">
-            Four technical surfaces connect engineers working without an operating system across
-            shared targets and checks.
+            Early areas where developers holding the line without an operating system naturally
+            overlap.
           </p>
 
           <ul>
             <li>
-              <h3>Bare-metal execution</h3>
+              <h3>Boot and bare-metal execution</h3>
               <p>
-                Reset vectors, startup stubs, linker scripts, freestanding and <code>no_std</code>
-                binaries, and model or inference execution without a host OS.
+                Reset vectors, assembly or C/Rust startup, linker scripts, freestanding and
+                <code>no_std</code> binaries, and running code straight on silicon or emulators.
               </p>
             </li>
             <li>
-              <h3>Direct state and storage</h3>
+              <h3>Hardware and direct state</h3>
               <p>
-                MMIO, flash erase and program cycles, wear behavior, atomic state updates, and
-                self-contained record formats without an external database engine.
+                MMIO registers, UART/GPIO/timers, flash and block storage, and keeping state
+                without pulling in a full OS or database stack.
               </p>
             </li>
             <li>
-              <h3>Reproducible verification</h3>
+              <h3>Emulators, probes, and notes</h3>
               <p>
-                QEMU, Renode, deterministic host harnesses, logic captures, and hardware runs checked
-                against identical inputs and recorded state.
+                QEMU, Renode, logic analyzers, serial logs, and short notes on what booted, what
+                hung, and why.
               </p>
             </li>
             <li>
-              <h3>Open records and RFCs</h3>
+              <h3>Minimal setups and snippets</h3>
               <p>
-                Target manifests, toolchain pins, build scripts, and failure logs published alongside
-                the code so another engineer can run the same check.
+                Small target descriptions, build commands, linker fragments, and reproducible
+                failures shared so others can run the same thing.
               </p>
             </li>
           </ul>
         </section>
 
         <section id="contract" class="section" aria-labelledby="contract-title">
-          <h2 id="contract-title">Target contract</h2>
+          <h2 id="contract-title">Target notes</h2>
           <p class="lead">
-            A target is only portable and verifiable when its assumptions are written down in a
-            machine-readable manifest.
+            When sharing a board or emulator setup, a few basic details save everyone guesswork.
           </p>
 
           <div class="table-scroll">
@@ -485,33 +502,33 @@
               <thead>
                 <tr>
                   <th scope="col">Field</th>
-                  <th scope="col">Required content</th>
+                  <th scope="col">What helps others run it</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
+                  <td>target</td>
+                  <td>board name, MCU/CPU, or emulator machine</td>
+                </tr>
+                <tr>
                   <td>entry</td>
-                  <td>reset vector, initial stack, CPU privilege or execution mode</td>
+                  <td>reset address, initial stack, execution mode</td>
                 </tr>
                 <tr>
                   <td>memory</td>
-                  <td>regions, access permissions, load and link addresses, aliases</td>
+                  <td>ROM/RAM/flash layout, load and link addresses</td>
                 </tr>
                 <tr>
-                  <td>devices</td>
-                  <td>MMIO ranges, interrupt lines, clock and timing assumptions</td>
+                  <td>peripherals</td>
+                  <td>UART/console, clocks, interrupts, MMIO bases used</td>
                 </tr>
                 <tr>
-                  <td>image</td>
-                  <td>binary format, load address, cryptographic digest</td>
+                  <td>build</td>
+                  <td>compiler/toolchain version, flags, exact run command</td>
                 </tr>
                 <tr>
-                  <td>recovery</td>
-                  <td>watchdog behavior, fallback image rules, power-loss handling</td>
-                </tr>
-                <tr>
-                  <td>evidence</td>
-                  <td>toolchain version, exact build and run commands, trace, observed state</td>
+                  <td>behavior</td>
+                  <td>what happens on boot or failure, expected vs. observed</td>
                 </tr>
               </tbody>
             </table>
@@ -521,50 +538,50 @@
         <section id="start" class="section" aria-labelledby="start-title">
           <h2 id="start-title">Start here</h2>
           <p class="lead">
-            Start with a target whose state you can observe. A reproducible failure is a good place
-            to start.
+            Pick a small target you can run or observe—real hardware, QEMU, or Renode all work.
           </p>
 
           <ol>
             <li>
-              <h3>Select a target with observable state.</h3>
-              <p>Use hardware or an emulator where reset, memory, and I/O or trace output can be observed.</p>
+              <h3>Get a minimal target running or failing cleanly.</h3>
+              <p>A blinking LED, a line on UART, a trap handler, or a clean hang is enough to start.</p>
             </li>
             <li>
-              <h3>Pin the build and hash the output.</h3>
-              <p>Record exact toolchain versions, source revisions, build flags, and image digests.</p>
+              <h3>Write down how to build and run it.</h3>
+              <p>Keep the toolchain version, source commit, and exact command in one place.</p>
             </li>
             <li>
-              <h3>Submit a minimal reproduction.</h3>
+              <h3>Share a note, issue, or RFC.</h3>
               <p>
-                Open an <a href="https://github.com/ssccsorg/osless/issues">issue or RFC</a> with
-                what you have.
+                Open an <a href="https://github.com/ssccsorg/osless/issues">issue or discussion</a>
+                with what you tried and what you saw.
               </p>
             </li>
             <li>
-              <h3>Contribute by PR.</h3>
+              <h3>Send a PR.</h3>
               <p>
-                This site belongs to its participants. Send a pull request to
+                This space is shaped by people who show up. Send a pull request to
                 <a href="https://github.com/ssccsorg/osless">github.com/ssccsorg/osless</a> with
-                target manifests, startup and linker files, test cases, failure records, or edits to
-                this page itself.
+                notes, target setups, small examples, or edits to this page.
               </p>
             </li>
           </ol>
 
-          <p class="record-label">Example reproduction record</p>
+          <p class="record-label">Example run note</p>
           <pre><code>target:    qemu-riscv64-virt
-toolchain: &lt;compiler and version&gt;
+toolchain: riscv64-unknown-elf-gcc 14.2.0
 commit:    &lt;sha&gt;
 command:   make run
-expected:  reset at 0x80000000; uart prints "ok"
-observed:  reset at 0x00000000; no uart output
-image:     sha256:&lt;digest&gt;</code></pre>
+expected:  jumps to 0x80000000 and prints "ok" on uart0
+observed:  jumps to 0x80000000; hangs before uart init</code></pre>
         </section>
 
-        <section id="examples" class="section" aria-labelledby="examples-title">
-          <h2 id="examples-title">Examples</h2>
-          <ul class="examples">
+        <section id="fellows" class="section" aria-labelledby="fellows-title">
+          <h2 id="fellows-title">Fellows</h2>
+          <p class="lead">
+            Projects and builders already working close to the metal without waiting for a full OS.
+          </p>
+          <ul class="fellows">
             <li><a href="https://github.com/alesha-pro/llm.asm">llm.asm</a>: LLM inference and a bare-metal OS in pure x86-64 assembly, zero libc.</li>
             <li><a href="https://github.com/coreboot/coreboot">coreboot</a>: firmware initialization and payload handoff.</li>
             <li><a href="https://github.com/u-boot/u-boot">U-Boot</a>: bootloader for embedded and application processors.</li>
@@ -578,7 +595,7 @@ image:     sha256:&lt;digest&gt;</code></pre>
 
       <footer class="site-footer">
         <p>
-          OSless. osless.net. <a href="/manifest.txt">Plain text</a>. Owned by participants via PR:
+          OSless. osless.net. <a href="/manifest.txt">Plain text</a>. Shaped by participants via PR:
           <a href="https://github.com/ssccsorg/osless">github.com/ssccsorg/osless</a>.
         </p>
       </footer>
