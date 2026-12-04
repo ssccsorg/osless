@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 
 const title = 'osless.net: systems without an operating system';
 const description =
-  'Bare-metal runtimes, direct state, and reproducible execution contracts. A technical community for systems that run without an operating system.';
+  'Technical community connecting engineers who build and verify systems without an operating system in the 2027 AI era.';
 ---
 
 <Base title={title} description={description}>
@@ -14,7 +14,7 @@ const description =
       <a href="#scope">Focus</a>
       <a href="#contract">Contract</a>
       <a href="#notes">Notes</a>
-      <a href="#start">Start</a>
+      <a href="#start">Join</a>
     </nav>
   </header>
 
@@ -22,14 +22,15 @@ const description =
     <section class="hero" aria-labelledby="hero-title">
       <p class="eyebrow">osless.net</p>
       <h1 id="hero-title">Welcome to the limit.</h1>
-      <p class="subline">Code where there is no operating system.</p>
+      <p class="subline">No OS is required to execute, store state, or verify a run.</p>
       <p class="lede">
-        An open-source technical community for systems that run without an operating system. The
-        work covers bare-metal runtimes, direct state, and reproducible execution contracts. The
-        operating system is an optional layer.
+        In the 2027 AI era, osless.net connects engineers who build and verify systems without an
+        operating system. We use AI to generate code while keeping the execution boundary, state,
+        and evidence auditable. The work is a ground layer for physical autonomous agents that must
+        remain bounded and inspectable.
       </p>
       <p class="actions">
-        <a href="#start">Start here</a>
+        <a href="#start">Join the work</a>
         <a href="#why">Why the limit</a>
       </p>
     </section>
@@ -37,91 +38,94 @@ const description =
     <section id="why" class="section" aria-labelledby="why-title">
       <h2 id="why-title">Why the limit</h2>
       <p class="lead">
-        The operating system is an optional layer. The cost of generating code is falling. The
-        bottleneck shifts to verification. Removing the OS makes the execution contract explicit:
-        memory, timing, recovery, and verification stop being implementation details.
+        Generating instructions is cheap; proving what a machine actually did is the bottleneck.
+        When an operating system, runtime daemon, or database sits in the path, execution depends on
+        layers you did not write or audit. Removing the OS forces memory, timing, recovery, and
+        verification into explicit contracts.
       </p>
 
       <ol class="reasons">
         <li>
-          <h3>The abstraction tax ends.</h3>
+          <h3>AI generates code; engineers own the boundary.</h3>
           <p>
-            Syscalls, drivers, and schedulers are layers you did not measure. At the limit, the
-            path from instruction to device is code you wrote.
+            Model output without hardware contracts, memory bounds, and reproducible checks cannot be
+            trusted on physical machines. We use AI to generate code while keeping authority and
+            verification in engineering hands.
           </p>
         </li>
         <li>
-          <h3>State gets an address.</h3>
+          <h3>State is bound to addresses and media.</h3>
           <p>
-            Memory maps, flash pages, registers, and timing have a location, a lifetime, and an
-            owner.
+            Registers, SRAM, flash sectors, and blocks have explicit addresses, lifetimes, and write
+            limits. Nothing hides behind an implicit cache or background service.
           </p>
         </li>
         <li>
-          <h3>Recovery is architecture.</h3>
+          <h3>Failure and recovery are defined up front.</h3>
           <p>
-            Reset vectors, watchdogs, fallback images, and power-loss behavior are part of the
-            design and are tested.
+            Reset vectors, watchdogs, brownouts, power loss, and fallback images are built and
+            tested as part of the system rather than left to an external layer.
           </p>
         </li>
         <li>
-          <h3>Verification is the artifact.</h3>
+          <h3>Claims rest on reproducible artifacts.</h3>
           <p>
-            A repeatable build, fixed toolchain, image hash, trace, and failure record are the
-            claim.
+            A pinned toolchain, build command, image digest, execution trace, and observed state
+            establish what happened. Descriptions without reproducible evidence do not settle a claim.
           </p>
         </li>
       </ol>
-
-      <p class="note">
-        The limit is not a virtue by itself. You own the boot sequence, the linker script, the
-        recovery path, and the evidence.
-      </p>
     </section>
 
     <section id="scope" class="section" aria-labelledby="scope-title">
       <h2 id="scope-title">Focus areas</h2>
       <p class="lead">
-        Four surfaces, one machine. A boot image, a state format, and a test harness fail together.
+        Four technical surfaces connect engineers working without an operating system across shared
+        targets and checks.
       </p>
 
       <ul class="scope">
         <li>
           <h3>Bare-metal execution</h3>
           <p>
-            Bootloaders, reset vectors, linker scripts, freestanding and no_std runtimes, and model
-            or inference runtimes brought up without an OS.
+            Reset vectors, startup stubs, linker scripts, freestanding and no_std binaries, and
+            model or inference execution without a host OS.
           </p>
         </li>
         <li>
           <h3>Direct state and storage</h3>
           <p>
-            MMIO, flash layout, wear, atomic records, deterministic formats. State has an address.
+            MMIO, flash erase and program cycles, wear behavior, atomic state updates, and
+            self-contained record formats without an external database engine.
           </p>
         </li>
         <li>
-          <h3>Reproducible checks</h3>
+          <h3>Reproducible verification</h3>
           <p>
-            QEMU, Renode, host harnesses, logic analyzers, hardware-in-the-loop. Same image, same
-            inputs, observed state.
+            QEMU, Renode, deterministic host harnesses, logic captures, and hardware runs checked
+            against identical inputs and recorded state.
           </p>
         </li>
         <li>
-          <h3>Open record</h3>
-          <p>RFCs, target manifests, toolchain pins, failure logs. The record ships with the artifact.</p>
+          <h3>Open records and RFCs</h3>
+          <p>
+            Target manifests, toolchain pins, build scripts, and failure logs published alongside the
+            code so another engineer can run the same check.
+          </p>
         </li>
       </ul>
 
       <p class="note">
-        Targets range from 8- and 16-bit MCUs to Cortex-M, RISC-V, application-class x86-64, and
-        emulated platforms. The target contract carries the details.
+        Supported targets span 8- and 16-bit microcontrollers, Cortex-M, RISC-V, x86-64, and
+        emulators where memory maps and execution states are observable.
       </p>
     </section>
 
     <section id="contract" class="section" aria-labelledby="contract-title">
       <h2 id="contract-title">Target contract</h2>
       <p class="lead">
-        A target is a machine-readable contract. The manifest states what the code can assume.
+        A target is only portable and verifiable when its assumptions are written down in a
+        machine-readable manifest.
       </p>
 
       <table>
@@ -134,34 +138,33 @@ const description =
         <tbody>
           <tr>
             <td>entry</td>
-            <td>reset vector, initial stack, CPU mode</td>
+            <td>reset vector, initial stack, CPU privilege or execution mode</td>
           </tr>
           <tr>
             <td>memory</td>
-            <td>regions, permissions, load addresses, aliases</td>
+            <td>regions, access permissions, load and link addresses, aliases</td>
           </tr>
           <tr>
             <td>devices</td>
-            <td>MMIO ranges, interrupts, timing assumptions</td>
+            <td>MMIO ranges, interrupt lines, clock and timing assumptions</td>
           </tr>
           <tr>
             <td>image</td>
-            <td>format, load address, hash</td>
+            <td>binary format, load address, cryptographic digest</td>
           </tr>
           <tr>
             <td>recovery</td>
-            <td>watchdog, fallback image, power-loss behavior</td>
+            <td>watchdog behavior, fallback image rules, power-loss handling</td>
           </tr>
           <tr>
             <td>evidence</td>
-            <td>toolchain, command, trace, observed state</td>
+            <td>toolchain version, exact build and run commands, trace, observed state</td>
           </tr>
         </tbody>
       </table>
 
       <p class="note">
-        An unknown field is a missing contract. A reproducibility claim waits until every field is
-        filled.
+        Any omitted field leaves an unverified assumption in the build.
       </p>
     </section>
 
@@ -171,51 +174,54 @@ const description =
       <dl class="notes">
         <dt>Qwen without Linux</dt>
         <dd>
-          Qwen booted without Linux. A model runtime on the machine, with no OS in between. The
-          execution contract and the run record are the interesting part.
+          Model inference executed directly on hardware without a Linux kernel in the loop. The
+          technical stake is whether memory layout, execution steps, and run outputs remain
+          inspectable without OS mediation.
         </dd>
         <dt>16 KB Mach-O without a toolchain</dt>
         <dd>
-          Ivan Verevkin generated a macOS arm64 <code>ls</code> with no compiler, linker, or libc.
-          Relocation, page signatures, and private syscall numbers were the hard parts. The
-          toolchain's bookkeeping moved into the artifact.
+          Ivan Verevkin produced a 16 KB macOS arm64 <code>ls</code> binary directly without a
+          compiler, linker, or libc. Header layout, relocations, code signing, and kernel syscall
+          numbers had to be constructed explicitly in the output artifact.
           <a href="https://www.linkedin.com/posts/verevkin_some-people-say-models-will-soon-write-machine-activity-7534388975936045056-MdrZ">Source</a>.
         </dd>
       </dl>
 
       <p class="note">
-        The useful question is the execution contract: stable addressing, hardware state, and
-        verification. Linux's stable syscalls show that the OS boundary can be a contract. The
-        contract for machine-generated code is the open design problem.
+        As code generation automates more instruction emission, the boundary contract, state layout,
+        and verification artifact become the core engineering work.
       </p>
     </section>
 
     <section id="start" class="section" aria-labelledby="start-title">
-      <h2 id="start-title">Start here</h2>
-      <p class="lead">The first useful contribution is a reproducible failure.</p>
+      <h2 id="start-title">How to join the work</h2>
+      <p class="lead">
+        Start with a target whose state you can observe. The first contribution is a reproducible
+        failure.
+      </p>
 
       <ol class="steps">
         <li>
-          <h3>Pick a minimal target.</h3>
-          <p>Use a board or emulator with a documented memory map and an observable reset.</p>
+          <h3>Select a target with observable state.</h3>
+          <p>Use hardware or an emulator where reset, memory, and I/O or trace output can be observed.</p>
         </li>
         <li>
-          <h3>Make the build repeatable.</h3>
-          <p>Pin the toolchain, record the commit, hash the image.</p>
+          <h3>Pin the build and hash the output.</h3>
+          <p>Record exact toolchain versions, source revisions, build flags, and image digests.</p>
         </li>
         <li>
-          <h3>Write the reproduction.</h3>
+          <h3>Submit a minimal reproduction.</h3>
           <p>
-            An <a href="https://github.com/ssccsorg/osless/issues">issue or RFC</a> names the
-            target, toolchain, commit, command, expected state, and observed state. Attach the
-            smallest image that shows the difference.
+            Open an <a href="https://github.com/ssccsorg/osless/issues">issue or RFC</a> stating the
+            target, toolchain, commit, command, expected state, observed state, and minimal
+            reproducing artifact.
           </p>
         </li>
         <li>
-          <h3>Contribute a target, a test, or a note.</h3>
+          <h3>Maintain shared targets and checks.</h3>
           <p>
-            A manifest, boot log, failing vector table, corrected linker script, or a paragraph
-            that saves the next person a day.
+            Contribute target manifests, startup and linker files, test cases, and failure records
+            that other members can run without guessing.
           </p>
         </li>
       </ol>
@@ -228,37 +234,6 @@ command:   make run
 expected:  reset at 0x80000000; uart prints &quot;ok&quot;
 observed:  reset at 0x00000000; no uart output
 image:     sha256:&lt;digest&gt;</code></pre>
-
-      <section class="check" aria-labelledby="check-title">
-        <h3 id="check-title">Host capability check</h3>
-        <p>
-          A presence check for browser interfaces that matter when a board is attached, an
-          emulator runs in the page, or a trace is inspected. No device permission is requested
-          and nothing leaves this page.
-        </p>
-        <button type="button" id="run-check">Run check</button>
-        <p class="check__summary" id="check-summary" aria-live="polite">No checks run yet.</p>
-        <ul class="check__list" id="check-results" aria-live="polite">
-          <li data-check="wasm"><span>WebAssembly</span><span class="check__state">not checked</span></li>
-          <li data-check="webgl2"><span>WebGL2</span><span class="check__state">not checked</span></li>
-          <li data-check="workers"><span>Web Workers</span><span class="check__state">not checked</span></li>
-          <li data-check="sab"><span>SharedArrayBuffer</span><span class="check__state">not checked</span></li>
-          <li data-check="isolated"><span>Cross-origin isolated</span><span class="check__state">not checked</span></li>
-          <li data-check="serial"><span>Web Serial</span><span class="check__state">not checked</span></li>
-          <li data-check="usb"><span>WebUSB</span><span class="check__state">not checked</span></li>
-          <li data-check="hid"><span>WebHID</span><span class="check__state">not checked</span></li>
-          <li data-check="idb"><span>IndexedDB</span><span class="check__state">not checked</span></li>
-          <li data-check="bigint"><span>BigInt</span><span class="check__state">not checked</span></li>
-          <li data-check="secure"><span>Secure context</span><span class="check__state">not checked</span></li>
-        </ul>
-        <p class="note">
-          Serial, USB, and HID also require HTTPS and explicit user permission. A present
-          interface is not a granted one.
-        </p>
-        <noscript>
-          <p class="note">The host check needs JavaScript. The rest of the page does not.</p>
-        </noscript>
-      </section>
     </section>
   </main>
 
@@ -268,68 +243,4 @@ image:     sha256:&lt;digest&gt;</code></pre>
       <a href="https://github.com/ssccsorg/osless">repository</a>.
     </p>
   </footer>
-
-  <script>
-    const checks = [
-      { id: 'wasm', run: () => typeof WebAssembly === 'object' },
-      {
-        id: 'webgl2',
-        run: () => {
-          const canvas = document.createElement('canvas');
-          return Boolean(canvas.getContext && canvas.getContext('webgl2'));
-        },
-      },
-      { id: 'workers', run: () => typeof Worker === 'function' },
-      { id: 'sab', run: () => typeof SharedArrayBuffer === 'function' },
-      { id: 'isolated', run: () => globalThis.crossOriginIsolated === true },
-      { id: 'serial', run: () => 'serial' in navigator },
-      { id: 'usb', run: () => 'usb' in navigator },
-      { id: 'hid', run: () => 'hid' in navigator },
-      { id: 'idb', run: () => 'indexedDB' in globalThis },
-      { id: 'bigint', run: () => typeof BigInt === 'function' },
-      { id: 'secure', run: () => globalThis.isSecureContext === true },
-    ];
-
-    const button = document.getElementById('run-check');
-    const summary = document.getElementById('check-summary');
-    const rows = new Map(
-      Array.from(document.querySelectorAll('[data-check]')).map((row) => [
-        row.getAttribute('data-check'),
-        row,
-      ]),
-    );
-
-    function setResult(id: string, available: boolean) {
-      const row = rows.get(id);
-      if (!row) return;
-      const state = row.querySelector('.check__state');
-      if (!state) return;
-      row.setAttribute('data-status', available ? 'ok' : 'no');
-      state.textContent = available ? 'available' : 'unavailable';
-    }
-
-    function runChecks() {
-      let available = 0;
-      for (const check of checks) {
-        let result = false;
-        try {
-          result = check.run() === true;
-        } catch {
-          result = false;
-        }
-        setResult(check.id, result);
-        if (result) available += 1;
-      }
-      if (summary) {
-        summary.textContent = `${available} of ${checks.length} interfaces available.`;
-      }
-      if (button) {
-        button.textContent = 'Check again';
-      }
-    }
-
-    if (button) {
-      button.addEventListener('click', runChecks);
-    }
-  </script>
 </Base>
