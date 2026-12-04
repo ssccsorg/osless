@@ -1,0 +1,12 @@
+# Contributing
+
+Branch, open a PR, let the check pass, and merge it yourself. There is no review gate.
+
+1. Create a branch. Do not push to `main`.
+2. Make the change. Edit `www/index.html` and `www/manifest.txt` together.
+3. Open a PR against `main`. The `check` job runs on every PR.
+4. Merge with squash, or enable auto-merge, once the check is green. The branch is deleted after merge.
+
+Write access is required to merge. If you contribute regularly, ask for it. Until then, open the PR and a maintainer will merge it.
+
+There is no required folder structure. Keep the site dependency-free: no scripts, no build step, no external assets. The CSP sets `script-src 'none'`.
