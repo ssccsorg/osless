@@ -34,14 +34,16 @@ and is stored at 152.
 | 48 | 4 | deadline misses |
 | 56 | 8 | observer cycles since arm |
 | 64 | 32 | event count per id, 16 fields of 2 bytes |
-| 96 | 32 | per phase minimum, maximum, violations, zero, 8 bytes each |
+| 96 | 32 | per phase minimum, maximum, budget misses, warning hits, 8 bytes each |
 | 128 | 8 | phase budgets, 4 fields of 2 bytes |
 | 136 | 8 | enables, byte 0 deadline, 1 balance, 2 order |
-| 144 | 8 | zero |
+| 144 | 8 | warning threshold per phase, 4 fields of 2 bytes |
 | 152 | 4 | CRC32 |
 | 156 | 4 | zero |
 
-A phase with no measured interval reports minimum `0xFFFF` and maximum 0.
+A phase with no measured interval reports minimum `0xFFFF` and maximum 0. The
+warning threshold is below the budget and is what turns "still inside the
+deadline but the tail moved" into a number the gate can compare.
 
 ## Dump
 

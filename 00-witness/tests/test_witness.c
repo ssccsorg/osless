@@ -110,6 +110,32 @@ int main(void) {
     v = p; v.dlv = 9;
     CHECK(w_verify(&v, recs, 4, why, sizeof why) != 0, "deadline miss accepted");
 
+    struct w_report base = p;
+    base.imax[0] = 40; base.imax[1] = 80;
+    base.iwarn[0] = 0; base.iwarn[1] = 0;
+    CHECK(w_base_write(&base, "/tmp/w_base.json") == 0, "baseline write");
+
+    struct w_report rd;
+    CHECK(w_base_read("/tmp/w_base.json", &rd) == 0, "baseline read");
+    CHECK(rd.total == base.total && rd.imax[1] == 80 && rd.cnt[3] == 1, "roundtrip");
+    CHECK(w_compare(&base, &rd, 0.10, why, sizeof why) == 0, "self compare: %s", why);
+
+    struct w_report reg = base;
+    reg.imax[0] = 60;
+    CHECK(w_compare(&reg, &rd, 0.10, why, sizeof why) != 0, "max regression accepted");
+
+    reg = base; reg.iwarn[1] = 5;
+    CHECK(w_compare(&reg, &rd, 0.10, why, sizeof why) != 0, "warn regression accepted");
+
+    reg = base; reg.cnt[2] = 2;
+    CHECK(w_compare(&reg, &rd, 0.10, why, sizeof why) != 0, "count change accepted");
+
+    reg = base; reg.total = 5;
+    CHECK(w_compare(&reg, &rd, 0.10, why, sizeof why) != 0, "total change accepted");
+
+    reg = base; reg.dlv = 1;
+    CHECK(w_compare(&reg, &rd, 0.10, why, sizeof why) != 0, "contract accepted");
+
     printf("%s\n", fails ? "FAILED" : "PASS");
     return fails ? 1 : 0;
 }

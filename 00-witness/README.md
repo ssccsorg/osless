@@ -21,7 +21,8 @@ For a run started by `arm`, and over a 1024 record window:
 - phase order against a four state cyclic contract
 - enter and exit pairing for four critical section groups, including a section
   left open at the end of the run
-- a cycle budget per phase, counted in the same clock as the timestamps
+- a cycle budget per phase, counted in the same clock as the timestamps, plus a
+tighter warning threshold whose crossings are counted separately
 - the record window replays from the reported chain base to the reported chain
   head
 
@@ -85,14 +86,56 @@ Synthesis of the observer on `synth_ecp5`, LFE5U-25F, Yosys 0.65:
 
 | Cells | Count |
 |---|---:|
-| TRELLIS_FF | 3226 |
-| LUT4 | 3644 |
+| TRELLIS_FF | 3354 |
+| LUT4 | 3846 |
 | CCU2C | 389 |
 | DP16KD | 10 |
 
-That is about 15 percent of the logic and 18 percent of the block RAM of a 25k
+That is about 16 percent of the logic and 18 percent of the block RAM of a 25k
 device. The 128 bit report and the 1024 deep window dominate; the arithmetic is
 small.
+
+## The gate
+
+`witness baseline` records the shape of a passing run: event counts, per phase
+maximum, warning hits, and budget misses. Timestamps and the chain are left out
+because they differ every run. `witness verify --baseline` then compares a new
+run against it.
+
+- event counts must match exactly, so a loop that ran fewer iterations fails
+- order, balance, open section, and budget misses must be zero, with no tolerance
+- per phase maximum and warning hits may move by the stated tolerance, 10 percent by default
+
+The exit code is 0 or 1, which is the whole interface a CI step needs.
+
+```
+make -C 00-witness test
+./00-witness/build/witness baseline /dev/ttyUSB0 --out timing.json
+./00-witness/build/witness verify /dev/ttyUSB0 --baseline timing.json
+```
+
+`make test` runs that loop against the captured bench bytes, so the gate itself
+is exercised on every run.
+
+## What the numbers cannot say
+
+Three claims get made about instruments of this kind. Two survive.
+
+Observation is bounded, not free. A marker is one store to a GPIO register and a
+few cycles of settle time, and the loop it measures includes that cost. It is
+constant, so two builds are comparable, but an absolute budget has to be stated
+with the markers on, or both builds measured with them off.
+
+The window is total, not omniscient. Every edge the pins produce is recorded,
+and the chain proves the record was not truncated or reordered on the way out.
+An event that never reaches a pin is outside the record, and so is a pair of
+edges closer than the synchroniser can resolve. The claim is no blind spot in
+the declared event stream, which is narrower than every failure mode.
+
+A gate does not need a percentile. Budget misses and warning hits are counted
+exactly in fabric, so a run either crossed a threshold or it did not. A P99.9
+figure would need a histogram, and it would estimate with bucket edges what the
+counters already state exactly.
 
 ## Bring-up
 
