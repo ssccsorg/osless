@@ -1,0 +1,112 @@
+name: Cloudflare setup
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: Apply the DNS and custom domain changes
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    env:
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CF_API_TOKEN: ${{ secrets.CF_DNS_TOKEN || secrets.CF_PAGES_DEPLOY }}
+      ZONE_NAME: osless.net
+      PAGES_PROJECT: osless-www
+      PAGES_TARGET: osless-www.pages.dev
+    steps:
+      - name: Ensure the custom domain
+        run: |
+          set -euo pipefail
+
+          if [ -z "${CF_API_TOKEN:-}" ]; then
+            echo "::error::No Cloudflare API token is available."
+            exit 1
+          fi
+          if [ -z "${CF_ACCOUNT_ID:-}" ]; then
+            echo "::error::CF_ACCOUNT_ID is not set."
+            exit 1
+          fi
+
+          api() {
+            curl -sS -H "Authorization: Bearer $CF_API_TOKEN" -H "Content-Type: application/json" "$@"
+          }
+
+          zone_json="$(api "https://api.cloudflare.com/client/v4/zones?name=$ZONE_NAME")"
+          if [ "$(printf '%s' "$zone_json" | jq -r '.success')" != "true" ]; then
+            printf '%s\n' "$zone_json" | jq .
+            echo "::error::The token cannot read the $ZONE_NAME zone. Add a CF_DNS_TOKEN secret with Zone.DNS Edit."
+            exit 1
+          fi
+
+          zone_id="$(printf '%s' "$zone_json" | jq -r '.result[0].id')"
+          if [ -z "$zone_id" ] || [ "$zone_id" = "null" ]; then
+            echo "::error::Zone $ZONE_NAME was not found in account $CF_ACCOUNT_ID."
+            exit 1
+          fi
+          echo "zone: $ZONE_NAME ($zone_id)"
+
+          records_json="$(api "https://api.cloudflare.com/client/v4/zones/$zone_id/dns_records?name=$ZONE_NAME&per_page=100")"
+          if [ "$(printf '%s' "$records_json" | jq -r '.success')" != "true" ]; then
+            printf '%s\n' "$records_json" | jq .
+            echo "::error::The token cannot read DNS records. Add a CF_DNS_TOKEN secret with Zone.DNS Edit."
+            exit 1
+          fi
+
+          echo "current records:"
+          printf '%s' "$records_json" | jq -r '.result[] | "  \(.type) \(.name) \(.content) proxied=\(.proxied)"'
+
+          target_ok="$(printf '%s' "$records_json" | jq -r --arg target "$PAGES_TARGET" '[.result[] | select(.type == "CNAME" and .content == $target and .proxied == true)] | length')"
+          stale_ids="$(printf '%s' "$records_json" | jq -r '.result[] | select(.type == "A" or .type == "AAAA" or .type == "CNAME") | .id')"
+
+          if [ "$target_ok" -gt 0 ]; then
+            echo "cname: already points to $PAGES_TARGET"
+          else
+            echo "cname: missing or incorrect"
+            if [ "${INPUT_APPLY:-false}" != "true" ]; then
+              echo "dry run: set apply=true to replace the apex records"
+              printf '%s\n' "$stale_ids" | sed 's/^/  delete /'
+              printf '  create CNAME %s -> %s proxied=true\n' "$ZONE_NAME" "$PAGES_TARGET"
+            else
+              while IFS= read -r record_id; do
+                if [ -n "$record_id" ]; then
+                  result="$(api -X DELETE "https://api.cloudflare.com/client/v4/zones/$zone_id/dns_records/$record_id")"
+                  echo "delete $record_id: $(printf '%s' "$result" | jq -r '.success')"
+                fi
+              done <<< "$stale_ids"
+
+              body="$(jq -n --arg name "$ZONE_NAME" --arg content "$PAGES_TARGET" '{type:"CNAME",name:$name,content:$content,proxied:true,ttl:1}')"
+              result="$(api -X POST "https://api.cloudflare.com/client/v4/zones/$zone_id/dns_records" --data "$body")"
+              printf '%s\n' "$result" | jq .
+              if [ "$(printf '%s' "$result" | jq -r '.success')" != "true" ]; then
+                echo "::error::The token could not create the CNAME record."
+                exit 1
+              fi
+            fi
+          fi
+
+          domains_json="$(api "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/pages/projects/$PAGES_PROJECT/domains")"
+          if [ "$(printf '%s' "$domains_json" | jq -r '.success')" != "true" ]; then
+            printf '%s\n' "$domains_json" | jq .
+            echo "::error::The token cannot read the Pages project domains."
+            exit 1
+          fi
+
+          if [ "$(printf '%s' "$domains_json" | jq -r --arg name "$ZONE_NAME" '[.result[] | select(.name == $name)] | length')" -eq 0 ]; then
+            echo "pages domain: missing"
+            if [ "${INPUT_APPLY:-false}" = "true" ]; then
+              body="$(jq -n --arg name "$ZONE_NAME" '{name:$name}')"
+              api -X POST "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/pages/projects/$PAGES_PROJECT/domains" --data "$body" | jq .
+            fi
+          else
+            echo "pages domain:"
+            printf '%s' "$domains_json" | jq -r '.result[] | select(.name == "'"$ZONE_NAME"'") | "  \(.name) \(.status) \((.verification_data.error_message // ""))"'
+          fi
+        env:
+          INPUT_APPLY: ${{ inputs.apply }}
