@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       apply:
-        description: Apply the DNS and custom domain changes
+        description: Apply DNS and HTTPS changes
         type: boolean
         default: false
 
@@ -16,17 +16,19 @@ jobs:
     runs-on: ubuntu-latest
     env:
       CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-      CF_API_TOKEN: ${{ secrets.CF_DNS_TOKEN || secrets.CF_PAGES_DEPLOY }}
+      CF_ZONE_TOKEN: ${{ secrets.CF_DNS_TOKEN }}
+      CF_PAGES_TOKEN: ${{ secrets.CF_PAGES_DEPLOY }}
       ZONE_NAME: osless.net
       PAGES_PROJECT: osless-www
       PAGES_TARGET: osless-www.pages.dev
+      APPLY: ${{ inputs.apply }}
     steps:
-      - name: Ensure the custom domain
+      - name: Ensure DNS
         run: |
           set -euo pipefail
 
-          if [ -z "${CF_API_TOKEN:-}" ]; then
-            echo "::error::No Cloudflare API token is available."
+          if [ -z "${CF_ZONE_TOKEN:-}" ]; then
+            echo "::error::Add CF_DNS_TOKEN with Zone.DNS Edit and Zone Settings Edit for osless.net."
             exit 1
           fi
           if [ -z "${CF_ACCOUNT_ID:-}" ]; then
@@ -35,42 +37,42 @@ jobs:
           fi
 
           api() {
-            curl -sS -H "Authorization: Bearer $CF_API_TOKEN" -H "Content-Type: application/json" "$@"
+            curl -sS -H "Authorization: Bearer $CF_ZONE_TOKEN" -H "Content-Type: application/json" "$@"
           }
 
-          zone_json="$(api "https://api.cloudflare.com/client/v4/zones?name=$ZONE_NAME")"
-          if [ "$(printf '%s' "$zone_json" | jq -r '.success')" != "true" ]; then
-            printf '%s\n' "$zone_json" | jq .
-            echo "::error::The token cannot read the $ZONE_NAME zone. Add a CF_DNS_TOKEN secret with Zone.DNS Edit."
+          zones="$(api "https://api.cloudflare.com/client/v4/zones?name=$ZONE_NAME")"
+          if [ "$(printf '%s' "$zones" | jq -r '.success')" != "true" ]; then
+            printf '%s\n' "$zones" | jq .
+            echo "::error::The token cannot read the $ZONE_NAME zone."
             exit 1
           fi
 
-          zone_id="$(printf '%s' "$zone_json" | jq -r '.result[0].id')"
-          if [ -z "$zone_id" ] || [ "$zone_id" = "null" ]; then
-            echo "::error::Zone $ZONE_NAME was not found in account $CF_ACCOUNT_ID."
+          zone_id="$(printf '%s' "$zones" | jq -r '.result[0].id // empty')"
+          if [ -z "$zone_id" ]; then
+            echo "::error::The token has no access to $ZONE_NAME. Scope CF_DNS_TOKEN to this zone."
             exit 1
           fi
           echo "zone: $ZONE_NAME ($zone_id)"
 
-          records_json="$(api "https://api.cloudflare.com/client/v4/zones/$zone_id/dns_records?name=$ZONE_NAME&per_page=100")"
-          if [ "$(printf '%s' "$records_json" | jq -r '.success')" != "true" ]; then
-            printf '%s\n' "$records_json" | jq .
-            echo "::error::The token cannot read DNS records. Add a CF_DNS_TOKEN secret with Zone.DNS Edit."
+          records="$(api "https://api.cloudflare.com/client/v4/zones/$zone_id/dns_records?name=$ZONE_NAME&per_page=100")"
+          if [ "$(printf '%s' "$records" | jq -r '.success')" != "true" ]; then
+            printf '%s\n' "$records" | jq .
+            echo "::error::The token cannot read DNS records."
             exit 1
           fi
 
           echo "current records:"
-          printf '%s' "$records_json" | jq -r '.result[] | "  \(.type) \(.name) \(.content) proxied=\(.proxied)"'
+          printf '%s' "$records" | jq -r '.result[] | "  \(.type) \(.name) \(.content) proxied=\(.proxied)"'
 
-          target_ok="$(printf '%s' "$records_json" | jq -r --arg target "$PAGES_TARGET" '[.result[] | select(.type == "CNAME" and .content == $target and .proxied == true)] | length')"
-          stale_ids="$(printf '%s' "$records_json" | jq -r '.result[] | select(.type == "A" or .type == "AAAA" or .type == "CNAME") | .id')"
+          target_count="$(printf '%s' "$records" | jq -r --arg target "$PAGES_TARGET" '[.result[] | select(.type == "CNAME" and .content == $target and .proxied == true)] | length')"
+          stale_ids="$(printf '%s' "$records" | jq -r '.result[] | select(.type == "A" or .type == "AAAA" or .type == "CNAME") | .id')"
 
-          if [ "$target_ok" -gt 0 ]; then
+          if [ "$target_count" -gt 0 ]; then
             echo "cname: already points to $PAGES_TARGET"
           else
             echo "cname: missing or incorrect"
-            if [ "${INPUT_APPLY:-false}" != "true" ]; then
-              echo "dry run: set apply=true to replace the apex records"
+            if [ "$APPLY" != "true" ]; then
+              echo "dry run: apply=true will replace the apex records"
               printf '%s\n' "$stale_ids" | sed 's/^/  delete /'
               printf '  create CNAME %s -> %s proxied=true\n' "$ZONE_NAME" "$PAGES_TARGET"
             else
@@ -91,22 +93,77 @@ jobs:
             fi
           fi
 
-          domains_json="$(api "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/pages/projects/$PAGES_PROJECT/domains")"
-          if [ "$(printf '%s' "$domains_json" | jq -r '.success')" != "true" ]; then
-            printf '%s\n' "$domains_json" | jq .
-            echo "::error::The token cannot read the Pages project domains."
+      - name: Ensure HTTPS settings
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+
+          api() {
+            curl -sS -H "Authorization: Bearer $CF_ZONE_TOKEN" -H "Content-Type: application/json" "$@"
+          }
+          zone_id="$(api "https://api.cloudflare.com/client/v4/zones?name=$ZONE_NAME" | jq -r '.result[0].id // empty')"
+          if [ -z "$zone_id" ]; then
+            echo "::error::Zone $ZONE_NAME is not available to this token."
             exit 1
           fi
 
-          if [ "$(printf '%s' "$domains_json" | jq -r --arg name "$ZONE_NAME" '[.result[] | select(.name == $name)] | length')" -eq 0 ]; then
-            echo "pages domain: missing"
-            if [ "${INPUT_APPLY:-false}" = "true" ]; then
-              body="$(jq -n --arg name "$ZONE_NAME" '{name:$name}')"
-              api -X POST "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/pages/projects/$PAGES_PROJECT/domains" --data "$body" | jq .
+          for pair in \
+            ssl=strict \
+            always_use_https=on \
+            automatic_https_rewrites=on \
+            min_tls_version=1.2 \
+            tls_1_3=on \
+            http3=on \
+            brotli=on \
+            rocket_loader=off
+          do
+            key="${pair%%=*}"
+            value="${pair#*=}"
+            current="$(api "https://api.cloudflare.com/client/v4/zones/$zone_id/settings/$key")"
+            if [ "$(printf '%s' "$current" | jq -r '.success')" != "true" ]; then
+              echo "$key: cannot read"
+              continue
             fi
+            current_value="$(printf '%s' "$current" | jq -r '.result.value')"
+            if [ "$current_value" = "$value" ]; then
+              echo "$key: $current_value"
+              continue
+            fi
+            if [ "$APPLY" != "true" ]; then
+              echo "$key: $current_value -> $value (dry run)"
+              continue
+            fi
+            body="$(jq -n --arg value "$value" '{value:$value}')"
+            result="$(api -X PATCH "https://api.cloudflare.com/client/v4/zones/$zone_id/settings/$key" --data "$body")"
+            echo "$key: $(printf '%s' "$result" | jq -r '.success')"
+          done
+
+          hsts='{"value":{"strict_transport_security":{"enabled":true,"max_age":31536000,"include_subdomains":true,"preload":false,"nosniff":true}}}'
+          if [ "$APPLY" = "true" ]; then
+            result="$(api -X PATCH "https://api.cloudflare.com/client/v4/zones/$zone_id/settings/security_header" --data "$hsts")"
+            echo "security_header: $(printf '%s' "$result" | jq -r '.success')"
           else
-            echo "pages domain:"
-            printf '%s' "$domains_json" | jq -r '.result[] | select(.name == "'"$ZONE_NAME"'") | "  \(.name) \(.status) \((.verification_data.error_message // ""))"'
+            echo "security_header: HSTS max-age 31536000, includeSubDomains, dry run"
           fi
-        env:
-          INPUT_APPLY: ${{ inputs.apply }}
+
+      - name: Report the Pages domain
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+
+          if [ -z "${CF_PAGES_TOKEN:-}" ]; then
+            echo "::warning::CF_PAGES_DEPLOY is not set; the Pages domain status is skipped."
+            exit 0
+          fi
+
+          domains="$(curl -sS -H "Authorization: Bearer $CF_PAGES_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/pages/projects/$PAGES_PROJECT/domains")"
+          printf '%s' "$domains" | jq -r '.result[] | select(.name == "'"$ZONE_NAME"'") | "\(.name) \(.status) \((.verification_data.error_message // ""))"'
+
+      - name: Check the live site
+        continue-on-error: true
+        run: |
+          sleep 15
+          printf 'http:  '
+          curl -sS -o /dev/null -w '%{http_code} %{redirect_url}\n' --max-time 15 "http://$ZONE_NAME/" || true
+          printf 'https: '
+          curl -sS -o /dev/null -w '%{http_code}\n' --max-time 15 "https://$ZONE_NAME/" || true
