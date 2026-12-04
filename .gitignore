@@ -6,3 +6,12 @@ dist/
 .env
 .env.*
 !.env.example
+
+# 00-witness build products
+00-witness/build/
+00-witness/*.log
+00-witness/firmware/esp32/build/
+00-witness/firmware/esp32/sdkconfig
+00-witness/firmware/esp32/sdkconfig.old
+00-witness/firmware/esp32/dependencies.lock
+*.vcd
