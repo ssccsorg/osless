@@ -1,40 +1,50 @@
 # osless
 
-Source for [osless.net](https://osless.net), the home of OSless: an open-source
-technical community for systems that run without an operating system. The site
-covers bare-metal runtimes, direct state, and reproducible execution contracts.
+Source for [osless.net](https://osless.net), the home of OSless: an open space
+for developers who build and verify systems without an operating system.
 
-The site is an Astro project under `www/`. Astro is the build step. The shipped
-page is static HTML, CSS, and a small amount of vanilla JavaScript. It loads no
-fonts, no frameworks, and no third-party resources.
+The site is one static HTML file with inline CSS and one plain-text mirror.
+There is no build, no framework, no runtime, and no client-side JavaScript.
+`www/` is the deployable directory.
 
 ## Structure
 
-This is a monorepo. The site lives in `www/`; RFCs, target manifests, build
-notes, and failure logs live beside it as the community record grows. One
-history and one CI keep the site and the record in step. Split `www/` into its
-own repository only if the site needs an independent release cadence or
-contributor base.
+```
+www/index.html      the page
+www/manifest.txt    the same content as plain text
+www/_headers        Cloudflare Pages security and cache headers
+www/favicon.svg     icon
+www/og.svg          social card source
+www/og.png          social card, 1200x630
+www/robots.txt
+www/sitemap.xml
+```
 
-## Develop
+The page and `manifest.txt` state the same content. Change both together.
+
+## Preview
+
+Any static file server works. There is nothing to install.
 
 ```
-cd www
-npm install
-npm run dev
-npm run build
-npm run preview
-npm run check
+python3 -m http.server 4321 --directory www
 ```
+
+Open `http://127.0.0.1:4321/` and `http://127.0.0.1:4321/manifest.txt`.
+
+The `_headers` file is applied by Cloudflare Pages, so a plain local server
+does not enforce it. The deployed page sets `script-src 'none'`; adding a
+script requires changing that policy.
 
 ## Deploy
 
 Cloudflare Pages project `osless-www`, served at `https://osless.net`.
-`.github/workflows/deploy.yml` checks pull requests and deploys `www/dist` on
-pushes to `main`.
+`.github/workflows/deploy.yml` runs a static check on pull requests and
+deploys `www/` on pushes to `main`.
 
 The Pages project is attached to `osless.net`. If the custom domain is
 recreated, add a proxied CNAME for `osless.net` to `osless-www.pages.dev`.
 
 CI deploy needs `CF_PAGES_DEPLOY` and `CF_ACCOUNT_ID` repository secrets. The
-workflow skips the deploy step with a warning until both exist.
+workflow skips the deploy step with a warning until both exist. The token is
+whitespace-normalized before use.

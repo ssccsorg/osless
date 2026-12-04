@@ -29,20 +29,22 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: www/package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Check the site
-        run: npm run check
-
-      - name: Build Astro site
-        run: npm run build
+      - name: Check the static site
+        run: |
+          set -eu
+          test -f index.html
+          test -s index.html
+          test -f manifest.txt
+          test -s manifest.txt
+          grep -q '<!doctype html>' index.html
+          if grep -qi '<script' index.html; then
+            echo "::error::index.html must not contain scripts."
+            exit 1
+          fi
+          if grep -qi 'linkedin' index.html; then
+            echo "::error::index.html must not reference LinkedIn."
+            exit 1
+          fi
 
   deploy:
     if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' }}
@@ -55,18 +57,6 @@ jobs:
       CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v6
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: www/package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build Astro site
-        run: npm run build
 
       - name: Check deployment credentials
         id: credentials
@@ -92,4 +82,4 @@ jobs:
         if: steps.credentials.outputs.ready == 'true'
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-        run: npx wrangler@4 pages deploy dist/ --project-name=osless-www
+        run: npx --yes wrangler@4 pages deploy . --project-name=osless-www

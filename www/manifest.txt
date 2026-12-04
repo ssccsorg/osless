@@ -1,0 +1,128 @@
+OSLESS
+osless.net
+kernel: none
+
+Welcome to the limit.
+
+Systems that execute, store state, and verify a run without an operating system.
+
+OSless is a space for developers who build without an operating system. Some are
+here to get one board to boot; some are here to rethink the execution layer.
+Both belong.
+
+Start here: https://osless.net/#start
+Open a PR: https://github.com/ssccsorg/osless
+
+
+WHY THE LIMIT
+
+Generating instructions is cheap; proving what a machine actually did is the
+bottleneck. When an operating system, runtime daemon, or database sits in the
+path, execution depends on layers you did not write or audit. Removing the OS
+turns memory, timing, recovery, and verification into explicit contracts.
+
+1. AI generates code; engineers own the boundary.
+
+   Model output without hardware contracts, memory bounds, and reproducible
+   checks cannot be trusted on physical machines. We use AI to generate code
+   while keeping authority and verification in engineering hands.
+
+2. State is bound to addresses and media.
+
+   Registers, SRAM, flash sectors, and blocks have explicit addresses,
+   lifetimes, and write limits. Nothing hides behind an implicit cache or
+   background service.
+
+3. Failure and recovery are defined up front.
+
+   Reset vectors, watchdogs, brownouts, power loss, and fallback images are
+   built and tested as part of the system rather than left to an external layer.
+
+4. Claims rest on reproducible artifacts.
+
+   A pinned toolchain, build command, image digest, execution trace, and
+   observed state establish what happened. Descriptions without reproducible
+   evidence do not settle a claim.
+
+
+FOCUS AREAS
+
+Four technical surfaces connect engineers working without an operating system
+across shared targets and checks.
+
+1. Bare-metal execution
+
+   Reset vectors, startup stubs, linker scripts, freestanding and no_std
+   binaries, and model or inference execution without a host OS.
+
+2. Direct state and storage
+
+   MMIO, flash erase and program cycles, wear behavior, atomic state updates,
+   and self-contained record formats without an external database engine.
+
+3. Reproducible verification
+
+   QEMU, Renode, deterministic host harnesses, logic captures, and hardware
+   runs checked against identical inputs and recorded state.
+
+4. Open records and RFCs
+
+   Target manifests, toolchain pins, build scripts, and failure logs published
+   alongside the code so another engineer can run the same check.
+
+
+TARGET CONTRACT
+
+A target is only portable and verifiable when its assumptions are written down
+in a machine-readable manifest.
+
+entry     reset vector, initial stack, CPU privilege or execution mode
+memory    regions, access permissions, load and link addresses, aliases
+devices   MMIO ranges, interrupt lines, clock and timing assumptions
+image     binary format, load address, cryptographic digest
+recovery  watchdog behavior, fallback image rules, power-loss handling
+evidence  toolchain version, exact build and run commands, trace, observed state
+
+
+START HERE
+
+Start with a target whose state you can observe. The first contribution is a
+reproducible failure.
+
+1. Select a target with observable state.
+
+   Use hardware or an emulator where reset, memory, and I/O or trace output can
+   be observed.
+
+2. Pin the build and hash the output.
+
+   Record exact toolchain versions, source revisions, build flags, and image
+   digests.
+
+3. Submit a minimal reproduction.
+
+   Open an issue or RFC stating the target, toolchain, commit, command,
+   expected state, observed state, and minimal reproducing artifact.
+   https://github.com/ssccsorg/osless/issues
+
+4. Contribute by PR.
+
+   This site belongs to its participants. Send a pull request with target
+   manifests, startup and linker files, test cases, failure records, or edits
+   to this page itself.
+   https://github.com/ssccsorg/osless
+
+
+REPRODUCTION RECORD
+
+target:    qemu-riscv64-virt
+toolchain: <compiler and version>
+commit:    <sha>
+command:   make run
+expected:  reset at 0x80000000; uart prints "ok"
+observed:  reset at 0x00000000; no uart output
+image:     sha256:<digest>
+
+
+OSless. osless.net. Owned by participants via PR:
+https://github.com/ssccsorg/osless
