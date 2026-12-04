@@ -35,11 +35,12 @@ The first command prints a CSP containing `script-src 'none'`. The second prints
 ## Deploy
 
 Push to `main`. CI checks `www/` on pull requests and deploys it to Cloudflare
-Pages `osless-www` on pushes with `CF_PAGES_DEPLOY` and `CF_ACCOUNT_ID`. The
-custom domain is a proxied CNAME from `osless.net` to `osless-www.pages.dev`.
+Pages `osless-www` on pushes with `CF_PAGES_DEPLOY` and `CF_ACCOUNT_ID` from the
+`cloudflare-pages` environment, restricted to `main`. The custom domain is a
+proxied CNAME from `osless.net` to `osless-www.pages.dev`.
 
 DNS and HTTPS setup: `.github/workflows/cf-setup.yml`, run manually with
-`CF_DNS_TOKEN`.
+`CF_DNS_TOKEN` in the same environment.
 
 ## Contribute
 
