@@ -179,10 +179,6 @@ h2 {
   font-size: 1.1rem;
 }
 
-.example {
-  font-size: 1.05rem;
-}
-
 .reasons,
 .steps {
   margin: 1.5rem 0 0;
@@ -216,10 +212,46 @@ h2 {
   list-style: none;
 }
 
-.tags {
-  color: var(--muted);
+table {
+  width: 100%;
+  margin-top: 1.5rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  padding: 0.5rem 0.6rem 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  font-weight: 600;
+}
+
+td:first-child {
   font-family: var(--mono);
-  font-size: 0.82rem;
+}
+
+.notes {
+  margin: 1.5rem 0 0;
+}
+
+.notes dt {
+  margin-top: 1.25rem;
+  font-weight: 600;
+}
+
+.notes dt:first-child {
+  margin-top: 0;
+}
+
+.notes dd {
+  max-width: 68ch;
+  margin: 0.25rem 0 0;
+  color: var(--muted);
 }
 
 .note {
