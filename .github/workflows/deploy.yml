@@ -20,13 +20,25 @@ jobs:
   check:
     if: ${{ github.event_name == 'pull_request' }}
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: www
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
 
-      - name: Check the static site
+      - name: Select suites
+        id: sel
+        run: |
+          set -eu
+          base='${{ github.event.pull_request.base.sha }}'
+          changed=$(git diff --name-only "$base"...HEAD)
+          if printf '%s\n' "$changed" | grep -q '^www/'; then site=1; else site=0; fi
+          labs=$(printf '%s\n' "$changed" | grep '^labs/' | cut -d/ -f1-3 | sort -u \
+                 | while read -r d; do if [ -f "$d/Makefile" ]; then printf '%s ' "$d"; fi; done || true)
+          printf 'site=%s\nlabs=%s\n' "$site" "$labs" >> "$GITHUB_OUTPUT"
+
+      - name: Static site
+        if: steps.sel.outputs.site == '1'
+        working-directory: www
         run: |
           set -eu
           test -f index.html
@@ -42,6 +54,24 @@ jobs:
             echo "::error::index.html must not reference LinkedIn."
             exit 1
           fi
+
+      - name: Lab tools
+        if: steps.sel.outputs.labs != ''
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator yosys
+
+      - name: Labs
+        if: steps.sel.outputs.labs != ''
+        run: |
+          set -eu
+          for d in ${{ steps.sel.outputs.labs }}; do
+            echo "::group::$d"
+            make -C "$d" lint
+            make -C "$d" test
+            make -C "$d" synth
+            echo "::endgroup::"
+          done
 
   deploy:
     if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' }}
