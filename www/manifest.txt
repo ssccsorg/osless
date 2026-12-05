@@ -12,6 +12,9 @@ cross or dismantle the hardware-software boundary from your own workspace.
 Whether it's AI-generated or hand-written, only the physical behavior on the
 metal (or an emulator) proves what actually ran.
 
+Every veteran engineer needs a room of their own: a space to speak freely,
+tinker recklessly, and do things exactly their way.
+
 We don't care if an LLM wrote the code. Use whatever tool gets the physics
 right. We don't do PR farming or GitHub celebrity drama.
 
