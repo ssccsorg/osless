@@ -9,7 +9,7 @@ Bare Computing Guild · Exploring beyond OS abstractions.
 OSless is a gathering of developers who build without an operating system. Some
 are here to get one board to boot; some are here to rethink the execution layer.
 Both belong. Nobody knows yet what will come out of it. We assume you are
-already an experienced developer. Whatever comes of it is welcome.
+already an experienced developer.
 
 Start: https://osless.net/#start
 Source: https://github.com/ssccsorg/osless
