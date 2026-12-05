@@ -11,7 +11,7 @@ are here to get one board to boot; some are here to rethink the execution layer.
 Both belong. Nobody knows yet what will come out of it. We assume you are
 already an experienced developer. Take a directory and work in it your own way.
 
-Take a directory: https://osless.net/#start
+Clone: git clone https://github.com/ssccsorg/osless.git
 Source: https://github.com/ssccsorg/osless
 
 
@@ -101,10 +101,11 @@ good place to start.
    Record exact toolchain versions, source revisions, build flags, and image
    digests.
 
-3. Take a directory.
+3. Make a lab directory.
 
-   One directory per topic, introduced in its own README in your own words.
-   No approval is required, and you own that folder.
+   One folder per person, one per topic, sorted by name: labs/<you>/<topic>.
+   Introduce the work in its own README in your own words. No approval is
+   required, and you own that folder.
    https://github.com/ssccsorg/osless
 
 
@@ -131,7 +132,7 @@ rust-raspberrypi-OS-tutorials: bare-metal Raspberry Pi tutorials in Rust. https:
 
 
 The areas above are starting points, not the map. Holding a precise problem that is not
-here? Send a pull request that adds it to this page.
+here? Clone it and add your own lab directory, or send a change to this page.
 
 
 OSless. osless.net. One directory per topic, owned by its author:

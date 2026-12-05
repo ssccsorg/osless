@@ -109,7 +109,7 @@ run against it.
 The exit code is 0 or 1, which is the whole interface a CI step needs.
 
 ```
-make -C 00-witness test
+make -C labs/metasmile/execution-witness test
 ./00-witness/build/witness baseline /dev/ttyUSB0 --out timing.json
 ./00-witness/build/witness verify /dev/ttyUSB0 --baseline timing.json
 ```

@@ -407,7 +407,7 @@
           Night's Watch without the fantasy: no OS beneath your feet, only bare metal, serial silence, and a linker script fighting back.
           <p class="actions">
               
-            <a href="#start">Take a directory</a>
+            <a href="#start">Clone</a>
             <a href="https://github.com/ssccsorg/osless">GitHub</a>
           </p>
         </section>
@@ -541,6 +541,10 @@
             Pick a small target you can run or observe—real hardware, QEMU, or Renode all work.
           </p>
 
+          <p class="record-label">Clone</p>
+          <pre><code>git clone https://github.com/ssccsorg/osless.git
+cd osless/labs</code></pre>
+
           <ol>
             <li>
               <h3>Get a minimal target running or failing cleanly.</h3>
@@ -551,10 +555,11 @@
               <p>Keep the toolchain version, source commit, and exact command in one place.</p>
             </li>
             <li>
-              <h3>Take a directory.</h3>
+              <h3>Make a lab directory.</h3>
               <p>
-                One directory per topic, introduced in its own README, in your own
-                words. No approval is required, and you own that folder.
+                One folder per person, one per topic, sorted by name:
+                <code>labs/&lt;you&gt;/&lt;topic&gt;</code>. Introduce the work in
+                its own README. No approval is required, and you own that folder.
               </p>
             </li>
           </ol>
@@ -584,7 +589,7 @@ observed:  jumps to 0x80000000; hangs before uart init</code></pre>
           </ul>
           <p class="lead">
             The areas above are starting points, not the map. Holding a precise problem that is
-            not here? Send a pull request that adds it to this page.
+            not here? Clone it and add your own lab directory, or send a change to this page.
           </p>
         </section>
       </main>

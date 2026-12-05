@@ -19,4 +19,4 @@ Workflow and CODEOWNERS changes need the owner's review. Everything else can sel
 
 Write access is required to merge. If you contribute regularly, ask for it. Until then, open the PR and a maintainer will merge it.
 
-There is no required folder structure. Keep the site dependency-free: no scripts, no build step, no external assets. The CSP sets `script-src 'none'`.
+Work goes in one folder per person and one per topic under `labs/`. Nothing else is required. Keep the site dependency-free: no scripts, no build step, no external assets. The CSP sets `script-src 'none'`.

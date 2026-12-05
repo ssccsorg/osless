@@ -3,11 +3,11 @@ name: Witness
 on:
   push:
     paths:
-      - "00-witness/**"
+      - "labs/**"
       - ".github/workflows/witness.yml"
   pull_request:
     paths:
-      - "00-witness/**"
+      - "labs/**"
       - ".github/workflows/witness.yml"
 
 permissions:
@@ -25,10 +25,10 @@ jobs:
           sudo apt-get install -y verilator yosys
 
       - name: Lint
-        run: make -C 00-witness lint
+        run: make -C labs/metasmile/execution-witness lint
 
       - name: Test
-        run: make -C 00-witness test
+        run: make -C labs/metasmile/execution-witness test
 
       - name: Synthesize
-        run: make -C 00-witness synth
+        run: make -C labs/metasmile/execution-witness synth
