@@ -80,4 +80,4 @@ jobs:
         if: steps.credentials.outputs.ready == 'true'
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-        run: npx --yes wrangler@4 pages deploy . --project-name=osless-www
+        run: npx --yes wrangler@4.171.0 pages deploy . --project-name=osless-www
