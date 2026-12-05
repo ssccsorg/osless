@@ -37,24 +37,24 @@ bottleneck. When an operating system, runtime daemon, or database sits in the
 path, execution depends on layers you did not write or audit. Removing the OS
 turns memory, timing, recovery, and verification into explicit contracts.
 
-1. AI generates code; engineers own the boundary.
+AI generates code; engineers own the boundary.
 
    Model output without hardware contracts, memory bounds, and reproducible
    checks cannot be trusted on physical machines. We use AI to generate code
    while keeping authority and verification in engineering hands.
 
-2. State is bound to addresses and media.
+State is bound to addresses and media.
 
    Registers, SRAM, flash sectors, and blocks have explicit addresses,
    lifetimes, and write limits. Nothing hides behind an implicit cache or
    background service.
 
-3. Failure and recovery are defined up front.
+Failure and recovery are defined up front.
 
    Reset vectors, watchdogs, brownouts, power loss, and fallback images are
    built and tested as part of the system rather than left to an external layer.
 
-4. Claims rest on reproducible artifacts.
+Claims rest on reproducible artifacts.
 
    A pinned toolchain, build command, image digest, execution trace, and
    observed state make a claim checkable. Bring the evidence in whatever form
@@ -67,22 +67,22 @@ FOCUS AREAS
 Four technical surfaces connect engineers working without an operating system
 across shared targets and checks.
 
-1. Bare-metal execution
+Bare-metal execution
 
    Reset vectors, startup stubs, linker scripts, freestanding and no_std
    binaries, and model or inference execution without a host OS.
 
-2. Direct state and storage
+Direct state and storage
 
    MMIO, flash erase and program cycles, wear behavior, atomic state updates,
    and self-contained record formats without an external database engine.
 
-3. Reproducible verification
+Reproducible verification
 
    QEMU, Renode, deterministic host harnesses, logic captures, and hardware
    runs checked against identical inputs and recorded state.
 
-4. Open records and RFCs
+Open records and RFCs
 
    Target manifests, toolchain pins, build scripts, and failure logs published
    alongside the code so another engineer can run the same check.
@@ -106,17 +106,17 @@ START HERE
 Answer one question with hardware or an emulator: what did the machine actually
 do?
 
-1. Pick one target and one claim.
+Pick one target and one claim.
 
    A board or an emulator, and one behavior you can observe: a reset vector, a
    UART line, a trap, a cycle count.
 
-2. Make it reproducible before you make it impressive.
+Make it reproducible before you make it impressive.
 
    One command, one output, every time. A clean hang with the exact failing
    point is a result.
 
-3. Write down what happened.
+Write down what happened.
 
    The command, the toolchain, and the result. A failure with the exact point
    where it stopped is a result.
