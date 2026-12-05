@@ -4,7 +4,7 @@ kernel: none
 
 Welcome to the limit.
 
-First Metal Guild explores beyond OS abstractions.
+Bare Computing Guild · Exploring beyond OS abstractions.
 
 OSless is a gathering of developers who build without an operating system. Some
 are here to get one board to boot; some are here to rethink the execution layer.

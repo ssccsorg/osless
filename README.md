@@ -1,4 +1,6 @@
-# osless
+# OSless · Bare Computing Guild
+
+Exploring beyond OS abstractions.
 
 Source for [osless.net](https://osless.net), and the repository the site describes.
 
