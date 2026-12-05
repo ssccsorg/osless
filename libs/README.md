@@ -15,5 +15,17 @@ There is no version here, no lockfile, and no build that reads from `libs/`. Tha
 is deliberate. A shared dependency is a place where independent work waits on
 other work, and a shelf cannot hold anyone up.
 
-A fix belongs in the copy that needed it. If the material should stay current for
-the next reader, replace the shelf copy in its own pull request.
+## Copying
+
+A copy cites the commit it came from, next to the work.
+
+```
+source: libs/uart @ 9f2c1ab
+```
+
+Git addresses content by hash already, so that line is the whole lockfile. When
+the copy drifts from the shelf, `git diff 9f2c1ab -- libs/uart` shows how. Drift
+is a fork, not a conflict, and nobody has to agree on a version.
+
+A fix belongs in the copy that needed it. If the shelf should follow, replace it
+in its own pull request.

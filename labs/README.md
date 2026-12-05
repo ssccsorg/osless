@@ -28,3 +28,9 @@ observed:  jumps to 0x80000000; hangs before uart init
 
 Keep the failure in the record. A wrong answer with the exact point of failure
 saves the next reader more time than a clean result.
+
+## Builds
+
+A lab build reads only from its own directory. Nothing outside it is an input, so
+a change elsewhere cannot silently alter a result. What a lab needs from `libs/`
+it copies in and cites.
