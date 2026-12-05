@@ -4,7 +4,7 @@ kernel: none
 
 Welcome to the limit.
 
-Systems that execute, store state, and verify a run without an operating system.
+First Metal Guild: Exploring beyond OS abstractions
 
 OSless is a gathering of developers who build without an operating system. Some
 are here to get one board to boot; some are here to rethink the execution layer.
