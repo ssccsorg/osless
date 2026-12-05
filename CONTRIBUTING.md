@@ -1,29 +1,49 @@
 # Contributing
 
-Branch, open a PR, let the check pass, and merge it yourself. There is no review gate.
+One required check, no approvals. A pull request merges when `check` is green,
+and `check` reads every path.
 
-1. Create a branch. Do not push to `main`.
-2. Make the change. Edit `www/index.html` and `www/manifest.txt` together.
-3. Open a PR against `main`. The `check` job runs on every PR.
-4. Merge with squash, or enable auto-merge, once the check is green. The branch is deleted after merge.
+## The gate
 
-After opening the PR, enable auto-merge:
+`check` selects suites from the diff against the base branch.
+
+| Changed | Runs |
+|---|---|
+| `www/` | the static site rules |
+| `labs/<lab>/<topic>/` | `make lint`, `make test`, `make synth` there |
+| anything else | nothing to build, and the check passes |
+
+A failing check blocks the merge. It is the only required reviewer. Enable
+auto-merge when you open the pull request and it lands without a second step.
 
 ```
 gh pr merge --auto --squash --delete-branch
 ```
 
-GitHub merges when the check passes. Two tiers.
+No approval is required. `CODEOWNERS` still requests a review on the shared
+paths, which is a notification and not a gate.
 
-| Path | Barrier |
-|---|---|
-| `labs/<you>/` | none. No approval is required, and a failed experiment belongs in the record. |
-| `libs/`, `.github/` | the owner's review. `libs/` is a shelf, not a dependency. |
+The administrative bypass exists for a broken gate. If you use it, say why in the
+commit message.
 
-Workflow and CODEOWNERS changes need the owner's review. Everything else can self-merge.
+## Where work goes
 
-A lab copies from `libs/` and owns the copy. Nothing links to it.
+```
+labs/<lab>/<topic>/   yours, one directory per topic
+libs/<function>/      a shelf you copy from, never link to
+```
 
-Write access is required to merge. If you contribute regularly, ask for it. Until then, open the PR and a maintainer will merge it.
+A lab owns its directory, including a failed experiment, which stays in the
+record. A lab copies what it needs from `libs/` and cites the commit it came
+from. A shared directory changes through its own pull request.
 
-Work goes in one folder per person and one per topic under `labs/`. Nothing else is required. Keep the site dependency-free: no scripts, no build step, no external assets. The CSP sets `script-src 'none'`.
+## Write access
+
+Only a maintainer can press merge, so an outside pull request waits for that one
+click. Ask for write access if you contribute regularly.
+
+## The site
+
+Edit `www/index.html` and `www/manifest.txt` together. The deployed CSP sets
+`script-src 'none'`, so the site stays free of scripts, build steps, and external
+assets.
