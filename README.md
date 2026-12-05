@@ -59,6 +59,36 @@ Three rules follow.
 - Shared material changes through its own pull request. Reaching into it from
   another lab's work is the interference this layout exists to prevent.
 
+## Why one repository
+
+Monorepo is the wrong word for this, and the discipline it normally implies is
+refused on purpose. There is no shared build and no dependency graph, so the
+atomic cross-project refactor that justifies a monorepo does not apply here.
+
+What one repository buys is comparison. Two labs can disagree about everything
+and still be measured on the same gate, because a record names the gate commit
+and the lab commit. A result from one room is legible in another without either
+room adopting the other's code. Separate repositories cannot do that without a
+shared release process, and a shared release process is exactly the dependency
+this layout exists to avoid.
+
+So: a commons with private rooms. The rooms cost nothing to enter, and the
+commons is only the gate, the shelf, and this index.
+
+The cost is real.
+
+- CI grows with the number of rooms. The check reads the diff, so a room pays for
+  its own changes, but shared material has no suite and drifts untested.
+- Copy and cite means duplicated fixes. A correction in one room's copy does not
+  reach another room until someone carries it.
+- Discovery is manual. The index below is the only map, so it has to stay
+  current.
+- One maintainer with an administrative bypass is a bus factor of one.
+
+Pool when the value is comparison and a shared gate. Split a room into its own
+repository when it needs its own release cadence or its own access boundary.
+Both choices are legitimate. This one optimises for the first.
+
 ## Merge barrier
 
 One required check, no approval. `check` reads the diff: the site rules when
