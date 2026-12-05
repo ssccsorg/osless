@@ -124,6 +124,10 @@ Write down what happened.
 
 EXAMPLES
 
+These are tools, not the guild. The guild is not another functional layer: it
+works above them, on design and abstraction questions that only appear at the
+metal.
+
 llm.asm: LLM inference and a bare-metal OS in pure x86-64 assembly, zero libc. https://github.com/alesha-pro/llm.asm
 coreboot: firmware initialization and payload handoff. https://github.com/coreboot/coreboot
 U-Boot: bootloader for embedded and application processors. https://github.com/u-boot/u-boot
