@@ -101,11 +101,12 @@ do?
    One command, one output, every time. A clean hang with the exact failing
    point is a result.
 
-3. Write the record next to the work.
+3. Leave the record where you work.
 
-   Your folder under labs/, your README, the command, and what you saw.
-   Failures stay in the record.
-   https://github.com/ssccsorg/osless
+   labs/ is yours, one directory per topic. libs/ is a shelf you copy from and
+   never link to. Edit your lab, leave the trace.
+   Record format: https://github.com/ssccsorg/osless/blob/main/labs/README.md
+   Shared material: https://github.com/ssccsorg/osless/blob/main/libs/README.md
 
 
 EXAMPLE REPRODUCTION RECORD
@@ -130,9 +131,9 @@ Memtest86+: bare-metal memory diagnostics. https://github.com/memtest86plus/memt
 rust-raspberrypi-OS-tutorials: bare-metal Raspberry Pi tutorials in Rust. https://github.com/rust-embedded/rust-raspberrypi-OS-tutorials
 
 
-The areas above are starting points, not the map. Holding a precise problem that is not
-here? Add a lab directory for it, or send a change to this page.
+These areas are starting points. Holding a problem that is not here? Add a lab
+for it, or change this page.
 
 
-OSless. osless.net. One directory per topic, owned by its author:
+OSless. osless.net.
 https://github.com/ssccsorg/osless

@@ -9,6 +9,22 @@ labs/<lab>/<topic>/
 The topic directory is the unit of ownership. Whoever starts it introduces the
 work in its own `README.md`, in their own words, and answers for it.
 
+Shared material lives in `libs/`, one directory per function.
+
 Names sort lexicographically, so there is no numbering to maintain and a new
 topic never collides with an old one. Recency is not encoded in the name; the
 commit history carries it.
+
+## Record format
+
+```
+target:    qemu-riscv64-virt
+toolchain: riscv64-unknown-elf-gcc 14.2.0
+commit:    <sha>
+command:   make run
+expected:  jumps to 0x80000000 and prints "ok" on uart0
+observed:  jumps to 0x80000000; hangs before uart init
+```
+
+Keep the failure in the record. A wrong answer with the exact point of failure
+saves the next reader more time than a clean result.
