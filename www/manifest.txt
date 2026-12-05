@@ -9,7 +9,7 @@ Systems that execute, store state, and verify a run without an operating system.
 OSless is a gathering of developers who build without an operating system. Some
 are here to get one board to boot; some are here to rethink the execution layer.
 Both belong. Nobody knows yet what will come out of it. We assume you are
-already an experienced developer. Take a directory and work in it your own way.
+already an experienced developer. Whatever comes of it is welcome.
 
 Start: https://osless.net/#start
 Source: https://github.com/ssccsorg/osless
@@ -101,23 +101,11 @@ do?
    One command, one output, every time. A clean hang with the exact failing
    point is a result.
 
-3. Leave the record where you work.
+3. Write down what happened.
 
-   labs/ is yours, one directory per topic. libs/ is a shelf you copy from and
-   never link to. Edit your lab, leave the trace.
-   Record format: https://github.com/ssccsorg/osless/blob/main/labs/README.md
-   Shared material: https://github.com/ssccsorg/osless/blob/main/libs/README.md
-
-
-EXAMPLE REPRODUCTION RECORD
-
-target:    qemu-riscv64-virt
-toolchain: <compiler and version>
-commit:    <sha>
-command:   make run
-expected:  reset at 0x80000000; uart prints "ok"
-observed:  reset at 0x00000000; no uart output
-image:     sha256:<digest>
+   The command, the toolchain, and the result. A failure with the exact point
+   where it stopped is a result.
+   Working model: https://github.com/ssccsorg/osless/blob/main/README.md
 
 
 EXAMPLES
@@ -131,8 +119,8 @@ Memtest86+: bare-metal memory diagnostics. https://github.com/memtest86plus/memt
 rust-raspberrypi-OS-tutorials: bare-metal Raspberry Pi tutorials in Rust. https://github.com/rust-embedded/rust-raspberrypi-OS-tutorials
 
 
-These areas are starting points. Holding a problem that is not here? Add a lab
-for it, or change this page.
+These are starting points, not a boundary. Working on something precise that is
+not listed? This page is editable.
 
 
 OSless. osless.net.
