@@ -36,3 +36,16 @@ a change elsewhere cannot silently alter a result. What a lab needs from `libs/`
 it copies in and cites. What it runs from `libs/gates` it does not copy: a
 verdict cites the gate commit and the lab commit, so two labs compare without
 sharing a build.
+
+## Target contract
+
+A record is portable when the target assumptions are written down.
+
+| Field | What helps others run it |
+|---|---|
+| target | board name, MCU or CPU, or emulator machine |
+| entry | reset address, initial stack, execution mode |
+| memory | ROM, RAM, and flash layout, load and link addresses |
+| peripherals | UART, clocks, interrupts, MMIO bases used |
+| build | toolchain version, flags, exact run command |
+| behavior | what happens on boot or failure, expected against observed |

@@ -285,40 +285,6 @@
         font-size: 0.92em;
       }
 
-      .table-scroll {
-        margin-top: 26px;
-        overflow-x: auto;
-      }
-
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 15px;
-      }
-
-      th,
-      td {
-        padding: 10px 14px 10px 0;
-        border-bottom: 1px solid var(--line);
-        text-align: left;
-        vertical-align: top;
-      }
-
-      th {
-        color: var(--muted);
-        font-family: var(--mono);
-        font-size: 12px;
-        font-weight: 600;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-      }
-
-      td:first-child {
-        font-family: var(--mono);
-        white-space: nowrap;
-        padding-right: 24px;
-      }
-
       .site-footer {
         padding: 30px 0 46px;
         color: var(--muted);
@@ -327,6 +293,10 @@
 
       .site-footer p {
         margin: 0;
+      }
+
+      .site-footer p + p {
+        margin-top: 8px;
       }
 
       @media (max-width: 560px) {
@@ -340,10 +310,6 @@
 
         .repo-link {
           margin-left: 0;
-        }
-
-        td:first-child {
-          white-space: normal;
         }
       }
     </style>
@@ -486,45 +452,10 @@
         <section id="contract" class="section" aria-labelledby="contract-title">
           <h2 id="contract-title">Target notes</h2>
           <p class="lead">
-            When sharing a board or emulator setup, a few details save guesswork.
+            A board or an emulator needs its assumptions written down: entry, memory,
+            peripherals, build, and behavior. The field list is in the
+            <a href="https://github.com/ssccsorg/osless/blob/main/labs/README.md">record format</a>.
           </p>
-
-          <div class="table-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Field</th>
-                  <th scope="col">What helps others run it</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>target</td>
-                  <td>board name, MCU/CPU, or emulator machine</td>
-                </tr>
-                <tr>
-                  <td>entry</td>
-                  <td>reset address, initial stack, execution mode</td>
-                </tr>
-                <tr>
-                  <td>memory</td>
-                  <td>ROM/RAM/flash layout, load and link addresses</td>
-                </tr>
-                <tr>
-                  <td>peripherals</td>
-                  <td>UART/console, clocks, interrupts, MMIO bases used</td>
-                </tr>
-                <tr>
-                  <td>build</td>
-                  <td>compiler/toolchain version, flags, exact run command</td>
-                </tr>
-                <tr>
-                  <td>behavior</td>
-                  <td>what happens on boot or failure, expected vs. observed</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
         </section>
 
         <section id="start" class="section" aria-labelledby="start-title">
@@ -547,11 +478,6 @@
               <p>The command, the toolchain, and the result. A failure with the exact point where it stopped is a result.</p>
             </li>
           </ol>
-
-          <p>
-            How the repository is organised:
-            <a href="https://github.com/ssccsorg/osless/blob/main/README.md">working model</a>.
-          </p>
         </section>
 
         <section id="fellows" class="section" aria-labelledby="fellows-title">
@@ -579,6 +505,11 @@
         <p>
           OSless. osless.net. <a href="/manifest.txt">Plain text</a>.
           <a href="https://github.com/ssccsorg/osless">github.com/ssccsorg/osless</a>.
+        </p>
+        <p>
+          <a href="https://github.com/ssccsorg/osless/blob/main/README.md">Working model</a>.
+          <a href="https://github.com/ssccsorg/osless/blob/main/CONTRIBUTING.md">Contributing</a>.
+          <a href="https://github.com/ssccsorg/osless/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>.
         </p>
       </footer>
     </div>

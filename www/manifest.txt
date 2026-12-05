@@ -120,7 +120,6 @@ do?
 
    The command, the toolchain, and the result. A failure with the exact point
    where it stopped is a result.
-   Working model: https://github.com/ssccsorg/osless/blob/main/README.md
 
 
 EXAMPLES
@@ -140,3 +139,7 @@ not listed? This page is editable.
 
 OSless. osless.net.
 https://github.com/ssccsorg/osless
+
+Working model: https://github.com/ssccsorg/osless/blob/main/README.md
+Contributing: https://github.com/ssccsorg/osless/blob/main/CONTRIBUTING.md
+Code of conduct: https://github.com/ssccsorg/osless/blob/main/CODE_OF_CONDUCT.md
