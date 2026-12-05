@@ -27,7 +27,7 @@
         --muted: #5b616b;
         --line: #e3e6ea;
         --surface: #f6f7f8;
-        --link: #0a58ca;
+        --link: #ffffff;
         --button-bg: #16181d;
         --button-fg: #ffffff;
         --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -41,7 +41,7 @@
           --muted: #9aa3ad;
           --line: #262b33;
           --surface: #151920;
-          --link: #79b8ff;
+          --link: #ffffff;
           --button-bg: #e6e8eb;
           --button-fg: #0f1115;
         }
@@ -404,10 +404,10 @@
               &copy; Tomasz Jedruszek, Fantasy Flight Games
             </figcaption>
           </figure>
-          Night's Watch without the fantasy: no OS beneath your feet, only bare metal, serial silence, and a linker script fighting back.
+          <a href="https://en.wikipedia.org/wiki/List_of_A_Song_of_Ice_and_Fire_characters#Night's_Watch">Night's Watch</a> without the fantasy: no OS beneath your feet, only bare metal, serial silence, and a linker script fighting back.
           <p class="actions">
               
-            <a href="#start">Clone</a>
+            <a href="#start">Start here</a>
             <a href="https://github.com/ssccsorg/osless">GitHub</a>
           </p>
         </section>
@@ -538,29 +538,21 @@
         <section id="start" class="section" aria-labelledby="start-title">
           <h2 id="start-title">Start here</h2>
           <p class="lead">
-            Pick a small target you can run or observe—real hardware, QEMU, or Renode all work.
+            Answer one question with hardware or an emulator: what did the machine actually do?
           </p>
-
-          <p class="record-label">Clone</p>
-          <pre><code>git clone https://github.com/ssccsorg/osless.git
-cd osless/labs</code></pre>
 
           <ol>
             <li>
-              <h3>Get a minimal target running or failing cleanly.</h3>
-              <p>A blinking LED, a line on UART, a trap handler, or a clean hang is enough to start.</p>
+              <h3>Pick one target and one claim.</h3>
+              <p>A board or an emulator, and one behavior you can observe: a reset vector, a UART line, a trap, a cycle count.</p>
             </li>
             <li>
-              <h3>Write down how to build and run it.</h3>
-              <p>Keep the toolchain version, source commit, and exact command in one place.</p>
+              <h3>Make it reproducible before you make it impressive.</h3>
+              <p>One command, one output, every time. A clean hang with the exact failing point is a result.</p>
             </li>
             <li>
-              <h3>Make a lab directory.</h3>
-              <p>
-                One folder per person, one per topic, sorted by name:
-                <code>labs/&lt;you&gt;/&lt;topic&gt;</code>. Introduce the work in
-                its own README. No approval is required, and you own that folder.
-              </p>
+              <h3>Write the record next to the work.</h3>
+              <p>Your folder under <code>labs/</code>, your README, the command, and what you saw. Failures stay in the record.</p>
             </li>
           </ol>
 
@@ -589,7 +581,7 @@ observed:  jumps to 0x80000000; hangs before uart init</code></pre>
           </ul>
           <p class="lead">
             The areas above are starting points, not the map. Holding a precise problem that is
-            not here? Clone it and add your own lab directory, or send a change to this page.
+            not here? Add a lab directory for it, or send a change to this page.
           </p>
         </section>
       </main>

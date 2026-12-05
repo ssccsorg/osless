@@ -11,7 +11,7 @@ are here to get one board to boot; some are here to rethink the execution layer.
 Both belong. Nobody knows yet what will come out of it. We assume you are
 already an experienced developer. Take a directory and work in it your own way.
 
-Clone: git clone https://github.com/ssccsorg/osless.git
+Start: https://osless.net/#start
 Source: https://github.com/ssccsorg/osless
 
 
@@ -88,24 +88,23 @@ evidence  toolchain version, exact build and run commands, trace, observed state
 
 START HERE
 
-Start with a target whose state you can observe. A reproducible failure is a
-good place to start.
+Answer one question with hardware or an emulator: what did the machine actually
+do?
 
-1. Select a target with observable state.
+1. Pick one target and one claim.
 
-   Use hardware or an emulator where reset, memory, and I/O or trace output can
-   be observed.
+   A board or an emulator, and one behavior you can observe: a reset vector, a
+   UART line, a trap, a cycle count.
 
-2. Pin the build and hash the output.
+2. Make it reproducible before you make it impressive.
 
-   Record exact toolchain versions, source revisions, build flags, and image
-   digests.
+   One command, one output, every time. A clean hang with the exact failing
+   point is a result.
 
-3. Make a lab directory.
+3. Write the record next to the work.
 
-   One folder per person, one per topic, sorted by name: labs/<you>/<topic>.
-   Introduce the work in its own README in your own words. No approval is
-   required, and you own that folder.
+   Your folder under labs/, your README, the command, and what you saw.
+   Failures stay in the record.
    https://github.com/ssccsorg/osless
 
 
@@ -132,7 +131,7 @@ rust-raspberrypi-OS-tutorials: bare-metal Raspberry Pi tutorials in Rust. https:
 
 
 The areas above are starting points, not the map. Holding a precise problem that is not
-here? Clone it and add your own lab directory, or send a change to this page.
+here? Add a lab directory for it, or send a change to this page.
 
 
 OSless. osless.net. One directory per topic, owned by its author:
