@@ -6,8 +6,8 @@ Welcome to the limit.
 
 Bare Computing Guild · Exploring beyond OS abstractions.
 
-OSless is a semi-decentralized (because we are still using centralized git:
-GitHub) guild of veteran developers building without a host OS. Feel free to
+OSless is a semi-decentralized (because the repository still lives on GitHub)
+guild of veteran developers building without a host OS. Feel free to
 cross or dismantle the hardware-software boundary from your own workspace.
 Whether it's AI-generated or hand-written, only the physical behavior on the
 metal (or an emulator) proves what actually ran.
@@ -64,8 +64,8 @@ Claims rest on reproducible artifacts.
 
 FOCUS AREAS
 
-Four technical surfaces connect engineers working without an operating system
-across shared targets and checks.
+Four technical areas where engineers working without an operating system
+overlap.
 
 Bare-metal execution
 
@@ -108,8 +108,8 @@ do?
 
 Pick one target and one claim.
 
-   A board or an emulator, and one behavior you can observe: a reset vector, a
-   UART line, a trap, a cycle count.
+   One board or emulator, one observable behavior: a reset vector, a UART line,
+   a trap, a cycle count.
 
 Make it reproducible before you make it impressive.
 
@@ -137,8 +137,8 @@ Memtest86+: bare-metal memory diagnostics. https://github.com/memtest86plus/memt
 rust-raspberrypi-OS-tutorials: bare-metal Raspberry Pi tutorials in Rust. https://github.com/rust-embedded/rust-raspberrypi-OS-tutorials
 
 
-These are starting points, not a boundary. Working on something precise that is
-not listed? This page is editable.
+Starting points, not a boundary. Working on something precise that is not
+listed? Add it here.
 
 
 OSless. osless.net.
