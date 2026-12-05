@@ -18,11 +18,11 @@ GitHub merges when the check passes. Two tiers.
 | Path | Barrier |
 |---|---|
 | `labs/<you>/` | none. No approval is required, and a failed experiment belongs in the record. |
-| `core/`, `.github/` | the owner's review, plus the evidence `core/README.md` requires. |
+| `libs/`, `.github/` | the owner's review, plus the evidence `libs/README.md` requires. |
 
 Workflow and CODEOWNERS changes need the owner's review. Everything else can self-merge.
 
-A lab promotes material to `core/` in a separate pull request, with the
+A lab promotes material to `libs/` in a separate pull request, with the
 measurement that justifies it.
 
 Write access is required to merge. If you contribute regularly, ask for it. Until then, open the PR and a maintainer will merge it.
