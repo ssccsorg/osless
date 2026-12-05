@@ -248,18 +248,12 @@
       ol,
       ul {
         margin: 26px 0 0;
-        padding-left: 1.4em;
+        padding-left: 0;
+        list-style: none;
       }
 
       li {
         margin-bottom: 18px;
-        padding-left: 4px;
-      }
-
-      li::marker {
-        color: var(--muted);
-        font-family: var(--mono);
-        font-size: 0.9em;
       }
 
       li:last-child {
@@ -379,7 +373,7 @@
             in your hands.
           </p>
 
-          <ol>
+          <ul>
             <li>
               <h3>No hidden layers between code and machine.</h3>
               <p>
@@ -408,7 +402,7 @@
                 text. A target or a simulator tells you what the machine did.
               </p>
             </li>
-          </ol>
+          </ul>
         </section>
 
         <section id="scope" class="section" aria-labelledby="scope-title">
@@ -464,7 +458,7 @@
             Answer one question with hardware or an emulator: what did the machine actually do?
           </p>
 
-          <ol>
+          <ul>
             <li>
               <h3>Pick one target and one claim.</h3>
               <p>A board or an emulator, and one behavior you can observe: a reset vector, a UART line, a trap, a cycle count.</p>
@@ -477,7 +471,7 @@
               <h3>Write down what happened.</h3>
               <p>The command, the toolchain, and the result. A failure with the exact point where it stopped is a result.</p>
             </li>
-          </ol>
+          </ul>
         </section>
 
         <section id="fellows" class="section" aria-labelledby="fellows-title">
