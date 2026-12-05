@@ -60,12 +60,9 @@ Three rules follow.
 
 ## Merge barrier
 
-| Path | Barrier |
-|---|---|
-| `labs/<lab>/` | none. No approval required. |
-| `libs/`, `.github/` | the owner's review. `libs/` is a shelf, not a dependency. |
-
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+One required check, no approval. `check` reads the diff: the site rules when
+`www/` changes, the build when a lab changes, nothing otherwise. See
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Index
 
