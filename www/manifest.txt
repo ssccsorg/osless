@@ -8,12 +8,11 @@ Systems that execute, store state, and verify a run without an operating system.
 
 OSless is a gathering of developers who build without an operating system. Some
 are here to get one board to boot; some are here to rethink the execution layer.
-Both belong. Nobody knows yet what will come out of it, and there is no required
-folder structure. We assume you are already an experienced developer. Open a
-pull request.
+Both belong. Nobody knows yet what will come out of it. We assume you are
+already an experienced developer. Take a directory and work in it your own way.
 
-Open a PR: https://github.com/ssccsorg/osless
-Start here: https://osless.net/#start
+Take a directory: https://osless.net/#start
+Source: https://github.com/ssccsorg/osless
 
 
 WHY THE LIMIT
@@ -102,16 +101,10 @@ good place to start.
    Record exact toolchain versions, source revisions, build flags, and image
    digests.
 
-3. Submit a minimal reproduction.
+3. Take a directory.
 
-   Open an issue or RFC with what you have.
-   https://github.com/ssccsorg/osless/issues
-
-4. Contribute by PR.
-
-   This site belongs to its participants. Send a pull request with target
-   manifests, startup and linker files, test cases, failure records, or edits
-   to this page itself.
+   One directory per topic, introduced in its own README in your own words.
+   Pull requests are auto-approved, and you own that folder.
    https://github.com/ssccsorg/osless
 
 
@@ -137,5 +130,9 @@ Memtest86+: bare-metal memory diagnostics. https://github.com/memtest86plus/memt
 rust-raspberrypi-OS-tutorials: bare-metal Raspberry Pi tutorials in Rust. https://github.com/rust-embedded/rust-raspberrypi-OS-tutorials
 
 
-OSless. osless.net. Owned by participants via PR:
+The areas above are starting points, not the map. Holding a precise problem that is not
+here? Send a pull request that adds it to this page.
+
+
+OSless. osless.net. One directory per topic, owned by its author:
 https://github.com/ssccsorg/osless
