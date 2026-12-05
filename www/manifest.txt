@@ -104,7 +104,7 @@ good place to start.
 3. Take a directory.
 
    One directory per topic, introduced in its own README in your own words.
-   Pull requests are auto-approved, and you own that folder.
+   No approval is required, and you own that folder.
    https://github.com/ssccsorg/osless
 
 
