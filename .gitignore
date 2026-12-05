@@ -7,11 +7,11 @@ dist/
 .env.*
 !.env.example
 
-# 00-witness build products
-00-witness/build/
-00-witness/*.log
-00-witness/firmware/esp32/build/
-00-witness/firmware/esp32/sdkconfig
-00-witness/firmware/esp32/sdkconfig.old
-00-witness/firmware/esp32/dependencies.lock
+# lab build products
+labs/metasmile/execution-witness/build/
+labs/metasmile/execution-witness/*.log
+labs/metasmile/execution-witness/firmware/esp32/build/
+labs/metasmile/execution-witness/firmware/esp32/sdkconfig
+labs/metasmile/execution-witness/firmware/esp32/sdkconfig.old
+labs/metasmile/execution-witness/firmware/esp32/dependencies.lock
 *.vcd
