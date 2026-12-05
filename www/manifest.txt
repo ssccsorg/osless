@@ -103,9 +103,10 @@ do?
 
 3. Leave the record where you work.
 
-   labs/ is yours, one directory per topic; libs/ is shared, one per function.
-   Record the command and the failure, edit your lab, and leave the trace.
-   https://github.com/ssccsorg/osless
+   labs/ is yours, one directory per topic. libs/ is a shelf you copy from and
+   never link to. Edit your lab, leave the trace.
+   Record format: https://github.com/ssccsorg/osless/blob/main/labs/README.md
+   Shared material: https://github.com/ssccsorg/osless/blob/main/libs/README.md
 
 
 EXAMPLE REPRODUCTION RECORD

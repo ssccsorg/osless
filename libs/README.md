@@ -1,16 +1,19 @@
 # libs
 
-Shared equipment: utilities, harnesses, and gates more than one lab uses.
+Reference material: utilities, harnesses, and gates worth copying.
 
-One directory per function, so a consumer finds it without asking.
+One directory per function.
 
 ```
 libs/<function>/
 ```
 
-A lab copies what it needs and promotes only when a second lab would otherwise
-copy it. Promotion is its own pull request, with the command, the measurement,
-and the failure the material is known not to catch.
+Nothing depends on this tree. A lab copies what it needs into its own directory
+and owns that copy, bugs included.
 
-A shared directory changes through its own pull request. Reaching into it from
-another lab's work is the interference this layout exists to prevent.
+There is no version here, no lockfile, and no build that reads from `libs/`. That
+is deliberate. A shared dependency is a place where independent work waits on
+other work, and a shelf cannot hold anyone up.
+
+A fix belongs in the copy that needed it. If the material should stay current for
+the next reader, replace the shelf copy in its own pull request.

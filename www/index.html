@@ -319,33 +319,6 @@
         padding-right: 24px;
       }
 
-      pre {
-        margin: 26px 0 0;
-        padding: 16px 18px;
-        overflow-x: auto;
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: 2px;
-        font: 13px/1.6 var(--mono);
-      }
-
-      pre code {
-        font-size: inherit;
-      }
-
-      .record-label {
-        margin: 32px 0 0;
-        color: var(--muted);
-        font-family: var(--mono);
-        font-size: 12px;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-      }
-
-      .record-label + pre {
-        margin-top: 10px;
-      }
-
       .site-footer {
         padding: 30px 0 46px;
         color: var(--muted);
@@ -552,17 +525,14 @@
             </li>
             <li>
               <h3>Leave the record where you work.</h3>
-              <p><code>labs/</code> is yours, one directory per topic; <code>libs/</code> is shared, one per function. Record the command and the failure, edit your lab, and leave the trace.</p>
+              <p><code>labs/</code> is yours, one directory per topic. <code>libs/</code> is a shelf you copy from and never link to. Edit your lab, leave the trace.</p>
             </li>
           </ol>
 
-          <p class="record-label">Example run note</p>
-          <pre><code>target:    qemu-riscv64-virt
-toolchain: riscv64-unknown-elf-gcc 14.2.0
-commit:    &lt;sha&gt;
-command:   make run
-expected:  jumps to 0x80000000 and prints "ok" on uart0
-observed:  jumps to 0x80000000; hangs before uart init</code></pre>
+          <p>
+            <a href="https://github.com/ssccsorg/osless/blob/main/labs/README.md">Record format</a>
+            and <a href="https://github.com/ssccsorg/osless/blob/main/libs/README.md">shared material</a>.
+          </p>
         </section>
 
         <section id="fellows" class="section" aria-labelledby="fellows-title">
