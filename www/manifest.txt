@@ -6,99 +6,86 @@ Welcome to the limit.
 
 Bare Computing Guild · Exploring beyond OS abstractions.
 
-OSless is a semi-decentralized (because the repository still lives on GitHub)
-guild of veteran developers building without a host OS. Feel free to
-cross or dismantle the hardware-software boundary from your own workspace.
+OSless is a semi-decentralized guild (bound only by GitHub's infrastructure) of
+veteran builders, tinkerers, and researchers working without a host OS. Anyone
+working this close to the hardware needs a room of their own: a space to speak
+freely, tinker recklessly, and dismantle the hardware-software boundary.
+
 Whether it's AI-generated or hand-written, only the physical behavior on the
 metal (or an emulator) proves what actually ran.
 
-Every veteran engineer needs a room of their own: a space to speak freely,
-tinker recklessly, and do things exactly their way.
+We don't do PR farming or open-source celebrity drama. Use whatever tool gets the
+physics right; we don't care if an LLM wrote it. Ethics and prestige aren't
+written in READMEs; they are proven by the compiled binary and the state left
+on the flash. We are here for the artifacts, not for our own names.
 
-We don't care if an LLM wrote the code. Use whatever tool gets the physics
-right. We don't do PR farming or GitHub celebrity drama.
-
-Ethics and prestige aren't written in READMEs; they are proven by the compiled
-binary and the state left on the flash. This is not a vanity playground.
-
-We are here for the artifacts, not for our own names.
-
-Night's Watch without the fantasy: no OS beneath your feet, only bare metal,
-serial silence, and a linker script fighting back.
+Night's Watch without the fantasy: cold, hungry, and dangerous. No OS beneath
+your feet, only bare metal, a linker script fighting back, and peers who have
+your back. Alone in your room, together on the wall.
 
 Start: https://osless.net/#start
 Source: https://github.com/ssccsorg/osless
 
 
-WHY THE LIMIT
+WHY BUILD WITHOUT AN OS
 
-Generating instructions is cheap; proving what a machine actually did is the
-bottleneck. When an operating system, runtime daemon, or database sits in the
-path, execution depends on layers you did not write or audit. Removing the OS
-turns memory, timing, recovery, and verification into explicit contracts.
+An operating system brings scheduling, abstractions, and background machinery
+you did not ask for or write. Stepping past it leaves memory layout, hardware
+access, and execution flow in your hands.
 
-AI generates code; engineers own the boundary.
+No hidden layers between code and machine.
 
-   Model output without hardware contracts, memory bounds, and reproducible
-   checks cannot be trusted on physical machines. We use AI to generate code
-   while keeping authority and verification in engineering hands.
+   Syscalls, background daemons, and implicit abstractions obscure what is
+   actually running. Without an OS, the execution path is the one you put in
+   place.
 
-State is bound to addresses and media.
+Memory and hardware are addressed directly.
 
-   Registers, SRAM, flash sectors, and blocks have explicit addresses,
-   lifetimes, and write limits. Nothing hides behind an implicit cache or
-   background service.
+   Sections, stacks, registers, MMIO, and flash behave on their own terms. You
+   place code and state where they belong instead of negotiating with a kernel.
 
-Failure and recovery are defined up front.
+Startup, interrupts, and faults are explicit.
 
-   Reset vectors, watchdogs, brownouts, power loss, and fallback images are
-   built and tested as part of the system rather than left to an external layer.
+   Reset entry, stack setup, traps, timers, and failure paths are part of the
+   binary itself, not outsourced to a general-purpose runtime.
 
-Claims rest on reproducible artifacts.
+Generated code meets real constraints.
 
-   A pinned toolchain, build command, image digest, execution trace, and
-   observed state make a claim checkable. Bring the evidence in whatever form
-   fits the work. A record is strongest when it is recomputable from its inputs
-   and its permissions are explicit.
+   LLMs can draft routines fast, but hardware and emulators do not care about
+   plausible text. A target or a simulator tells you what the machine did.
 
 
 FOCUS AREAS
 
-Four technical areas where engineers working without an operating system
-overlap.
+Four areas shared by anyone working without an operating system.
 
 Bare-metal execution
 
    Reset vectors, startup stubs, linker scripts, freestanding and no_std
-   binaries, and model or inference execution without a host OS.
+   binaries, and inference without a host OS.
 
 Direct state and storage
 
    MMIO, flash erase and program cycles, wear behavior, atomic state updates,
-   and self-contained record formats without an external database engine.
+   and record formats that need no database engine.
 
 Reproducible verification
 
    QEMU, Renode, deterministic host harnesses, logic captures, and hardware
-   runs checked against identical inputs and recorded state.
+   runs checked against identical inputs.
 
 Open records and RFCs
 
    Target manifests, toolchain pins, build scripts, and failure logs published
-   alongside the code so another engineer can run the same check.
+   with the code, so another engineer can run the same check.
 
 
-TARGET CONTRACT
+TARGET NOTES
 
-A target is only portable and verifiable when its assumptions are written down
-in a machine-readable manifest.
+A board or an emulator needs its assumptions written down: entry, memory,
+peripherals, build, and behavior. The field list is in the record format.
 
-entry     reset vector, initial stack, CPU privilege or execution mode
-memory    regions, access permissions, load and link addresses, aliases
-devices   MMIO ranges, interrupt lines, clock and timing assumptions
-image     binary format, load address, cryptographic digest
-recovery  watchdog behavior, fallback image rules, power-loss handling
-evidence  toolchain version, exact build and run commands, trace, observed state
+Record format: https://github.com/ssccsorg/osless/blob/main/labs/README.md
 
 
 START HERE
@@ -118,15 +105,15 @@ Make it reproducible before you make it impressive.
 
 Write down what happened.
 
-   The command, the toolchain, and the result. A failure with the exact point
-   where it stopped is a result.
+   The command, the toolchain, and what you saw. The exact point where it
+   stopped is the valuable part.
 
 
-EXAMPLES
+ADJACENT WORK
 
-These are tools, not the guild. The guild is not another functional layer: it
-works above them, on design and abstraction questions that only appear at the
-metal.
+These are the tools, not the guild. The guild is not another functional layer:
+it works above them, on design and abstraction questions that only appear at
+the metal.
 
 llm.asm: LLM inference and a bare-metal OS in pure x86-64 assembly, zero libc. https://github.com/alesha-pro/llm.asm
 coreboot: firmware initialization and payload handoff. https://github.com/coreboot/coreboot
@@ -138,7 +125,7 @@ rust-raspberrypi-OS-tutorials: bare-metal Raspberry Pi tutorials in Rust. https:
 
 
 Starting points, not a boundary. Working on something precise that is not
-listed? Add it here.
+listed? Add a lab and link it here.
 
 
 OSless. osless.net.
