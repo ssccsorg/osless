@@ -369,7 +369,7 @@
           <h1 id="hero-title">Welcome to the limit.</h1>
           <p class="subline">Bare Computing Guild · Exploring beyond OS abstractions.</p>
           <p class="lede">
-              OSless is a gathering of developers building without a host OS. Full AI or pure hand-coded assembly—only physical and electrical behavior on hardware or emulators proves what ran. Whatever comes of it is welcome. 
+              OSless is a gathering of developers building without a host OS. AI-generated or hand-written: only physical and electrical behavior on hardware or an emulator proves what ran. 
           </p>
           <figure class="hero-figure">
             <img src="./nw.jpeg" alt="Illustration of rangers with drawn swords in a snowy forest.">
@@ -377,7 +377,7 @@
               &copy; Tomasz Jedruszek, Fantasy Flight Games
             </figcaption>
           </figure>
-          <a href="https://en.wikipedia.org/wiki/List_of_A_Song_of_Ice_and_Fire_characters#Night's_Watch">Night's Watch</a> without the fantasy: no OS beneath your feet, only bare metal, serial silence, and a linker script fighting back.
+          Night's Watch without the fantasy: no OS beneath your feet, only bare metal, serial silence, and a linker script fighting back.
           <p class="actions">
               
             <a href="#start">Start here</a>
@@ -389,8 +389,8 @@
           <h2 id="why-title">Why build without an OS</h2>
           <p class="lead">
             An operating system brings scheduling, abstractions, and background machinery you did not
-            ask for or write. Stepping past it leaves the cold edge to people who want memory
-            layout, hardware access, and execution flow in their own hands.
+            ask for or write. Stepping past it leaves memory layout, hardware access, and execution flow
+            in your hands.
           </p>
 
           <ol>
@@ -419,7 +419,7 @@
               <h3>Generated code meets real constraints.</h3>
               <p>
                 LLMs can draft routines fast, but hardware and emulators do not care about plausible
-                text. Running on a target or simulator tells you what actually works.
+                text. A target or a simulator tells you what the machine did.
               </p>
             </li>
           </ol>
@@ -428,37 +428,36 @@
         <section id="scope" class="section" aria-labelledby="scope-title">
           <h2 id="scope-title">Focus areas</h2>
           <p class="lead">
-            Early areas where developers holding the line without an operating system naturally
-            overlap.
+            Four technical surfaces connect engineers working without an operating system.
           </p>
 
           <ul>
             <li>
-              <h3>Boot and bare-metal execution</h3>
+              <h3>Bare-metal execution</h3>
               <p>
-                Reset vectors, assembly or C/Rust startup, linker scripts, freestanding and
-                <code>no_std</code> binaries, and running code straight on silicon or emulators.
+                Reset vectors, startup stubs, linker scripts, freestanding and
+                <code>no_std</code> binaries, and inference without a host OS.
               </p>
             </li>
             <li>
-              <h3>Hardware and direct state</h3>
+              <h3>Direct state and storage</h3>
               <p>
-                MMIO registers, UART/GPIO/timers, flash and block storage, and keeping state
-                without pulling in a full OS or database stack.
+                MMIO, flash erase and program cycles, wear behavior, atomic state updates, and
+                record formats that need no database engine.
               </p>
             </li>
             <li>
-              <h3>Emulators, probes, and notes</h3>
+              <h3>Reproducible verification</h3>
               <p>
-                QEMU, Renode, logic analyzers, serial logs, and short notes on what booted, what
-                hung, and why.
+                QEMU, Renode, deterministic host harnesses, logic captures, and hardware runs
+                checked against identical inputs.
               </p>
             </li>
             <li>
-              <h3>Minimal setups and snippets</h3>
+              <h3>Open records and RFCs</h3>
               <p>
-                Small target descriptions, build commands, linker fragments, and reproducible
-                failures shared so others can run the same thing.
+                Target manifests, toolchain pins, build scripts, and failure logs published with
+                the code, so another engineer can run the same check.
               </p>
             </li>
           </ul>
@@ -467,7 +466,7 @@
         <section id="contract" class="section" aria-labelledby="contract-title">
           <h2 id="contract-title">Target notes</h2>
           <p class="lead">
-            When sharing a board or emulator setup, a few basic details save everyone guesswork.
+            When sharing a board or emulator setup, a few details save guesswork.
           </p>
 
           <div class="table-scroll">
@@ -538,7 +537,7 @@
         <section id="fellows" class="section" aria-labelledby="fellows-title">
           <h2 id="fellows-title">Fellows</h2>
           <p class="lead">
-            Projects and builders already working close to the metal without waiting for a full OS.
+            Projects already working close to the metal, with no OS underneath.
           </p>
           <ul class="fellows">
             <li><a href="https://github.com/alesha-pro/llm.asm">llm.asm</a>: LLM inference and a bare-metal OS in pure x86-64 assembly, zero libc.</li>
