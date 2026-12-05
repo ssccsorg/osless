@@ -4,8 +4,7 @@ Exploring beyond OS abstractions.
 
 Source for [osless.net](https://osless.net), and the repository the site describes.
 
-The page is a summary for a visitor. This file is the working model for anyone
-already inside it.
+The page is a summary for a visitor. This file is the working model.
 
 ## The model
 
@@ -76,33 +75,18 @@ libs/                               shared material, currently empty
 
 ## The site
 
-`www/index.html` is a single file with inline CSS, one plain text mirror, no
-build, no runtime, and no client-side JavaScript. Edit `index.html` and
-`manifest.txt` together, because the mirror is the same content in plain text.
-The deployed CSP sets `script-src 'none'`.
+`www/index.html` is a single file with inline CSS, no build, no runtime, and no
+client-side JavaScript. `manifest.txt` carries the same content in plain text.
+The deployed CSP sets `script-src 'none'`, so nothing in the page can execute.
+`python3 -m http.server 4321 --directory www` serves it.
 
-```
-python3 -m http.server 4321 --directory www
-```
+## Publishing
 
-Open `http://127.0.0.1:4321/`.
+A merge to `main` publishes `www/` to Cloudflare Pages under the `osless-www`
+project. The deploy job runs in an environment restricted to `main` and takes
+the account and token from that environment, so another branch cannot read them.
+`osless.net` is a proxied CNAME to the Pages host.
 
-## Verify
-
-```
-curl -sI https://osless-www.pages.dev/ | grep -i content-security-policy
-curl -s https://osless-www.pages.dev/manifest.txt | head -3
-```
-
-The first prints a CSP containing `script-src 'none'`. The second prints
-`OSLESS`, `osless.net`, and `kernel: none`.
-
-## Deploy
-
-Push to `main`. CI checks `www/` on pull requests and deploys it to Cloudflare
-Pages `osless-www` on pushes, with `CF_PAGES_DEPLOY` and `CF_ACCOUNT_ID` from the
-deployment environment, restricted to `main`. The custom domain is a proxied
-CNAME from `osless.net` to `osless-www.pages.dev`.
-
-DNS and HTTPS setup: `.github/workflows/cf-setup.yml`, run manually with
-`CF_DNS_TOKEN` in the same environment.
+DNS and HTTPS are configured by a manual workflow,
+`.github/workflows/cf-setup.yml`, which reads its own token from the same
+environment.
