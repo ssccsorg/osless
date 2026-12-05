@@ -3,6 +3,8 @@
 One required check, no approvals. A pull request merges when `check` is green,
 and `check` reads every path.
 
+The ethos behind these rules is in [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
 ## The gate
 
 `check` selects suites from the diff against the base branch.

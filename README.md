@@ -23,6 +23,9 @@ A lab owns its directory and answers for it. There is no approval gate on
 `labs/`. A failed experiment stays in the record, because the failure saves the
 next reader more time than a clean result.
 
+What a contribution is judged by is stated in
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
 ## Shared material
 
 There are two kinds, and the difference matters.
@@ -101,6 +104,8 @@ One required check, no approval. `check` reads the diff: the site rules when
 www/                                the site, one HTML file and a text mirror
 labs/metasmile/execution-witness/   external observer for timing and control flow
 libs/                               shared material, currently empty
+CODE_OF_CONDUCT.md                  what a contribution is judged by
+CONTRIBUTING.md                     the gate and the paths
 ```
 
 ## The site
