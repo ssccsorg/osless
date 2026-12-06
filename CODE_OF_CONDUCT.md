@@ -7,8 +7,8 @@ what it is not.
 
 A model wrote it, a person wrote it, or the two argued. None of that is evidence
 of anything. A patch is judged by what it does on a target or an emulator, and by
-whether the next engineer can repeat it. Nobody is asked to declare how the code
-was produced, and nobody is credited or discredited for it.
+whether the next engineer can repeat it. Nobody declares how the code was
+produced, and nobody is credited or discredited for it.
 
 The corollary is blunt. A model that gets you to a correct result faster is a
 good tool, and refusing it on principle is a preference. Preferences do not
@@ -34,13 +34,13 @@ to be noticed gets called out once and then ignored.
 
 A README can promise anything. A binary either runs or it does not, and a flash
 image either holds state or it does not. A claim about care, safety, or intent is
-a claim about behaviour, and it is checked the same way as any other.
+a claim about behaviour, and it is checked like any other.
 
 ## Rooms
 
-Every participant gets a directory and the freedom to work badly in it. Nobody
-edits another person's directory. Disagreement happens in the open, in an issue
-or a pull request, and evidence settles it, not volume.
+Every participant gets a room and the freedom to work badly in it. Nobody edits
+another person's room. Disagreement happens in the open, in an issue or a pull
+request, and evidence settles it, not volume.
 
 ## Scope and enforcement
 
