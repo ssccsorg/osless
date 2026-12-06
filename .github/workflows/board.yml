@@ -57,6 +57,14 @@ jobs:
           fi
           echo "CLOUDFLARE_API_TOKEN=$token" >> "$GITHUB_ENV"
 
+      - name: Ensure the Pages project
+        if: steps.credentials.outputs.ready == 'true'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@4.171.0 pages project create osless-space --production-branch=main 2>&1 | tee /tmp/pages-project.log || true
+          grep -qiE 'already exists|Successfully created' /tmp/pages-project.log
+
       - name: Deploy to Cloudflare Pages
         if: steps.credentials.outputs.ready == 'true'
         env:
