@@ -15,3 +15,18 @@ labs/metasmile/execution-witness/firmware/esp32/sdkconfig
 labs/metasmile/execution-witness/firmware/esp32/sdkconfig.old
 labs/metasmile/execution-witness/firmware/esp32/dependencies.lock
 *.vcd
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# board build
+board/out/
+
+# board app
+board/app/skene/
+board/app/node_modules/
+board/app/dist/
+board/app/projects.json
+board/app/scenario/
+board/app/manifest.json

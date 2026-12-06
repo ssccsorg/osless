@@ -32,9 +32,11 @@ jobs:
           base='${{ github.event.pull_request.base.sha }}'
           changed=$(git diff --name-only "$base"...HEAD)
           if printf '%s\n' "$changed" | grep -q '^www/'; then site=1; else site=0; fi
+          if printf '%s\n' "$changed" | grep -q '^board/'; then board=1; else board=0; fi
+          if printf '%s\n' "$changed" | grep -q '^board/app/'; then app=1; else app=0; fi
           labs=$(printf '%s\n' "$changed" | grep '^labs/' | cut -d/ -f1-3 | sort -u \
                  | while read -r d; do if [ -f "$d/Makefile" ]; then printf '%s ' "$d"; fi; done || true)
-          printf 'site=%s\nlabs=%s\n' "$site" "$labs" >> "$GITHUB_OUTPUT"
+          printf 'site=%s\nlabs=%s\nboard=%s\napp=%s\n' "$site" "$labs" "$board" "$app" >> "$GITHUB_OUTPUT"
 
       - name: Static site
         if: steps.sel.outputs.site == '1'
@@ -70,6 +72,24 @@ jobs:
             make -C "$d" synth
             echo "::endgroup::"
           done
+
+      - name: Board
+        if: steps.sel.outputs.board == '1'
+        run: make -C board lint test
+
+      - uses: actions/setup-node@v4
+        if: steps.sel.outputs.app == '1'
+        with:
+          node-version: '22'
+
+      - name: Board app
+        if: steps.sel.outputs.app == '1'
+        run: |
+          make -C board board
+          cd board/app
+          node tools/frame.mjs
+          npm install
+          npm run build
 
   deploy:
     if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' }}
