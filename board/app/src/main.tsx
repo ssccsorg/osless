@@ -5,6 +5,8 @@ import '@ssccsorg/skene-view-map';
 import '@ssccsorg/skene-view-shell';
 import '@ssccsorg/skene-view-graph';
 import { Frame, offTheShelf } from '@ssccsorg/skene-frame';
+// The record's own detail, installed before the frame draws a member.
+import './panels';
 import { brand } from './brand';
 import './styles.css';
 

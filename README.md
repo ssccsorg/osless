@@ -91,6 +91,11 @@ LICENSING.md                        the three licenses and their paths
 client-side JavaScript. The deployed CSP sets `script-src 'none'`, so nothing in
 the page can execute. `python3 -m http.server 4321 --directory www` serves it.
 
+## Supporting infrastructure
+
+`www/` and `board/` serve the record. They are auxiliary infrastructure and not the
+project's work, so they are not counted in any measure of the project's code volume.
+
 ## Publishing
 
 A merge to `main` publishes `www/` to Cloudflare Pages under the `osless-www`

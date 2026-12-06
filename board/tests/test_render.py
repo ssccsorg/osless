@@ -65,6 +65,11 @@ class Board(unittest.TestCase):
         with self.assertRaises(ValueError):
             render.validate(bad)
 
+    def test_every_place_declares_the_record_panel(self):
+        for document in self.board["projects"]:
+            place = next(item["at"] for item in document["resources"] if item["kind"] == "place")
+            self.assertEqual(place["memberPanel"], "osless-record")
+
     def test_real_board_validates(self):
         entries = project.scan(REPO)
         board, manifest = render.assemble(entries, "test")

@@ -21,6 +21,7 @@ KNOWN_RESOURCES = {
 }
 VIEW = [0, 0, 640, 360]
 AT = [320, 180]
+MEMBER_PANEL = "osless-record"
 
 
 def board_id(entry):
@@ -73,6 +74,7 @@ def document(entry, azimuth):
                 "at": {
                     "view": list(VIEW),
                     "sector": [azimuth, 40],
+                    "memberPanel": MEMBER_PANEL,
                     "units": {ident: unit(entry)},
                 },
             },
