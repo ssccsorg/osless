@@ -1,0 +1,14 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+/* The frame's palette. This deployment sets no --mark, so it keeps the frame's own ink. */
+@import '../skene/packages/frame/tokens.css';
+
+/* The frame and the packages this deployment draws with are scanned beside this app, so a
+   class they write is a class Tailwind kept, one line a package. */
+@source '../skene/packages/ui/src';
+@source '../skene/packages/frame/src';
+@source '../skene/packages/view-media/src';
+@source '../skene/packages/view-map/src';
+@source '../skene/packages/view-shell/src';
+@source '../skene/packages/view-graph/src';
+@source './';

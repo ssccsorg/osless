@@ -22,3 +22,11 @@ __pycache__/
 
 # board build
 board/out/
+
+# board app
+board/app/skene/
+board/app/node_modules/
+board/app/dist/
+board/app/projects.json
+board/app/scenario/
+board/app/manifest.json
