@@ -75,16 +75,22 @@ the same firmware carry the same cost.
 make synth       # netlist and resource count, no pins
 make pins        # ports, constraints, and firmware pins agree
 make bitstream   # place and route, then ecppack (needs nextpnr-ecp5)
+make jtag        # SVF through OpenOCD and CMSIS-DAP (verified on the bench)
 make program     # copy the bitstream to the mounted iCELink disk
 ```
 
 `make bitstream` prints the nextpnr timing report and writes
-`build/witness.bit`. `make program` copies that file to `$(ICELINK)`, default
-`/Volumes/iCELink`, and the iCELink flashes on write.
+`build/witness.bit`. `make jtag` is the working programming path here:
+OpenOCD drives the ECP5 over CMSIS-DAP, with the tap fixed at 8 bit IR and
+IDCODE `0x41111043`.
+
+The iCELink disk path is kept but does not work on macOS 15. This DAPLink build
+rejects the write order the host produces and leaves `File sent out of order by
+PC` in `FAIL.TXT`. Use `make jtag`. On Linux the observer is `/dev/ttyACM*`.
 
 On macOS the observer's serial is the DAPLink CDC, `/dev/cu.usbmodem*`. The
 CH340 port, `/dev/cu.wchusbserial*`, belongs to the ESP32 console and must not
-be handed to the host tool. On Linux the observer is `/dev/ttyACM*`.
+be handed to the host tool.
 
 ## Sources
 
@@ -93,8 +99,20 @@ clock (P6) and the iCELink UART (B9, A9), and `schematic/README.md` for the
 SODIMM edge table. The ball names are fixed by the package; the header labels on
 a particular breakout are not, so confirm them once with a blink and a meter.
 
+## Bring-up status
+
+Verified against the board in hand:
+
+- JTAG reaches the ECP5: IDCODE `0x41111043`, 8 bit IR.
+- `make jtag` programs a design through OpenOCD and CMSIS-DAP, 618 commands, 0 errors.
+- A loopback design that ties `uart_txd` to `uart_rxd` returns every byte it is sent, so the iCELink CDC and the B9/A9 pair are correct.
+- The observer places and routes at 47.71 MHz against a 25 MHz target.
+
+Open:
+
+- The observer and a transmit-only test are silent on the CDC. The reset pin reads high through the internal pull-up, so reset is not the cause. A counter clocked from P6 does not advance, which points at the oscillator or the P6 assumption. Confirm the 25 MHz oscillator on the part in hand before trusting the 25 MHz default.
+
 ## Not yet measured
 
-Place and route has not been run on this part, so the worst-case Fmax is unknown
-until `make bitstream` runs. Ground offset between the two boards is a wiring
-property, not a design property, and it has to be measured on the bench.
+Ground offset between the two boards is a wiring property, not a design property,
+and it has to be measured on the bench.

@@ -21,10 +21,12 @@ LPF       := rtl/w_pins.lpf
 NEXTPNR   ?= nextpnr-ecp5
 ECPPACK   ?= ecppack
 ICELINK   ?= /Volumes/iCELink
+OCD       ?= openocd
+IDCODE    ?= 0x41111043
 
 LINT_FLAGS := -Wall -Wno-fatal -Wno-PINMISSING -Wno-UNUSEDSIGNAL -Wno-DECLFILENAME
 
-.PHONY: all lint sim test synth clean pins place bitstream program
+.PHONY: all lint sim test synth clean pins place bitstream svf jtag program
 
 all: lint sim test
 
@@ -63,16 +65,28 @@ synth: $(BUILD)/witness.json
 pins:
 	python3 tools/check_pins.py rtl/w_top.v $(LPF) firmware/esp32/main/witness_probe.c
 
-place: $(BUILD)/witness.json
+$(BUILD)/witness.config: $(BUILD)/witness.json $(LPF)
 	@command -v $(NEXTPNR) >/dev/null 2>&1 || { \
 		echo "$(NEXTPNR) is required for place and route; see docs/board.md"; exit 1; }
-	$(NEXTPNR) $(DEVICE) --json $< --lpf $(LPF) --textcfg $(BUILD)/witness.config --timing
+	$(NEXTPNR) $(DEVICE) --json $< --lpf $(LPF) --textcfg $@
 
-bitstream: place
+$(BUILD)/witness.bit: $(BUILD)/witness.config
 	@command -v $(ECPPACK) >/dev/null 2>&1 || { \
 		echo "$(ECPPACK) is required for the bitstream"; exit 1; }
-	$(ECPPACK) --compress $(BUILD)/witness.config $(BUILD)/witness.bit
-	@echo "$(BUILD)/witness.bit is ready for the iCELink disk"
+	$(ECPPACK) --compress $< $@
+
+$(BUILD)/witness.svf: $(BUILD)/witness.config
+	$(ECPPACK) --svf $@ $<
+
+place: $(BUILD)/witness.config
+bitstream: $(BUILD)/witness.bit
+svf: $(BUILD)/witness.svf
+
+jtag: $(BUILD)/witness.svf
+	$(OCD) -f interface/cmsis-dap.cfg \
+		-c "transport select jtag" -c "adapter speed 1000" \
+		-c "jtag newtap ecp5 tap -irlen 8 -expected-id $(IDCODE)" \
+		-c "init" -c "svf $<" -c "shutdown"
 
 program: bitstream
 	@test -d $(ICELINK) || { \

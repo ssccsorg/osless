@@ -42,9 +42,10 @@ IOBUF PORT "ev_tag[6]" IO_TYPE=LVCMOS33;
 LOCATE COMP "ev_tag[7]" SITE "A2";
 IOBUF PORT "ev_tag[7]" IO_TYPE=LVCMOS33;
 
-# led0 is the on-board LED at A12. led1 and led2 are spare edge pins.
+# led0 is the on-board LED at A12. The bank is 3.3 V because the iCELink UART
+# shares it; led1 and led2 are spare edge pins.
 LOCATE COMP "led0" SITE "A12";
-IOBUF PORT "led0" IO_TYPE=LVCMOS25;
+IOBUF PORT "led0" IO_TYPE=LVCMOS33;
 LOCATE COMP "led1" SITE "C1";
 IOBUF PORT "led1" IO_TYPE=LVCMOS33;
 LOCATE COMP "led2" SITE "C2";
