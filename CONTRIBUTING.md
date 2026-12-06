@@ -1,11 +1,20 @@
 # Contributing
 
-One required check, no approvals. A pull request merges when `check` is green,
-and `check` reads every path.
+One required check, no approvals. A pull request merges when `check` is green.
 
 The ethos behind these rules is in [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
-## The gate
+## Take a room
+
+```
+labs/<lab>/<topic>/   yours, one room per topic
+libs/<function>/      a shelf you copy from and cite
+```
+
+`labs/<lab>/` is yours. Open a topic under it whenever you want: no approval
+stands in the way of starting one, and a failed experiment stays in the record.
+
+## Merge on green
 
 `check` selects suites from the diff against the base branch.
 
@@ -13,7 +22,7 @@ The ethos behind these rules is in [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 |---|---|
 | `www/` | the static site rules |
 | `labs/<lab>/<topic>/` | `make lint`, `make test`, `make synth` there |
-| anything else | nothing to build, and the check passes |
+| anything else, or a room without a `Makefile` | nothing to build, and the check passes |
 
 A failing check blocks the merge. It is the only required reviewer. Enable
 auto-merge when you open the pull request and it lands without a second step.
@@ -22,22 +31,18 @@ auto-merge when you open the pull request and it lands without a second step.
 gh pr merge --auto --squash --delete-branch
 ```
 
-No approval is required. `CODEOWNERS` still requests a review on the shared
-paths, which is a notification and not a gate.
+`CODEOWNERS` requests a review on the shared paths. That is a notification and
+not a gate, and any review beyond it is yours to ask for.
 
 The administrative bypass exists for a broken gate. If you use it, say why in the
 commit message.
 
-## Where work goes
+## Share the bench
 
-```
-labs/<lab>/<topic>/   yours, one directory per topic
-libs/<function>/      a shelf you copy from, never link to
-```
-
-A lab owns its directory, including a failed experiment, which stays in the
-record. A lab copies what it needs from `libs/` and cites the commit it came
-from. A shared directory changes through its own pull request.
+A room copies what it needs from `libs/` and cites the commit it came from. A
+shelf entry or a shared directory changes through its own pull request. Reaching
+into shared material from a room is the interference this layout exists to
+prevent.
 
 ## Write access
 
@@ -46,6 +51,5 @@ click. Ask for write access if you contribute regularly.
 
 ## The site
 
-Edit `www/index.html`; it is the whole site. The deployed CSP sets
-`script-src 'none'`, so the site stays free of scripts, build steps, and external
-assets.
+`www/index.html` is the whole site. The deployed CSP sets `script-src 'none'`, so
+the site stays free of scripts, build steps, and external assets.
