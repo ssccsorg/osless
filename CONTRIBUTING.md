@@ -4,17 +4,17 @@ One required check, no approvals. A pull request merges when `check` is green.
 
 The ethos behind these rules is in [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
-## Take a room
+## Where work goes
 
 ```
-labs/<lab>/<topic>/   yours, one room per topic
+labs/<lab>/<topic>/   yours, one directory per topic
 libs/<function>/      a shelf you copy from and cite
 ```
 
-`labs/<lab>/` is yours. Open a topic under it whenever you want: no approval
+`labs/<lab>/` is yours. Create a topic under it whenever you want: no approval
 stands in the way of starting one, and a failed experiment stays in the record.
 
-## Merge on green
+## The gate
 
 `check` selects suites from the diff against the base branch.
 
@@ -22,7 +22,7 @@ stands in the way of starting one, and a failed experiment stays in the record.
 |---|---|
 | `www/` | the static site rules |
 | `labs/<lab>/<topic>/` | `make lint`, `make test`, `make synth` there |
-| anything else, or a room without a `Makefile` | nothing to build, and the check passes |
+| anything else, or a directory without a `Makefile` | nothing to build, and the check passes |
 
 A failing check blocks the merge. It is the only required reviewer. Enable
 auto-merge when you open the pull request and it lands without a second step.
@@ -37,11 +37,11 @@ not a gate, and any review beyond it is yours to ask for.
 The administrative bypass exists for a broken gate. If you use it, say why in the
 commit message.
 
-## Share the bench
+## Shared material
 
-A room copies what it needs from `libs/` and cites the commit it came from. A
+A lab copies what it needs from `libs/` and cites the commit it came from. A
 shelf entry or a shared directory changes through its own pull request. Reaching
-into shared material from a room is the interference this layout exists to
+into shared material from another lab is the interference this layout exists to
 prevent.
 
 ## Write access
