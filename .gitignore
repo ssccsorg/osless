@@ -6,6 +6,9 @@ dist/
 .env
 .env.*
 !.env.example
+__pycache__/
+*.pyc
+.cache/
 
 # lab build products
 labs/metasmile/execution-witness/build/

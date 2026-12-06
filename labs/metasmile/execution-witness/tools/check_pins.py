@@ -7,6 +7,12 @@ otherwise be found only after place and route, or on hardware.
 import re
 import sys
 
+# ESP32-S3: 26 to 32 are the in-package flash bus, 19 and 20 are native USB,
+# and 0, 3, 45, 46 strap the boot mode. An event line cannot use any of them.
+S3_FLASH = set(range(26, 33))
+S3_USB = {19, 20}
+S3_STRAP = {0, 3, 45, 46}
+
 
 def fail(msg):
     print("FAIL: " + msg)
@@ -81,8 +87,15 @@ def main():
         fail("expected 13 probe pins, found %d" % len(pins))
     if len(set(pins.values())) != 13:
         fail("the probe pin map has a duplicate GPIO")
-    if any(not 0 <= p <= 39 for p in pins.values()):
-        fail("a probe pin is outside the ESP32 GPIO range")
+    if any(not 0 <= p <= 48 for p in pins.values()):
+        fail("a probe pin is outside the ESP32-S3 GPIO range")
+    for name, p in sorted(pins.items()):
+        if p in S3_FLASH:
+            fail("%s is on GPIO%d, the in-package flash bus" % (name, p))
+        if p in S3_USB:
+            fail("%s is on GPIO%d, which is native USB" % (name, p))
+        if p in S3_STRAP:
+            fail("%s is on GPIO%d, a boot strapping pin" % (name, p))
 
     print("ports %d, bits %d, sites %d unique, probe pins %d unique: ok"
           % (len(ports), bits, len(seen), len(pins)))

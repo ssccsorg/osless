@@ -36,8 +36,8 @@ breakout board exposes them under its own silkscreen.
 | Signal | ESP32 GPIO | FPGA ball | SODIMM pin |
 |---|---|---|---|
 | `ev_strobe` | 25 | A8 | 41 |
-| `ev_id[0]` | 26 | B8 | 49 |
-| `ev_id[1]` | 27 | A7 | 51 |
+| `ev_id[0]` | 5 | B8 | 49 |
+| `ev_id[1]` | 6 | A7 | 51 |
 | `ev_id[2]` | 14 | B7 | 57 |
 | `ev_id[3]` | 12 | A6 | 59 |
 | `ev_tag[0]` | 13 | B6 | 61 |
@@ -47,11 +47,13 @@ breakout board exposes them under its own silkscreen.
 | `ev_tag[4]` | 16 | B4 | 69 |
 | `ev_tag[5]` | 17 | A3 | 71 |
 | `ev_tag[6]` | 18 | B3 | 73 |
-| `ev_tag[7]` | 19 | A2 | 75 |
+| `ev_tag[7]` | 7 | A2 | 75 |
 
-GPIO16 and GPIO17 are PSRAM lines on WROVER modules. Use a WROOM, or move those
-two tag bits before wiring. GPIO12 is a strapping pin; it is an input at reset,
-so the strap is unaffected, but confirm the flash voltage of your module.
+The MCU is an ESP32-S3. Its GPIO26 to GPIO32 are the in-package flash bus and
+GPIO19 and GPIO20 are native USB, which is why the two id bits and the last tag
+bit sit on 5, 6 and 7 rather than on the balls a classic ESP32 would use.
+`tools/check_pins.py` rejects a probe pin on the flash bus, on native USB, or on
+a strapping pin before place and route ever sees the map.
 
 ## Link pins
 
@@ -103,6 +105,35 @@ make jtag-clock-probe   # program that probe instead of the observer
 OpenOCD drives the ECP5 over CMSIS-DAP, with the tap fixed at 8 bit IR and
 IDCODE `0x41111043`.
 
+The MCU firmware is an ESP-IDF project. The target is the part on the bench:
+
+```
+cd firmware/esp32
+idf.py set-target esp32s3
+idf.py build
+idf.py -p /dev/tty.wchusbserial* flash
+```
+
+## Run
+
+The host arms the observer and starts the scenario, in that order, so a run
+begins at phase 0 and its event count is fixed at four per loop:
+
+```
+python3 tools/run_scenario.py /dev/cu.usbmodem* /dev/tty.wchusbserial*
+./build/witness verify /dev/cu.usbmodem*
+```
+
+`run_scenario.py` sends `A` and waits for the `0x06` acknowledgement, then sends
+`G` to the MCU and waits for its `run:` line. Opening a USB serial port asserts
+DTR and RTS, which an auto reset circuit reads as reset plus boot select, so the
+tool releases both lines before it talks.
+
+At boot the MCU prints `probe ready` with a readback of all thirteen pads while
+they are driven high and then low. A pad that cannot read back what it drives is
+a firmware or part fault; a pad that reads back correctly and still produces no
+event at the observer is a wire, a ground, or a ball name.
+
 The iCELink disk path is kept but does not work on macOS 15. This DAPLink build
 rejects the write order the host produces and leaves `File sent out of order by
 PC` in `FAIL.TXT`. Use `make jtag`. On Linux the observer is `/dev/ttyACM*`.
@@ -129,10 +160,11 @@ Verified against the board in hand:
 - `rst_n` on B2 reads high through the internal pull-up.
 - The observer answers `P` with a 160 byte report whose CRC and chain replay, and it answers a non empty window request with a dump frame. With no events recorded the verdict is `ACCEPT: ok` and the chain equals the empty ring seed.
 - The observer places and routes at 47.71 MHz against a 25 MHz target.
+- The MCU is an ESP32-S3. The firmware builds for that target and drives the thirteen lines with the map above; a run started by `G` takes about 3 ms and prints `run: 300 loops, 1200 events`.
 
 Open:
 
-- No event source. The report reads zero events because nothing drives the event pins yet. The device on the CH340 port identifies as an ESP32-S3 (`ESP-ROM:esp32s3-20210327`) and carries unrelated firmware, while `firmware/esp32` targets a classic ESP32: it includes `esp32/rom/gpio.h`, and its map puts `ev_id[0]` and `ev_id[1]` on GPIO26 and GPIO27, which are SPI flash pins on an S3. Whether that board is the one wired to the event pins is not established, and the pin map has to be restated for whichever part drives them.
+- The observer counted zero events during that run, so the path from an MCU pad to an FPGA ball is the one part of this build that no gate has measured. The board stopped enumerating on USB after the run, which is a cable, hub, or power question before it is a design question. The pad readback in `probe ready` separates a dead pad from a missing wire; after that, one line at a time identifies which ball sits behind each header label.
 
 ## Not yet measured
 

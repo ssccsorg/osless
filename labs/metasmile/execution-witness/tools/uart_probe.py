@@ -9,19 +9,9 @@ import collections
 import os
 import select
 import sys
-import termios
 import time
 
-
-def configure(fd, baud):
-    speed = getattr(termios, "B%d" % baud)
-    iflag, oflag, cflag, lflag, _, _, cc = termios.tcgetattr(fd)
-    cflag &= ~(termios.CSIZE | termios.PARENB | termios.CSTOPB | termios.CRTSCTS)
-    cflag |= termios.CS8 | termios.CREAD | termios.CLOCAL
-    cc = list(cc)
-    cc[termios.VMIN] = 0
-    cc[termios.VTIME] = 0
-    termios.tcsetattr(fd, termios.TCSANOW, [0, 0, cflag, 0, speed, speed, cc])
+from serial_port import open_port
 
 
 def main(argv):
@@ -32,12 +22,11 @@ def main(argv):
     secs = float(argv[2]) if len(argv) > 2 else 3.0
     baud = int(argv[3]) if len(argv) > 3 else 115200
 
-    fd = os.open(dev, os.O_RDWR | os.O_NOCTTY | os.O_NONBLOCK)
+    fd = open_port(dev, baud)
+    seen = collections.Counter()
+    total = 0
+    deadline = time.monotonic() + secs
     try:
-        configure(fd, baud)
-        seen = collections.Counter()
-        total = 0
-        deadline = time.monotonic() + secs
         while time.monotonic() < deadline:
             ready, _, _ = select.select([fd], [], [], 0.1)
             if not ready:
@@ -45,8 +34,6 @@ def main(argv):
             try:
                 chunk = os.read(fd, 4096)
             except BlockingIOError:
-                continue
-            if not chunk:
                 continue
             total += len(chunk)
             seen.update(chunk)
@@ -57,11 +44,10 @@ def main(argv):
         print("bytes=0 verdict=constant-line")
         return 1
     top = seen.most_common(4)
-    hist = " ".join("0x%02X:%d" % (b, n) for b, n in top)
-    print("bytes=%d distinct=%d %s" % (total, len(seen), hist))
+    print("bytes=%d distinct=%d %s" % (total, len(seen),
+          " ".join("0x%02X:%d" % (b, n) for b, n in top)))
     dominant, count = top[0]
-    share = count * 100.0 / total
-    print("dominant=0x%02X share=%.1f%%" % (dominant, share))
+    print("dominant=0x%02X share=%.1f%%" % (dominant, count * 100.0 / total))
     return 0
 
 

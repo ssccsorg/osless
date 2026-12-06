@@ -1,13 +1,17 @@
 #include "witness_probe.h"
 
 #include "sdkconfig.h"
-#include "esp32/rom/gpio.h"
+#include "esp_rom_gpio.h"
 #include "soc/gpio_reg.h"
-#include "soc/gpio_struct.h"
+#include "soc/gpio_sig_map.h"
+#include "soc/soc.h"
 
+/* ESP32-S3. GPIO26 to GPIO32 are the in-package flash bus, GPIO19 and GPIO20
+   are native USB, and GPIO0, 3, 45, 46 strap the boot mode, so none of them
+   can carry an event line. */
 #define STROBE 25
-#define ID0 26
-#define ID1 27
+#define ID0 5
+#define ID1 6
 #define ID2 14
 #define ID3 12
 #define TAG0 13
@@ -17,7 +21,16 @@
 #define TAG4 16
 #define TAG5 17
 #define TAG6 18
-#define TAG7 19
+#define TAG7 7
+
+static const uint8_t k_pin_all[] = {STROBE, ID0, ID1, ID2, ID3,
+                                    TAG0, TAG1, TAG2, TAG3, TAG4, TAG5, TAG6, TAG7};
+
+static uint32_t all_mask(void) {
+    uint32_t m = 0;
+    for (unsigned i = 0; i < sizeof k_pin_all; i++) m |= 1u << k_pin_all[i];
+    return m;
+}
 
 static uint32_t data_mask(uint8_t id, uint8_t tag) {
     static const uint8_t id_pin[4] = {ID0, ID1, ID2, ID3};
@@ -30,16 +43,15 @@ static uint32_t data_mask(uint8_t id, uint8_t tag) {
 
 static inline void drive(uint32_t mask) {
     uint32_t cur = REG_READ(GPIO_OUT_REG);
-    GPIO_OUT_W1TS_REG = mask & ~cur;
-    GPIO_OUT_W1TC_REG = ~mask & cur;
+    REG_WRITE(GPIO_OUT_W1TS_REG, mask & ~cur);
+    REG_WRITE(GPIO_OUT_W1TC_REG, ~mask & cur);
 }
 
 void probe_init(void) {
-    static const uint8_t pins[] = {STROBE, ID0, ID1, ID2, ID3,
-                                   TAG0, TAG1, TAG2, TAG3, TAG4, TAG5, TAG6, TAG7};
-    for (unsigned i = 0; i < sizeof pins; i++) {
-        gpio_matrix_out(pins[i], SIG_GPIO_OUT_IDX, 0, 0);
-        GPIO.enable_w1ts = 1u << pins[i];
+    for (unsigned i = 0; i < sizeof k_pin_all; i++) {
+        esp_rom_gpio_pad_select_gpio(k_pin_all[i]);
+        esp_rom_gpio_connect_out_signal(k_pin_all[i], SIG_GPIO_OUT_IDX, false, false);
+        REG_WRITE(GPIO_ENABLE_W1TS_REG, 1u << k_pin_all[i]);
     }
     drive(0);
 }
@@ -53,6 +65,19 @@ void probe_init(void) {
 
 static inline void hold(void) {
     for (uint32_t i = 0; i < PROBE_HOLD_CYCLES; i++) __asm__ __volatile__("nop");
+}
+
+/* A pad that cannot read back what it drives is not an event line, whatever
+   the wire says, so the boot path checks all thirteen before a run starts. */
+int probe_selftest(uint32_t *high, uint32_t *low) {
+    uint32_t m = all_mask();
+    drive(m);
+    hold();
+    *high = REG_READ(GPIO_IN_REG) & m;
+    drive(0);
+    hold();
+    *low = REG_READ(GPIO_IN_REG) & m;
+    return (*high == m) && (*low == 0);
 }
 
 void probe_emit(uint8_t id, uint8_t tag) {

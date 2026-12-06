@@ -54,6 +54,8 @@ tests/             codec and verdict vectors
 firmware/esp32/    probe driver and a four phase scenario
 tools/check_pins.py  ports, constraints, and firmware pins agree
 tools/uart_probe.py  raw serial read, for a line that may be silent
+tools/run_scenario.py  arm the observer, then start one bounded MCU run
+tools/serial_port.py   the raw port both tools open
 docs/protocol.md   byte layouts and the chain invariant
 docs/board.md      pin map, wiring, and the timing budget
 ```
@@ -151,6 +153,7 @@ clock, the wiring rules, and what the bench has confirmed are in
 `docs/board.md`.
 
 On hardware, the observer half is closed: the clock is measured, the link frames
-its reports, and a run with no events returns `ACCEPT: ok`. The event source is
-not running yet, and `docs/board.md` records the part on the bench that does not
-match the firmware's target.
+its reports, and a run with no events returns `ACCEPT: ok`. The MCU is an
+ESP32-S3 and runs a bounded scenario on command. What no gate has measured yet
+is the path from an MCU pad to an FPGA ball, and `docs/board.md` states what the
+next check separates.
