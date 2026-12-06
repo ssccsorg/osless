@@ -2,7 +2,7 @@
 // Observer top: capture, commitment, and the request/response link.
 // Contract parameters are part of the bitstream, not of the host tool.
 module w_top #(
-    parameter integer CLK_HZ = 48_000_000,
+    parameter integer CLK_HZ = 25_000_000,   // iCESugar Pro oscillator on P6
     parameter integer BAUD   = 115_200,
     parameter integer DEPTH  = 1024,
     parameter integer AW     = 10,

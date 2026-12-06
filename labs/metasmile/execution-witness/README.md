@@ -46,12 +46,14 @@ rtl/w_ring.v       record store, one write port and two read ports
 rtl/w_crc32.v      byte serial CRC32
 rtl/w_uart_tx.v    8N1 transmitter
 rtl/w_uart_rx.v    8N1 receiver
+rtl/w_pins.lpf     ECP5 pin and clock constraints
 sim/tb_witness.cpp deterministic bench, writes build/capture.bin
 host/witness.c     wire codec, verdict, serial reader
 tests/             codec and verdict vectors
 firmware/esp32/    probe driver and a four phase scenario
+tools/check_pins.py  ports, constraints, and firmware pins agree
 docs/protocol.md   byte layouts and the chain invariant
-docs/board.md      pin map, wiring, and what is still unconfirmed
+docs/board.md      pin map, wiring, and the timing budget
 ```
 
 ## Protocol at a glance
@@ -87,7 +89,7 @@ Synthesis of the observer on `synth_ecp5`, LFE5U-25F, Yosys 0.65:
 | Cells | Count |
 |---|---:|
 | TRELLIS_FF | 3354 |
-| LUT4 | 3846 |
+| LUT4 | 3837 |
 | CCU2C | 389 |
 | DP16KD | 10 |
 

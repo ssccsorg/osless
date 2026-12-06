@@ -15,12 +15,15 @@ SIM_CLK  := 1843200
 SIM_BAUD := 115200
 
 # Board clock for synthesis. Set per carrier board.
-BOARD_CLK := 48000000
-DEVICE    := --25k --package CABGA256 --speed 6   # nextpnr-ecp5, unused by synth
+BOARD_CLK := 25000000
+DEVICE    := --25k --package CABGA256 --speed 6
+LPF       := rtl/w_pins.lpf
+NEXTPNR   ?= nextpnr-ecp5
+ECPPACK   ?= ecppack
 
 LINT_FLAGS := -Wall -Wno-fatal -Wno-PINMISSING -Wno-UNUSEDSIGNAL -Wno-DECLFILENAME
 
-.PHONY: all lint sim test synth clean
+.PHONY: all lint sim test synth clean pins place bitstream
 
 all: lint sim test
 
@@ -33,7 +36,7 @@ $(BUILD)/obj_dir/witness_sim: $(RTL) sim/tb_witness.cpp | $(BUILD)
 		-CFLAGS "-DTB_DIV=$(SIM_DIV)" \
 		-Mdir $(BUILD)/obj_dir $(RTL_ABS) $(SIM_ABS) -o witness_sim
 
-lint:
+lint: pins
 	$(VERILATOR) --lint-only $(LINT_FLAGS) --top-module w_top $(RTL_ABS)
 
 sim: $(BUILD)/obj_dir/witness_sim
@@ -55,6 +58,20 @@ $(BUILD)/witness.json: $(RTL) | $(BUILD)
 
 synth: $(BUILD)/witness.json
 	$(YOSYS) -p "read_verilog $(RTL); synth_ecp5 -top w_top -json $(BUILD)/witness.json" 2>&1 | tail -30
+
+pins:
+	python3 tools/check_pins.py rtl/w_top.v $(LPF) firmware/esp32/main/witness_probe.c
+
+place: $(BUILD)/witness.json
+	@command -v $(NEXTPNR) >/dev/null 2>&1 || { \
+		echo "$(NEXTPNR) is required for place and route; see docs/board.md"; exit 1; }
+	$(NEXTPNR) $(DEVICE) --json $< --lpf $(LPF) --textcfg $(BUILD)/witness.config --timing
+
+bitstream: place
+	@command -v $(ECPPACK) >/dev/null 2>&1 || { \
+		echo "$(ECPPACK) is required for the bitstream"; exit 1; }
+	$(ECPPACK) --compress $(BUILD)/witness.config $(BUILD)/witness.bit
+	@echo "$(BUILD)/witness.bit is ready for the iCELink disk"
 
 clean:
 	rm -rf $(BUILD)

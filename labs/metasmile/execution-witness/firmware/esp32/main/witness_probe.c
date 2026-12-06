@@ -1,5 +1,6 @@
 #include "witness_probe.h"
 
+#include "sdkconfig.h"
 #include "esp32/rom/gpio.h"
 #include "soc/gpio_reg.h"
 #include "soc/gpio_struct.h"
@@ -43,12 +44,23 @@ void probe_init(void) {
     drive(0);
 }
 
+/* The observer samples through two flops at 25 MHz, so a level needs 80 ns to
+   resolve. Holding 1 us on both sides of the edge leaves an order of
+   magnitude of margin and costs 2 us per event. */
+#define PROBE_HOLD_NS 1000
+#define PROBE_HOLD_CYCLES \
+    ((CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ * PROBE_HOLD_NS + 999) / 1000)
+
+static inline void hold(void) {
+    for (uint32_t i = 0; i < PROBE_HOLD_CYCLES; i++) __asm__ __volatile__("nop");
+}
+
 void probe_emit(uint8_t id, uint8_t tag) {
     uint32_t m = data_mask(id, tag);
     drive(m);
-    __asm__ __volatile__("nop; nop; nop; nop;");
+    hold();
     drive(m | (1u << STROBE));
-    __asm__ __volatile__("nop; nop; nop; nop; nop; nop; nop; nop;");
+    hold();
     drive(m);
 }
 

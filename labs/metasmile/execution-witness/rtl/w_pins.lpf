@@ -1,0 +1,51 @@
+# iCESugar Pro, LFE5U-25F-6BG256C.
+# Clock and iCELink UART from the vendor examples (wuxx/iCESugar-pro, src/25F).
+# Event and reset pins are SODIMM edge balls; the breakout board exposes them.
+# Keep in step with firmware/esp32/main/witness_probe.c and docs/board.md.
+
+LOCATE COMP "clk" SITE "P6";
+IOBUF PORT "clk" IO_TYPE=LVCMOS33;
+FREQUENCY PORT "clk" 25 MHZ;
+
+LOCATE COMP "uart_txd" SITE "B9";
+IOBUF PORT "uart_txd" IO_TYPE=LVCMOS33;
+LOCATE COMP "uart_rxd" SITE "A9";
+IOBUF PORT "uart_rxd" IO_TYPE=LVCMOS33;
+
+LOCATE COMP "rst_n" SITE "B2";
+IOBUF PORT "rst_n" IO_TYPE=LVCMOS33 PULLMODE=UP;
+
+LOCATE COMP "ev_strobe" SITE "A8";
+IOBUF PORT "ev_strobe" IO_TYPE=LVCMOS33;
+LOCATE COMP "ev_id[0]" SITE "B8";
+IOBUF PORT "ev_id[0]" IO_TYPE=LVCMOS33;
+LOCATE COMP "ev_id[1]" SITE "A7";
+IOBUF PORT "ev_id[1]" IO_TYPE=LVCMOS33;
+LOCATE COMP "ev_id[2]" SITE "B7";
+IOBUF PORT "ev_id[2]" IO_TYPE=LVCMOS33;
+LOCATE COMP "ev_id[3]" SITE "A6";
+IOBUF PORT "ev_id[3]" IO_TYPE=LVCMOS33;
+LOCATE COMP "ev_tag[0]" SITE "B6";
+IOBUF PORT "ev_tag[0]" IO_TYPE=LVCMOS33;
+LOCATE COMP "ev_tag[1]" SITE "A5";
+IOBUF PORT "ev_tag[1]" IO_TYPE=LVCMOS33;
+LOCATE COMP "ev_tag[2]" SITE "B5";
+IOBUF PORT "ev_tag[2]" IO_TYPE=LVCMOS33;
+LOCATE COMP "ev_tag[3]" SITE "A4";
+IOBUF PORT "ev_tag[3]" IO_TYPE=LVCMOS33;
+LOCATE COMP "ev_tag[4]" SITE "B4";
+IOBUF PORT "ev_tag[4]" IO_TYPE=LVCMOS33;
+LOCATE COMP "ev_tag[5]" SITE "A3";
+IOBUF PORT "ev_tag[5]" IO_TYPE=LVCMOS33;
+LOCATE COMP "ev_tag[6]" SITE "B3";
+IOBUF PORT "ev_tag[6]" IO_TYPE=LVCMOS33;
+LOCATE COMP "ev_tag[7]" SITE "A2";
+IOBUF PORT "ev_tag[7]" IO_TYPE=LVCMOS33;
+
+# led0 is the on-board LED at A12. led1 and led2 are spare edge pins.
+LOCATE COMP "led0" SITE "A12";
+IOBUF PORT "led0" IO_TYPE=LVCMOS25;
+LOCATE COMP "led1" SITE "C1";
+IOBUF PORT "led1" IO_TYPE=LVCMOS33;
+LOCATE COMP "led2" SITE "C2";
+IOBUF PORT "led2" IO_TYPE=LVCMOS33;

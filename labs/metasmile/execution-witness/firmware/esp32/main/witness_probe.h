@@ -1,4 +1,5 @@
-/* Pin map. Mirror any change here in the board constraint file.
+/* Pin map. The FPGA side is rtl/w_pins.lpf and tools/check_pins.py keeps both
+   sides in step with the top-level ports.
      STROBE 25   ID 26 27 14 12   TAG 13 15 2 4 16 17 18 19
    The driver holds the payload stable around the strobe edge so the observer
    samples one coherent (id, tag) pair. */
