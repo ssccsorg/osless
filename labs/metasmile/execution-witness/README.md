@@ -73,9 +73,10 @@ layouts, field offsets, and the fold function are in `docs/protocol.md`.
 ## Reproduction
 
 ```
-make lint     # verilator lint over the RTL
+make lint     # verilator lint over the RTL, pins, and the container rules
 make test     # bench, unit tests, then the standalone verifier on the capture
 make synth    # yosys synth_ecp5, prints the resource count
+make container-test   # the same lint and test inside the pinned container
 ```
 
 `make test` builds the RTL with Verilator, drives the pin stream, requests a

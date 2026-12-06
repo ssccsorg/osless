@@ -37,6 +37,25 @@ so a change elsewhere cannot silently alter a result. What a lab needs from
 a verdict cites the gate commit and the lab commit, so two labs compare without
 sharing a build.
 
+## Containers
+
+A topic that needs a pre-built environment keeps it in its own `container/`
+directory, one compose project per topic.
+
+```
+labs/<lab>/<topic>/container/compose.yaml
+```
+
+The project name is `<lab>-<topic>` and every image carries the same prefix. The
+network is `none`, the topic directory is mounted read only, and build output
+lives in a named volume. A container does not mount another topic, the docker
+socket, or a host path outside its own directory. A port, when a topic needs
+one, binds to `127.0.0.1` on a port that topic owns.
+
+`tools/check_container.py` in the topic fails the lint step on any of those
+rules, so widening the boundary is a build failure rather than a review
+question.
+
 ## Target contract
 
 A record is portable when the target assumptions are written down.

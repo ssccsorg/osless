@@ -11,6 +11,10 @@ labs/<lab>/<topic>/   yours, one directory per topic
 libs/<function>/      a shelf you copy from and cite
 ```
 
+A topic that needs a pre-built environment adds `container/` beside its code and
+keeps it to its own compose project. The naming and isolation rules are in
+[labs/README.md](labs/README.md).
+
 `labs/<lab>/` is yours. Create a topic under it whenever you want: no approval
 stands in the way of starting one, and a failed experiment stays in the record.
 

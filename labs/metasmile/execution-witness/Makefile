@@ -23,10 +23,12 @@ ECPPACK   ?= ecppack
 ICELINK   ?= /Volumes/iCELink
 OCD       ?= openocd
 IDCODE    ?= 0x41111043
+CONTAINER := container
+COMPOSE   := docker compose -f $(CONTAINER)/compose.yaml
 
 LINT_FLAGS := -Wall -Wno-fatal -Wno-PINMISSING -Wno-UNUSEDSIGNAL -Wno-DECLFILENAME
 
-.PHONY: all lint sim test synth clean pins place bitstream svf jtag program
+.PHONY: all lint sim test synth clean pins place bitstream svf jtag program container-check container-build container-test
 
 all: lint sim test
 
@@ -39,7 +41,7 @@ $(BUILD)/obj_dir/witness_sim: $(RTL) sim/tb_witness.cpp | $(BUILD)
 		-CFLAGS "-DTB_DIV=$(SIM_DIV)" \
 		-Mdir $(BUILD)/obj_dir $(RTL_ABS) $(SIM_ABS) -o witness_sim
 
-lint: pins
+lint: pins container-check
 	$(VERILATOR) --lint-only $(LINT_FLAGS) --top-module w_top $(RTL_ABS)
 
 sim: $(BUILD)/obj_dir/witness_sim
@@ -64,6 +66,15 @@ synth: $(BUILD)/witness.json
 
 pins:
 	python3 tools/check_pins.py rtl/w_top.v $(LPF) firmware/esp32/main/witness_probe.c
+
+container-check:
+	python3 tools/check_container.py $(CONTAINER)/compose.yaml metasmile execution-witness
+
+container-build: container-check
+	$(COMPOSE) build
+
+container-test: container-build
+	$(COMPOSE) run --rm gate
 
 $(BUILD)/witness.config: $(BUILD)/witness.json $(LPF)
 	@command -v $(NEXTPNR) >/dev/null 2>&1 || { \
