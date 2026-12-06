@@ -26,12 +26,18 @@ IDCODE    ?= 0x41111043
 CONTAINER := container
 COMPOSE   := docker compose -f $(CONTAINER)/compose.yaml
 
-# Clock probe: the candidate clock ball is the only thing that changes per run.
+# Clock probe: the candidate clock ball is the only thing that changes per run,
+# and it is part of the artifact name so a changed ball cannot reuse an old
+# build.
 PROBE_CLK_SITE ?= P6
-PROBE_LPF      := $(BUILD)/clock_probe.lpf
+PROBE_LPF := $(BUILD)/clock_probe_$(PROBE_CLK_SITE).lpf
+PROBE_SVF := $(BUILD)/clock_probe_$(PROBE_CLK_SITE).svf
 
 # Event injector: used when no board drives the pins. Proves the datapath.
 SELFTEST_EVENTS ?= 1200
+ST_JSON := $(BUILD)/selftest_$(SELFTEST_EVENTS).json
+ST_CFG  := $(BUILD)/selftest_$(SELFTEST_EVENTS).config
+ST_SVF  := $(BUILD)/selftest_$(SELFTEST_EVENTS).svf
 
 OCD_ARGS := -f interface/cmsis-dap.cfg \
             -c "transport select jtag" -c "adapter speed 1000" \
@@ -115,35 +121,35 @@ $(PROBE_LPF): rtl/w_clock_probe.lpf.in | $(BUILD)
 $(BUILD)/clock_probe.json: rtl/w_clock_probe.v | $(BUILD)
 	$(YOSYS) -q -p "read_verilog $<; synth_ecp5 -top w_clock_probe -json $@"
 
-$(BUILD)/clock_probe.config: $(BUILD)/clock_probe.json $(PROBE_LPF)
+$(PROBE_SVF:.svf=.config): $(BUILD)/clock_probe.json $(PROBE_LPF)
 	@command -v $(NEXTPNR) >/dev/null 2>&1 || { \
 		echo "$(NEXTPNR) is required for place and route; see docs/board.md"; exit 1; }
 	$(NEXTPNR) $(DEVICE) --json $< --lpf $(PROBE_LPF) --textcfg $@
 
-$(BUILD)/clock_probe.svf: $(BUILD)/clock_probe.config
+$(PROBE_SVF): $(PROBE_SVF:.svf=.config)
 	$(ECPPACK) --svf $@ $<
 
-clock-probe: $(BUILD)/clock_probe.svf
+clock-probe: $(PROBE_SVF)
 
-jtag-clock-probe: $(BUILD)/clock_probe.svf
+jtag-clock-probe: $(PROBE_SVF)
 	$(OCD) $(OCD_ARGS) -c "svf $<" -c "shutdown"
 
-$(BUILD)/selftest.json: $(RTL) | $(BUILD)
+$(ST_JSON): $(RTL) | $(BUILD)
 	$(YOSYS) -q -p "read_verilog $(RTL); \
 		chparam -set SELFTEST 1 -set SELFTEST_EVENTS $(SELFTEST_EVENTS) w_top; \
 		synth_ecp5 -top w_top -json $@"
 
-$(BUILD)/selftest.config: $(BUILD)/selftest.json $(LPF)
+$(ST_CFG): $(ST_JSON) $(LPF)
 	@command -v $(NEXTPNR) >/dev/null 2>&1 || { \
 		echo "$(NEXTPNR) is required for place and route; see docs/board.md"; exit 1; }
 	$(NEXTPNR) $(DEVICE) --json $< --lpf $(LPF) --textcfg $@
 
-$(BUILD)/selftest.svf: $(BUILD)/selftest.config
+$(ST_SVF): $(ST_CFG)
 	$(ECPPACK) --svf $@ $<
 
-selftest: $(BUILD)/selftest.svf
+selftest: $(ST_SVF)
 
-jtag-selftest: $(BUILD)/selftest.svf
+jtag-selftest: $(ST_SVF)
 	$(OCD) $(OCD_ARGS) -c "svf $<" -c "shutdown"
 
 program: bitstream

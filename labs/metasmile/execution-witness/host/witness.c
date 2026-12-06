@@ -319,6 +319,8 @@ static int capture(int fd, int interactive, struct w_report *r,
             w_parse_record(b, &recs[i]);
         }
         uint8_t k[4];
+        /* Consumed and not asserted: the chain replay binds these same bytes,
+           so a corrupted dump fails the verdict anyway. */
         if (read_exact(fd, k, 4)) { fprintf(stderr, "short dump crc\n"); free(recs); return -1; }
     } else if (!interactive) {
         uint8_t h[4];
