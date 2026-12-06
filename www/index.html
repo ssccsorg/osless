@@ -140,22 +140,21 @@
                 gap: 4px 18px;
             }
 
-            .site-nav a,
-            .site-nav .peek {
+            .site-nav > .peek > a {
                 color: var(--muted);
                 text-decoration: none;
             }
 
-            .site-nav a:hover,
-            .site-nav .peek:hover,
-            .site-nav .peek:focus-visible {
+            .site-nav > .peek > a:hover {
                 color: var(--fg);
                 text-decoration: underline;
-                text-decoration-style: solid;
             }
 
             .peek {
                 position: relative;
+            }
+
+            .peek-inline {
                 cursor: help;
                 text-decoration: underline;
                 text-decoration-style: dotted;
@@ -235,8 +234,9 @@
                 right: 0;
             }
 
-            .peek:hover .peek-panel,
-            .peek:focus-visible .peek-panel {
+            .peek:hover > .peek-panel,
+            .peek:focus-within > .peek-panel,
+            .peek:focus-visible > .peek-panel {
                 opacity: 1;
                 visibility: visible;
                 transform: none;
@@ -405,8 +405,8 @@
             <header class="site-header">
                 <a class="wordmark" href="/">OSless</a>
                 <nav class="site-nav" aria-label="Sections">
-                    <span class="peek" tabindex="0">
-                        Why
+                    <span class="peek">
+                        <a href="#why">Why</a>
                         <span class="peek-panel" aria-hidden="true">
                             <span class="peek-title"
                                 >Why build without an OS</span
@@ -464,8 +464,8 @@
                             >
                         </span>
                     </span>
-                    <span class="peek" tabindex="0">
-                        Focus
+                    <span class="peek">
+                        <a href="#scope">Focus</a>
                         <span class="peek-panel" aria-hidden="true">
                             <span class="peek-title">Focus areas</span>
                             <span class="peek-line"
@@ -511,8 +511,8 @@
                             >
                         </span>
                     </span>
-                    <span class="peek" tabindex="0">
-                        Target
+                    <span class="peek">
+                        <a href="#contract">Target</a>
                         <span class="peek-panel" aria-hidden="true">
                             <span class="peek-title">Target notes</span>
                             <span class="peek-line"
@@ -526,8 +526,8 @@
                             >
                         </span>
                     </span>
-                    <span class="peek" tabindex="0">
-                        Start
+                    <span class="peek">
+                        <a href="#start">Start</a>
                         <span class="peek-panel" aria-hidden="true">
                             <span class="peek-title">Start here</span>
                             <span class="peek-line"
@@ -610,8 +610,8 @@
                             >
                         </span>
                     </span>
-                    <span class="peek" tabindex="0">
-                        Fellows
+                    <span class="peek">
+                        <a href="#fellows">Fellows</a>
                         <span class="peek-panel" aria-hidden="true">
                             <span class="peek-title">Fellows</span>
                             <span class="peek-line"
@@ -729,7 +729,7 @@
                             <h3>Choose a topic.</h3>
                             <p>
                                 Start from one of the
-                                <span class="peek" tabindex="0"
+                                <span class="peek peek-inline" tabindex="0"
                                     >focus areas<span
                                         class="peek-panel"
                                         aria-hidden="true"
