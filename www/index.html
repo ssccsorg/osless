@@ -6,7 +6,7 @@
         <title>OSless · Bare Computing Guild · Bare Metal, No OS</title>
         <meta
             name="description"
-            content="OSless is a semi-decentralized guild of veteran engineers building bare metal: firmware, boot code, and drivers with no operating system. Proof is what the machine does."
+            content="OSless is a semi-decentralized guild of veteran builders working without a host OS: firmware, boot code, and drivers. Proof is what the machine does."
         />
         <link rel="canonical" href="https://osless.net/" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -30,7 +30,7 @@
         />
         <meta
             property="og:description"
-            content="OSless is a semi-decentralized guild of veteran engineers building bare metal: firmware, boot code, and drivers with no operating system. Proof is what the machine does."
+            content="OSless is a semi-decentralized guild of veteran builders working without a host OS: firmware, boot code, and drivers. Proof is what the machine does."
         />
         <meta property="og:url" content="https://osless.net/" />
         <meta property="og:image" content="https://osless.net/og.png" />
@@ -283,6 +283,10 @@
                 font-size: 1.45rem;
             }
 
+            .hero h2 {
+                margin: 32px 0 0;
+            }
+
             h3 {
                 margin: 0 0 4px;
                 font-size: 1.02rem;
@@ -456,10 +460,10 @@
                                     >Generated code meets real
                                     constraints.</span
                                 ><span class="peek-item-text"
-                                    >LLMs can draft routines fast, but hardware
-                                    and emulators do not care about plausible
-                                    text. A target or a simulator tells you what
-                                    the machine did.</span
+                                    >An LLM can draft a routine in seconds; the
+                                    linker script, the memory map, and the cycle
+                                    budget still decide whether it
+                                    runs.</span
                                 ></span
                             >
                         </span>
@@ -543,9 +547,9 @@
                         <span class="peek-panel" aria-hidden="true">
                             <span class="peek-title">Start here</span>
                             <span class="peek-line"
-                                >Answer one question with hardware or an
-                                emulator: what did the machine actually do, for
-                                what? And start now.</span
+                                >Every topic answers one question with hardware
+                                or an emulator: what did the machine actually
+                                do? Start now.</span
                             >
                             <span class="peek-item"
                                 ><span class="peek-item-title"
@@ -696,38 +700,51 @@
                     </p>
 
                     <p class="lede">
-                        OSless is a semi-decentralized (semi, only because we
-                        still squat on GitHub) guild organized around a single
-                        question: what happens when there is no OS?
+                        OSless is a semi-decentralized guild (semi, only because
+                        we still squat on GitHub) of veteran builders,
+                        tinkerers, and researchers who write firmware, boot
+                        code, and drivers without a host OS.
                     </p>
 
-                    <p>
-                        We put no boundaries on what you produce: from veterans
-                        engineering deterministic physical runs beyond the
-                        reach of AI vibe-coding, to non-engineers, writers
-                        with a vast imagination who start with a single
-                        <code>txt</code> file and show engineers what to build.
-                        All of it is research, and it starts with a directory
-                        of your own.
-                    </p>
+                    <h2>What happens when there is no OS?</h2>
+
+                    <ul>
+                        <li>
+                            <h3>What happens.</h3>
+                            <p>
+                                Take the OS away and the machine still runs.
+                                Reset, memory map, traps, and every peripheral
+                                answer to whoever wrote the binary.
+                            </p>
+                        </li>
+                        <li>
+                            <h3>The problem.</h3>
+                            <p>
+                                The OS layer is where big tech lives and
+                                where everyone meets computing today. Below it
+                                nothing is standard: washing machines and robots
+                                act on the world with no OS, and every board,
+                                clock, and flash part is a claim to verify.
+                            </p>
+                        </li>
+                        <li>
+                            <h3>The boundary.</h3>
+                            <p>
+                                This is not a community for technicians alone.
+                                Everyone uses a computer, so anyone can state
+                                what should run without an OS: an engineer, a
+                                writer who starts with one <code>txt</code>
+                                file, or a model.
+                            </p>
+                        </li>
+                    </ul>
 
                     <p>
-                        Look at washing machines and robots acting on physical
-                        reality. Every object will soon act on it, and the
-                        territory no OS abstraction can hold will explode. We
-                        don't do star farming or performative open-source
-                        ethics. Don't fear free riders: only the open,
-                        reviewable knowledge you write yourself becomes your
-                        own "idea compiler." 
-                    </p>
-
-                    <p>
-                        AI-generated or
-                        hand-written, the code proves itself the same way: on
-                        the metal, in the compiled binary, in the state left
-                        on the flash. A commit log keeps the claim; the metal
-                        keeps the run. No OS beneath your feet, only a linker
-                        script fighting back, and peers who have your back.
+                        AI-generated or hand-written, only the physical run
+                        proves it: the compiled binary, the state on the flash.
+                        A commit log keeps the claim; the metal keeps the run.
+                        No OS beneath your feet, only a linker script fighting
+                        back, and peers who have your back.
                     </p>
                 </section>
 
@@ -738,8 +755,8 @@
                 >
                     <h2 id="start-title">Start here</h2>
                     <p class="lead">
-                        Answer one question with hardware or an emulator: what
-                        did the machine actually do, for what? And start now.
+                        Every topic answers one question with hardware or an
+                        emulator: what did the machine actually do? Start now.
                     </p>
 
                     <ul>
@@ -909,10 +926,9 @@
                         <li>
                             <h3>Generated code meets real constraints.</h3>
                             <p>
-                                LLMs can draft routines fast, but hardware and
-                                emulators do not care about plausible text. A
-                                target or a simulator tells you what the machine
-                                did.
+                                An LLM can draft a routine in seconds; the
+                                linker script, the memory map, and the cycle
+                                budget still decide whether it runs.
                             </p>
                         </li>
                     </ul>
