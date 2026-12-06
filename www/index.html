@@ -343,7 +343,7 @@
           </p>    
       
           <p>
-             Changes inside your directory auto-merge through a single mechanical gate with peer review strictly on your request, while shared challenges get tackled together on the problem wall.
+            Changes inside your directory auto-merge through a single mechanical gate, with peer review strictly on your request. Shared work lives in <code>libs/</code>, open to anyone.
           </p>
           
           <figure class="hero-figure">
@@ -360,19 +360,38 @@
           <p class="lead">
             Answer one question with hardware or an emulator: what did the machine actually do?
           </p>
-      
+
           <ul>
             <li>
-              <h3>Create your lab directory and pick one claim.</h3>
-              <p>Start with <code>/labs/your-name/topic</code>, one board or emulator, and one observable behavior: a reset vector, a UART line, a trap, or a cycle count.</p>
+              <h3>Take a room.</h3>
+              <p>
+                <code>labs/&lt;lab&gt;/&lt;topic&gt;/</code> is your room in a shared building.
+                Open a topic under your lab whenever you want; starting one needs no approval.
+              </p>
+            </li>
+            <li>
+              <h3>Merge on green.</h3>
+              <p>
+                One gate, <code>check</code>, runs on your diff. It is the only required
+                reviewer, so no approval stands between a green run and the merge. Peer
+                review is yours to request.
+              </p>
+            </li>
+            <li>
+              <h3>Share the bench.</h3>
+              <p>
+                Common code sits in <code>libs/&lt;function&gt;/</code> as a shelf: copy
+                what you need into your lab and cite the commit. A shared topic or a shared
+                shelf entry is open to anyone, and it changes through its own pull request.
+              </p>
             </li>
             <li>
               <h3>Make it reproducible before you make it impressive.</h3>
-              <p>One command, one output, every time. A clean hang with the exact failing point is a result.</p>
-            </li>
-            <li>
-              <h3>Write down what happened.</h3>
-              <p>The command, the toolchain, and what you saw. The exact point where it stopped is the valuable part.</p>
+              <p>
+                One board or emulator, one observable behavior: a reset vector, a UART line,
+                a trap, a cycle count. One command, one output, every time, and the exact
+                point where it stopped written down.
+              </p>
             </li>
           </ul>
         </section>
