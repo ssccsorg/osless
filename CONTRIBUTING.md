@@ -49,6 +49,13 @@ prevent.
 Only a maintainer can press merge, so an outside pull request waits for that one
 click. Ask for write access if you contribute regularly.
 
+## License
+
+A contribution is accepted under the license of the path it touches: Apache-2.0
+for code, tools, and harnesses, CERN-OHL-P v2 for hardware designs and
+interfaces, CC BY 4.0 for documentation and records. See
+[LICENSING.md](LICENSING.md). There is no CLA and no copyright assignment.
+
 ## The site
 
 `www/index.html` is the whole site. The deployed CSP sets `script-src 'none'`, so

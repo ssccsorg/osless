@@ -80,6 +80,7 @@ labs/README.md                      record format and target contract
 libs/                               shared material, no entries yet
 CODE_OF_CONDUCT.md                  what a contribution is judged by
 CONTRIBUTING.md                     the gate and the paths
+LICENSING.md                        the three licenses and their paths
 ```
 
 ## The site
@@ -98,3 +99,10 @@ account and token from that environment, so another branch cannot reach them.
 DNS and HTTPS are configured by a manual workflow,
 `.github/workflows/cf-setup.yml`, which reads its own token from the same
 environment.
+
+## License
+
+Code, tools, and harnesses are Apache-2.0. Hardware designs, boards, pinouts, and
+gate or interface definitions are CERN-OHL-P v2. Documentation and experiment
+records are CC BY 4.0. The split and the full texts are in
+[LICENSING.md](LICENSING.md).
