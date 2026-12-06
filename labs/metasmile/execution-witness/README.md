@@ -91,6 +91,7 @@ layouts, field offsets, and the fold function are in `docs/protocol.md`.
 make lint     # verilator lint over the RTL, pins, and the container rules
 make test     # bench, unit tests, then the standalone verifier on the capture
 make synth    # yosys synth_ecp5, prints the resource count
+make selftest # observer plus an event injector, for a board with no driver
 make container-test   # the same lint and test inside the pinned container
 ```
 
@@ -163,8 +164,9 @@ observer, and the host reads the observer's serial port. Pin assignments, the
 clock, the wiring rules, and what the bench has confirmed are in
 `docs/board.md`.
 
-On hardware, the observer half is closed: the clock is measured, the link frames
-its reports, and a run with no events returns `ACCEPT: ok`. The MCU is an
-ESP32-S3 and runs a bounded scenario on command. What no gate has measured yet
-is the path from an MCU pad to an FPGA ball, and `docs/board.md` states what the
-next check separates.
+A board with no driver is not a blocked build. `make selftest` adds an event
+injector to the observer and stops after a fixed number of events, so the capture
+path, the ring, the chain, the dump, and the baseline gate all run on silicon
+with exact figures. What that leaves unmeasured is the pins and the board that
+drives them, and that board has to be a dedicated module: one that also drives
+an actuator is not an event source.

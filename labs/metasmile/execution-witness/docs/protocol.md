@@ -13,6 +13,9 @@ while idle, and the host sends one command at a time.
 
 Any other byte answers `0x15`. A zero count is rejected with `0x15`.
 
+A self-test bitstream also starts its event injector on `A`, which is how the
+capture path is exercised without a board on the event pins.
+
 ## Reading the link
 
 Opening a USB CDC puts a few stray bytes on the wire, and the observer answers

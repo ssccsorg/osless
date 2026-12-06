@@ -98,6 +98,8 @@ make jtag        # SVF through OpenOCD and CMSIS-DAP (verified on the bench)
 make program     # copy the bitstream to the mounted iCELink disk
 make clock-probe # the clock liveness probe bitstream
 make jtag-clock-probe   # program that probe instead of the observer
+make selftest    # observer plus the event injector, 1200 events per run
+make jtag-selftest      # program that build
 ```
 
 `make bitstream` prints the nextpnr timing report and writes
@@ -105,7 +107,7 @@ make jtag-clock-probe   # program that probe instead of the observer
 OpenOCD drives the ECP5 over CMSIS-DAP, with the tap fixed at 8 bit IR and
 IDCODE `0x41111043`.
 
-The MCU firmware is an ESP-IDF project. The target is the part on the bench:
+The MCU firmware is an ESP-IDF project. The target is the module you flash:
 
 ```
 cd firmware/esp32
@@ -114,10 +116,36 @@ idf.py build
 idf.py -p /dev/tty.wchusbserial* flash
 ```
 
+## Event source
+
+The MCU has to be a dedicated board. A flight controller, or anything else that
+drives an actuator, is not an event source: a tool that toggles the pins of a
+vehicle is a command to the vehicle. `firmware/esp32` is written for a module
+that exists only for this lab, and a board that does anything else stays off
+this link.
+
 ## Run
 
-The host arms the observer and starts the scenario, in that order, so a run
-begins at phase 0 and its event count is fixed at four per loop:
+Two event sources exist, and in both cases the host arms the observer before
+the first event, so a run starts at phase 0.
+
+`rtl/w_top.v` carries an injector that is off in the shipped bitstream. With
+`SELFTEST` set it emits one event every 200 cycles, phases 0 to 3 in order,
+tags counting loops, and stops after `SELFTEST_EVENTS`. The cadence keeps every
+interval inside the declared budgets, so the expected figures are exact and a
+deviation is a fault rather than a sampling difference.
+
+```
+make selftest
+make jtag-selftest
+./build/witness arm /dev/cu.usbmodem*
+./build/witness baseline /dev/cu.usbmodem* --out build/timing.json
+./build/witness arm /dev/cu.usbmodem*
+./build/witness verify /dev/cu.usbmodem* --baseline build/timing.json
+```
+
+With an external MCU, `run_scenario.py` arms the observer and then starts a
+bounded run on the module, which prints four events per loop:
 
 ```
 python3 tools/run_scenario.py /dev/cu.usbmodem* /dev/tty.wchusbserial*
@@ -160,11 +188,13 @@ Verified against the board in hand:
 - `rst_n` on B2 reads high through the internal pull-up.
 - The observer answers `P` with a 160 byte report whose CRC and chain replay, and it answers a non empty window request with a dump frame. With no events recorded the verdict is `ACCEPT: ok` and the chain equals the empty ring seed.
 - The observer places and routes at 47.71 MHz against a 25 MHz target.
-- The MCU is an ESP32-S3. The firmware builds for that target and drives the thirteen lines with the map above; a run started by `G` takes about 3 ms and prints `run: 300 loops, 1200 events`.
+- The self test runs on silicon. With the injector armed, the report reads 1200 events, a 1024 record window from chain base to chain head, an interval of 800 observer cycles in every phase, and no order, balance, or deadline violation. The verdict is `ACCEPT: ok`.
+- Two self-test runs produce the same chain, so the commitment is a function of the event stream and the arm, not of the run.
+- `witness baseline` records that run and `witness verify --baseline` passes against it on the board.
 
 Open:
 
-- The observer counted zero events during that run, so the path from an MCU pad to an FPGA ball is the one part of this build that no gate has measured. The board stopped enumerating on USB after the run, which is a cable, hub, or power question before it is a design question. The pad readback in `probe ready` separates a dead pad from a missing wire; after that, one line at a time identifies which ball sits behind each header label.
+- The pins. Everything after an event pin is measured on silicon, and the path from an external driver to an event ball is measured by nothing. The firmware and the map above exist for a dedicated ESP32-S3 module; the pad readback in `probe ready` is the first discriminator once one is wired, and one line at a time identifies which ball sits behind each header label.
 
 ## Not yet measured
 

@@ -30,13 +30,16 @@ COMPOSE   := docker compose -f $(CONTAINER)/compose.yaml
 PROBE_CLK_SITE ?= P6
 PROBE_LPF      := $(BUILD)/clock_probe.lpf
 
+# Event injector: used when no board drives the pins. Proves the datapath.
+SELFTEST_EVENTS ?= 1200
+
 OCD_ARGS := -f interface/cmsis-dap.cfg \
             -c "transport select jtag" -c "adapter speed 1000" \
             -c "jtag newtap ecp5 tap -irlen 8 -expected-id $(IDCODE)" -c "init"
 
 LINT_FLAGS := -Wall -Wno-fatal -Wno-PINMISSING -Wno-UNUSEDSIGNAL -Wno-DECLFILENAME
 
-.PHONY: all lint sim test synth clean pins place bitstream svf jtag program clock-probe jtag-clock-probe container-check container-build container-test
+.PHONY: all lint sim test synth clean pins place bitstream svf jtag program clock-probe jtag-clock-probe selftest jtag-selftest container-check container-build container-test
 
 all: lint sim test
 
@@ -123,6 +126,24 @@ $(BUILD)/clock_probe.svf: $(BUILD)/clock_probe.config
 clock-probe: $(BUILD)/clock_probe.svf
 
 jtag-clock-probe: $(BUILD)/clock_probe.svf
+	$(OCD) $(OCD_ARGS) -c "svf $<" -c "shutdown"
+
+$(BUILD)/selftest.json: $(RTL) | $(BUILD)
+	$(YOSYS) -q -p "read_verilog $(RTL); \
+		chparam -set SELFTEST 1 -set SELFTEST_EVENTS $(SELFTEST_EVENTS) w_top; \
+		synth_ecp5 -top w_top -json $@"
+
+$(BUILD)/selftest.config: $(BUILD)/selftest.json $(LPF)
+	@command -v $(NEXTPNR) >/dev/null 2>&1 || { \
+		echo "$(NEXTPNR) is required for place and route; see docs/board.md"; exit 1; }
+	$(NEXTPNR) $(DEVICE) --json $< --lpf $(LPF) --textcfg $@
+
+$(BUILD)/selftest.svf: $(BUILD)/selftest.config
+	$(ECPPACK) --svf $@ $<
+
+selftest: $(BUILD)/selftest.svf
+
+jtag-selftest: $(BUILD)/selftest.svf
 	$(OCD) $(OCD_ARGS) -c "svf $<" -c "shutdown"
 
 program: bitstream

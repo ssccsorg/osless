@@ -10,7 +10,12 @@ module w_top #(
     parameter [63:0]  DL_BUD = {16'd8000, 16'd0, 16'd2000, 16'd0},
     parameter [63:0]  WARN_BUD = {16'd4800, 16'd0, 16'd1200, 16'd0},
     parameter [3:0]   ORD_EN = 4'b1111,
-    parameter [3:0]   BAL_EN = 4'b0011
+    parameter [3:0]   BAL_EN = 4'b0011,
+    // Event injector, off in the shipped bitstream. A board with no external
+    // driver uses it to exercise capture, ring, chain, and dump on silicon;
+    // it proves the datapath, never the pins.
+    parameter integer SELFTEST = 0,
+    parameter integer SELFTEST_EVENTS = 1200
 ) (
     input  wire       clk,
     input  wire       rst_n,
@@ -25,8 +30,75 @@ module w_top #(
 );
     localparam integer DIV     = (CLK_HZ + (BAUD / 2)) / BAUD;
     localparam [31:0]  DEPTH32 = DEPTH;
+    localparam [31:0]  GEN_LAST = SELFTEST_EVENTS;
 
     wire rst = ~rst_n;
+    reg  arm_w;
+
+    // ---- event source -------------------------------------------------
+    // The injector exists only in a self-test build: one event every 200
+    // cycles after arm, phases 0 to 3 in order, tags counting loops, stopping
+    // at SELFTEST_EVENTS. The cadence keeps every interval inside the declared
+    // budgets, so a mismatch is a fault and not jitter.
+    wire       obs_strobe;
+    wire [3:0] obs_id;
+    wire [7:0] obs_tag;
+
+    generate
+    if (SELFTEST != 0) begin : g_inject
+        reg        gen_started, gen_strobe;
+        reg [3:0]  gen_out_id;
+        reg [7:0]  gen_out_tag;
+        reg [1:0]  gen_phase;
+        reg [7:0]  gen_tag;
+        reg [31:0] gen_count;
+        reg [7:0]  gen_pace;
+
+        always @(posedge clk) begin
+            if (rst) begin
+                gen_started <= 1'b0;
+                gen_strobe  <= 1'b0;
+                gen_out_id  <= 4'd0;
+                gen_out_tag <= 8'd0;
+                gen_phase   <= 2'd0;
+                gen_tag     <= 8'd0;
+                gen_count   <= 32'd0;
+                gen_pace    <= 8'd0;
+            end else begin
+                gen_strobe <= 1'b0;
+                if (arm_w) begin
+                    gen_started <= 1'b1;
+                    gen_count   <= 32'd0;
+                    gen_phase   <= 2'd0;
+                    gen_tag     <= 8'd0;
+                    gen_pace    <= 8'd0;
+                end else if (gen_started && gen_count != GEN_LAST) begin
+                    if (gen_pace == 8'd0) begin
+                        gen_pace    <= 8'd199;
+                        gen_strobe  <= 1'b1;
+                        // The payload is latched with the strobe, or the core
+                        // samples the next event's phase.
+                        gen_out_id  <= {2'b00, gen_phase};
+                        gen_out_tag <= gen_tag;
+                        gen_count   <= gen_count + 32'd1;
+                        gen_phase   <= gen_phase + 2'd1;
+                        if (gen_phase == 2'd3) gen_tag <= gen_tag + 8'd1;
+                    end else begin
+                        gen_pace <= gen_pace - 8'd1;
+                    end
+                end
+            end
+        end
+
+        assign obs_strobe = gen_strobe;
+        assign obs_id     = gen_out_id;
+        assign obs_tag    = gen_out_tag;
+    end else begin : g_pins
+        assign obs_strobe = ev_strobe;
+        assign obs_id     = ev_id;
+        assign obs_tag    = ev_tag;
+    end
+    endgenerate
 
     // ---- observer core ------------------------------------------------
     wire [AW-1:0] wptr, ring_wa;
@@ -38,12 +110,11 @@ module w_top #(
     wire [255:0]  counts;
     wire [63:0]   i_min, i_max, i_viol, i_warn;
     wire          ev_pulse;
-    reg           arm_w;
     reg  [AW-1:0] d_addr;
 
     w_core #(.NID(16), .NRULE(4), .DEPTH(DEPTH), .AW(AW)) core (
         .clk(clk), .rst(rst), .arm(arm_w),
-        .ev_strobe(ev_strobe), .ev_id(ev_id), .ev_tag(ev_tag),
+        .ev_strobe(obs_strobe), .ev_id(obs_id), .ev_tag(obs_tag),
         .dl_en(DL_EN), .dl_budget(DL_BUD), .warn_budget(WARN_BUD),
         .ord_en(ORD_EN), .bal_en(BAL_EN),
         .ring_we(ring_we), .ring_wa(ring_wa), .ring_wd(ring_wd),

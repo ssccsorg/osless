@@ -273,6 +273,21 @@ static int open_src(const char *src, int *interactive) {
 
 static int req(int fd, const uint8_t *b, size_t n) { return write(fd, b, n) == (ssize_t)n ? 0 : -1; }
 
+/* The observer answers a stray byte with 0x15, so the acknowledgement is
+   searched for rather than assumed to be the first byte back. */
+static int arm_board(int fd, int interactive) {
+    if (!interactive) { fprintf(stderr, "arm needs a device\n"); return -1; }
+    if (req(fd, (const uint8_t *)"A", 1)) { fprintf(stderr, "arm request failed\n"); return -1; }
+    for (int i = 0; i < 16; i++) {
+        uint8_t b;
+        if (read_exact(fd, &b, 1)) break;
+        if (b == 0x06) return 0;
+        if (b != 0x15) { fprintf(stderr, "arm answered %02x\n", b); return -1; }
+    }
+    fprintf(stderr, "no arm acknowledgement\n");
+    return -1;
+}
+
 static int capture(int fd, int interactive, struct w_report *r,
                    struct w_record **out, size_t *nout, int verbose) {
     uint8_t buf[W_REPORT_LEN];
@@ -330,12 +345,25 @@ static void usage(void) {
             "usage:\n"
             "  witness verify <device|-> [--baseline base.json] [--tol 0.10] [--json] [--dump]\n"
             "  witness baseline <device|-> --out base.json\n"
+            "  witness arm <device>\n"
             "  <device> requests a report and a window dump over the link;\n"
             "  - reads a recorded capture from stdin (report, then dump frame).\n");
 }
 
 int main(int argc, char **argv) {
     if (argc < 3) { usage(); return 2; }
+
+    if (!strcmp(argv[1], "arm")) {
+        int interactive = 0;
+        int fd = open_src(argv[2], &interactive);
+        if (fd < 0) { fprintf(stderr, "%s: %s\n", argv[2], strerror(errno)); return 2; }
+        int rc = arm_board(fd, interactive);
+        close(fd);
+        if (rc) return 1;
+        printf("armed\n");
+        return 0;
+    }
+
     int json = 0, dump = 0;
     const char *base_path = NULL, *out_path = NULL;
     double tol = 0.10;
