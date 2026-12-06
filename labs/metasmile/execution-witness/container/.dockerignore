@@ -1,0 +1,5 @@
+# The build context is this directory and the image reads nothing from it.
+# Keeping the context to the Dockerfile means no lab file can ever invalidate a
+# cached layer.
+*
+!Dockerfile

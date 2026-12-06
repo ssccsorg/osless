@@ -105,7 +105,7 @@ make lint     # verilator lint over the RTL, pins, and the container rules
 make test     # bench, unit tests, then the standalone verifier on the capture
 make synth    # yosys synth_ecp5, prints the resource count
 make selftest # observer plus an event injector, for a board with no driver
-make container-test   # the same lint and test inside the pinned container
+make container-test   # the same lint and test inside the container
 ```
 
 `make test` builds the RTL with Verilator, drives the pin stream, requests a
@@ -114,6 +114,14 @@ the stimulus, and writes the same bytes to `build/capture.bin`. The verifier
 then recomputes the chain in independent C and has to agree. The three
 implementations of the fold, in RTL, in the bench, and in the verifier, meet on
 unchanged bytes. A randomized stream is replayed against a reference model of the contract, and the two must agree on every aggregate in the report. The bench also checks the per-record flags, that `arm` clears the counters mid-run, and that two readouts of overlapping windows agree on the overlap.
+
+The container is the toolchain, not a copy of the lab. Compose mounts the topic
+read only, and the image holds Debian bookworm with Verilator 5.006, Yosys 0.23,
+a C compiler, and Python. No file from the topic is copied in, so editing the
+lab never invalidates a layer and a second `make container-build` is a cache
+hit; only a change to `container/Dockerfile` or to the base tag rebuilds it.
+Place and route stays on the host, because `nextpnr` and `ecppack` are not in
+Debian.
 
 Synthesis of the observer on `synth_ecp5`, LFE5U-25F, Yosys 0.65:
 
