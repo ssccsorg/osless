@@ -75,12 +75,16 @@ the same firmware carry the same cost.
 make synth       # netlist and resource count, no pins
 make pins        # ports, constraints, and firmware pins agree
 make bitstream   # place and route, then ecppack (needs nextpnr-ecp5)
+make program     # copy the bitstream to the mounted iCELink disk
 ```
 
 `make bitstream` prints the nextpnr timing report and writes
-`build/witness.bit`. Copy that file to the iCELink USB disk; the iCELink does
-drag and drop programming. A path tree for `nextpnr-ecp5` is the only tool not
-installed by the lab's CI.
+`build/witness.bit`. `make program` copies that file to `$(ICELINK)`, default
+`/Volumes/iCELink`, and the iCELink flashes on write.
+
+On macOS the observer's serial is the DAPLink CDC, `/dev/cu.usbmodem*`. The
+CH340 port, `/dev/cu.wchusbserial*`, belongs to the ESP32 console and must not
+be handed to the host tool. On Linux the observer is `/dev/ttyACM*`.
 
 ## Sources
 

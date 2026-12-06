@@ -20,10 +20,11 @@ DEVICE    := --25k --package CABGA256 --speed 6
 LPF       := rtl/w_pins.lpf
 NEXTPNR   ?= nextpnr-ecp5
 ECPPACK   ?= ecppack
+ICELINK   ?= /Volumes/iCELink
 
 LINT_FLAGS := -Wall -Wno-fatal -Wno-PINMISSING -Wno-UNUSEDSIGNAL -Wno-DECLFILENAME
 
-.PHONY: all lint sim test synth clean pins place bitstream
+.PHONY: all lint sim test synth clean pins place bitstream program
 
 all: lint sim test
 
@@ -72,6 +73,12 @@ bitstream: place
 		echo "$(ECPPACK) is required for the bitstream"; exit 1; }
 	$(ECPPACK) --compress $(BUILD)/witness.config $(BUILD)/witness.bit
 	@echo "$(BUILD)/witness.bit is ready for the iCELink disk"
+
+program: bitstream
+	@test -d $(ICELINK) || { \
+		echo "mount the iCELink disk first; expected at $(ICELINK)"; exit 1; }
+	cp $(BUILD)/witness.bit $(ICELINK)/witness.bit
+	@echo "copied to $(ICELINK); the iCELink programs on write"
 
 clean:
 	rm -rf $(BUILD)
