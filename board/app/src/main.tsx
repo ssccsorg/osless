@@ -1,7 +1,6 @@
 import { createRoot } from 'react-dom/client';
 // The pictures this deployment draws. Importing a package is what installs it.
-import '@ssccsorg/skene-view-media';
-import '@ssccsorg/skene-view-map';
+// A board of records reads the shell and the graph; the map and the footage are not drawn here.
 import '@ssccsorg/skene-view-shell';
 import '@ssccsorg/skene-view-graph';
 import { Frame, offTheShelf } from '@ssccsorg/skene-frame';

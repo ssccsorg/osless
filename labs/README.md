@@ -29,6 +29,15 @@ observed:  jumps to 0x80000000; hangs before uart init
 Keep the failure in the record. A wrong answer with the exact point of failure
 saves the next reader more time than a clean result.
 
+A record that the board should read from an artifact names the adapter and the
+artifact beside the two lines. The adapter is a module under `board/adapters/`,
+and the artifact is a path inside the topic.
+
+```
+adapter:   witness
+artifact:  record/capture.bin
+```
+
 ## Builds
 
 A lab's build reads only from its own directory. Nothing outside it is an input,
