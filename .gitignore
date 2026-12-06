@@ -15,3 +15,7 @@ labs/metasmile/execution-witness/firmware/esp32/sdkconfig
 labs/metasmile/execution-witness/firmware/esp32/sdkconfig.old
 labs/metasmile/execution-witness/firmware/esp32/dependencies.lock
 *.vcd
+
+# Python bytecode
+__pycache__/
+*.pyc
