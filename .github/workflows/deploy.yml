@@ -32,7 +32,7 @@ jobs:
           base='${{ github.event.pull_request.base.sha }}'
           changed=$(git diff --name-only "$base"...HEAD)
           if printf '%s\n' "$changed" | grep -q '^www/'; then site=1; else site=0; fi
-          if printf '%s\n' "$changed" | grep -q '^board/'; then board=1; else board=0; fi
+          if printf '%s\n' "$changed" | grep -qE '^(board|labs)/'; then board=1; else board=0; fi
           if printf '%s\n' "$changed" | grep -q '^board/app/'; then app=1; else app=0; fi
           labs=$(printf '%s\n' "$changed" | grep '^labs/' | cut -d/ -f1-3 | sort -u \
                  | while read -r d; do if [ -f "$d/Makefile" ]; then printf '%s ' "$d"; fi; done || true)
