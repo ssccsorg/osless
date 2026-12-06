@@ -2,8 +2,6 @@
 
 Exploring beyond OS abstractions.
 
-A community under [SSCCS.org](https://ssccs.org).
-
 Source for [osless.net](https://osless.net), and the repository the site describes.
 The page is the summary for a visitor. This file is the working model.
 
