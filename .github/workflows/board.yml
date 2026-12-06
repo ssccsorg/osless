@@ -1,0 +1,64 @@
+name: Deploy the board to Cloudflare Pages
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "board/**"
+      - "labs/**"
+      - ".github/workflows/board.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ vars.DEPLOY_ENVIRONMENT }}
+    env:
+      CF_PAGES_DEPLOY: ${{ secrets.CF_PAGES_DEPLOY }}
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check deployment credentials
+        id: credentials
+        run: |
+          if [ -n "$CF_PAGES_DEPLOY" ] && [ -n "$CF_ACCOUNT_ID" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::CF_PAGES_DEPLOY or CF_ACCOUNT_ID is not set; deployment skipped."
+          fi
+
+      - name: Build the board
+        run: |
+          make -C board board
+          cd board/app
+          node tools/frame.mjs
+          npm install
+          npm run build
+
+      - name: Normalize Cloudflare token
+        if: steps.credentials.outputs.ready == 'true'
+        run: |
+          token="$(printf '%s' "$CF_PAGES_DEPLOY" | tr -d '[:space:]')"
+          if [ -z "$token" ]; then
+            echo "::error::CF_PAGES_DEPLOY is empty after normalization."
+            exit 1
+          fi
+          echo "CLOUDFLARE_API_TOKEN=$token" >> "$GITHUB_ENV"
+
+      - name: Deploy to Cloudflare Pages
+        if: steps.credentials.outputs.ready == 'true'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.171.0 pages deploy board/app/dist --project-name=osless-space

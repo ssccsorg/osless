@@ -39,6 +39,18 @@ www/                  the site, one file
 
 Create a topic under `labs/<your-name>/`, state what you expected and what you observed, and open a pull request. The check runs your lab's `make lint`, `make test`, and `make synth` when the topic changes. A pull request merges when the check is green, with no approval step. `CONTRIBUTING.md` has the paths.
 
+## Run it
+
+From the repository root:
+
+```
+./run.sh
+```
+
+It fetches the frame, installs the app's packages, renders the board from `labs/`, and serves it at
+`http://localhost:5296/`. `./run.sh build` writes the build to `board/app/dist`, and `./run.sh preview`
+serves that build. It needs git, node 20 or newer, npm, python3, and make.
+
 ## The standard
 
 A few rules hold the board together.
