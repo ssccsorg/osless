@@ -111,9 +111,8 @@ CONTRIBUTING.md                     the gate and the paths
 ## The site
 
 `www/index.html` is a single file with inline CSS, no build, no runtime, and no
-client-side JavaScript. `manifest.txt` carries the same content in plain text.
-The deployed CSP sets `script-src 'none'`, so nothing in the page can execute.
-`python3 -m http.server 4321 --directory www` serves it.
+client-side JavaScript. The deployed CSP sets `script-src 'none'`, so nothing in
+the page can execute. `python3 -m http.server 4321 --directory www` serves it.
 
 ## Publishing
 

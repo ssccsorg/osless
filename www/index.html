@@ -8,7 +8,6 @@
     <link rel="canonical" href="https://osless.net/">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="sitemap" type="application/xml" href="/sitemap.xml">
-    <link rel="alternate" type="text/plain" href="/manifest.txt" title="Plain text version">
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
@@ -334,13 +333,17 @@
         <section class="hero" aria-labelledby="hero-title">
           <h1 id="hero-title">Welcome to the limit.</h1>
           <p class="subline">Bare Computing Guild · Exploring beyond OS abstractions.</p>
-
+      
           <p class="lede">
             OSless is a semi-decentralized guild (semi, only because we still squat on GitHub) of veteran builders, tinkerers, and researchers working without a host OS. Anyone working this close to the zero floor needs a room of their own: a space to speak freely, tinker recklessly, and dismantle the hardware-software boundary.
           </p>
-          
+      
           <p>
-            We don't do PR farming or open-source celebrity drama whether it's AI-generated or hand-written, use whatever tool gets the physics right. Ethics and prestige aren't written in READMEs; they are proven by the physical behavior on the metal, the compiled binary, and the state left on the flash. We are here for the artifacts, not for our own names.
+            We don't do star farming or performative open-source ethics. Whether AI-generated or hand-written, use whatever tool gets the physics right fastest—proof lives on the metal, in the compiled binary, and in the state left on the flash. No OS beneath your feet: just bare metal, a linker script fighting back, and peers who have your back.
+          </p>    
+      
+          <p>
+             Changes inside your directory auto-merge through a single mechanical gate with peer review strictly on your request, while shared challenges get tackled together on the problem wall.
           </p>
           
           <figure class="hero-figure">
@@ -349,17 +352,31 @@
               &copy; Tomasz Jedruszek, Fantasy Flight Games
             </figcaption>
           </figure>
-
-          <p>
-            Night's Watch without the fantasy: cold, hungry, and dangerous. No OS beneath your feet, only bare metal, a linker script fighting back, and peers who have your back. Alone in your own lab directory, together on the problem wall.
-          </p>
-
-          <p class="actions">
-            <a href="#start">Start here</a>
-            <a href="https://github.com/ssccsorg/osless">GitHub</a>
-          </p>
+          
         </section>
-
+      
+        <section id="start" class="section" aria-labelledby="start-title">
+          <h2 id="start-title">Start here</h2>
+          <p class="lead">
+            Answer one question with hardware or an emulator: what did the machine actually do?
+          </p>
+      
+          <ul>
+            <li>
+              <h3>Create your lab directory and pick one claim.</h3>
+              <p>Start with <code>/labs/your-name/topic</code>, one board or emulator, and one observable behavior: a reset vector, a UART line, a trap, or a cycle count.</p>
+            </li>
+            <li>
+              <h3>Make it reproducible before you make it impressive.</h3>
+              <p>One command, one output, every time. A clean hang with the exact failing point is a result.</p>
+            </li>
+            <li>
+              <h3>Write down what happened.</h3>
+              <p>The command, the toolchain, and what you saw. The exact point where it stopped is the valuable part.</p>
+            </li>
+          </ul>
+        </section>
+      
         <section id="why" class="section" aria-labelledby="why-title">
           <h2 id="why-title">Why build without an OS</h2>
           <p class="lead">
@@ -367,7 +384,7 @@
             ask for or write. Stepping past it leaves memory layout, hardware access, and execution flow
             in your hands.
           </p>
-
+      
           <ul>
             <li>
               <h3>No hidden layers between code and machine.</h3>
@@ -399,19 +416,18 @@
             </li>
           </ul>
         </section>
-
+      
         <section id="scope" class="section" aria-labelledby="scope-title">
           <h2 id="scope-title">Focus areas</h2>
           <p class="lead">
             Four areas shared by anyone working without an operating system.
           </p>
-
+      
           <ul>
             <li>
               <h3>Bare-metal execution</h3>
               <p>
-                Reset vectors, startup stubs, linker scripts, freestanding and
-                <code>no_std</code> binaries, and inference without a host OS.
+                Reset vectors, startup stubs, linker scripts, freestanding binaries, and inference without a host OS.
               </p>
             </li>
             <li>
@@ -437,7 +453,7 @@
             </li>
           </ul>
         </section>
-
+      
         <section id="contract" class="section" aria-labelledby="contract-title">
           <h2 id="contract-title">Target notes</h2>
           <p class="lead">
@@ -446,54 +462,30 @@
             <a href="https://github.com/ssccsorg/osless/blob/main/labs/README.md">record format</a>.
           </p>
         </section>
-
-        <section id="start" class="section" aria-labelledby="start-title">
-          <h2 id="start-title">Start here</h2>
-          <p class="lead">
-            Answer one question with hardware or an emulator: what did the machine actually do?
-          </p>
-
-          <ul>
-            <li>
-              <h3>Pick one target and one claim.</h3>
-              <p>One board or emulator, one observable behavior: a reset vector, a UART line, a trap, a cycle count.</p>
-            </li>
-            <li>
-              <h3>Make it reproducible before you make it impressive.</h3>
-              <p>One command, one output, every time. A clean hang with the exact failing point is a result.</p>
-            </li>
-            <li>
-              <h3>Write down what happened.</h3>
-              <p>The command, the toolchain, and what you saw. The exact point where it stopped is the valuable part.</p>
-            </li>
-          </ul>
-        </section>
-
+      
         <section id="fellows" class="section" aria-labelledby="fellows-title">
-          <h2 id="fellows-title">Adjacent work</h2>
+          <h2 id="fellows-title">Prior art &amp; field tools</h2>
           <p class="lead">
-            These are the tools, not the guild. The guild is not another functional layer: it
-            works above them, on design and abstraction questions that only appear at the metal.
+            Veterans have already mapped much of this terrain. Study their artifacts and use their tools instead of reinventing them:
           </p>
           <ul class="fellows">
             <li><a href="https://github.com/alesha-pro/llm.asm">llm.asm</a>: LLM inference and a bare-metal OS in pure x86-64 assembly, zero libc.</li>
             <li><a href="https://github.com/coreboot/coreboot">coreboot</a>: firmware initialization and payload handoff.</li>
             <li><a href="https://github.com/u-boot/u-boot">U-Boot</a>: bootloader for embedded and application processors.</li>
             <li><a href="https://github.com/mcu-tools/mcuboot">MCUboot</a>: secure bootloader and recovery for microcontrollers.</li>
-            <li><a href="https://github.com/embassy-rs/embassy">Embassy</a>: no_std async framework for embedded Rust.</li>
+            <li><a href="https://github.com/embassy-rs/embassy">Embassy</a>: async framework for embedded bare-metal targets.</li>
             <li><a href="https://github.com/memtest86plus/memtest86plus">Memtest86+</a>: bare-metal memory diagnostics.</li>
             <li><a href="https://github.com/rust-embedded/rust-raspberrypi-OS-tutorials">rust-raspberrypi-OS-tutorials</a>: bare-metal Raspberry Pi tutorials in Rust.</li>
           </ul>
           <p class="lead">
-            Starting points, not a boundary. Working on something precise that is not
-            listed? Add a lab and link it here.
+            Use what works, skip what gets in the way. Relying on another solid tool not listed here? Open a lab and add it.
           </p>
         </section>
       </main>
-
+      
       <footer class="site-footer">
         <p>
-          OSless. osless.net. <a href="/manifest.txt">Plain text</a>.
+          OSless. osless.net.
           <a href="https://github.com/ssccsorg/osless">github.com/ssccsorg/osless</a>.
         </p>
         <p>

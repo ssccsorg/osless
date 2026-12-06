@@ -15,9 +15,6 @@
 /index.html
   Cache-Control: public, max-age=0, must-revalidate
 
-/manifest.txt
-  Cache-Control: public, max-age=3600
-
 /*.svg
   Cache-Control: public, max-age=86400
 
