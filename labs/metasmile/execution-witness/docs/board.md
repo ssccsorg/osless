@@ -11,6 +11,23 @@ The board drives a 25 MHz oscillator into P6. `CLK_HZ` defaults to 25 MHz, which
 gives a baud divider of 217 at 115200 (a bit error of 0.006 percent) and a
 timestamp unit of 40 ns.
 
+The clock is measured rather than assumed. `make clock-probe` builds
+`rtl/w_clock_probe.v`, a square wave of exactly one bit time at 115200, and
+`make jtag-clock-probe` programs it. A host at 115200 reads a repeating byte
+while the clock runs and a constant line when it does not, so the answer is
+bytes on the wire and not a glance at an LED.
+
+```
+make clock-probe
+make jtag-clock-probe
+python3 tools/uart_probe.py /dev/cu.usbmodem3102 3
+```
+
+On the board in hand that reads 34574 bytes of `0x55` in three seconds, or 11524
+bytes per second: one byte per ten bit times, at the expected baud. The divider
+and the oscillator agree. `PROBE_CLK_SITE` moves the clock ball when another
+ball is the candidate, and nothing else in the probe changes.
+
 ## Event pins
 
 The ESP32 drives thirteen lines. The FPGA balls are the SODIMM edge pins, so the
@@ -77,6 +94,8 @@ make pins        # ports, constraints, and firmware pins agree
 make bitstream   # place and route, then ecppack (needs nextpnr-ecp5)
 make jtag        # SVF through OpenOCD and CMSIS-DAP (verified on the bench)
 make program     # copy the bitstream to the mounted iCELink disk
+make clock-probe # the clock liveness probe bitstream
+make jtag-clock-probe   # program that probe instead of the observer
 ```
 
 `make bitstream` prints the nextpnr timing report and writes
@@ -105,12 +124,15 @@ Verified against the board in hand:
 
 - JTAG reaches the ECP5: IDCODE `0x41111043`, 8 bit IR.
 - `make jtag` programs a design through OpenOCD and CMSIS-DAP, 618 commands, 0 errors.
+- The 25 MHz oscillator on P6 runs. The clock probe returns `0x55` at 11524 bytes per second, which is 115240 bits per second.
 - A loopback design that ties `uart_txd` to `uart_rxd` returns every byte it is sent, so the iCELink CDC and the B9/A9 pair are correct.
+- `rst_n` on B2 reads high through the internal pull-up.
+- The observer answers `P` with a 160 byte report whose CRC and chain replay, and it answers a non empty window request with a dump frame. With no events recorded the verdict is `ACCEPT: ok` and the chain equals the empty ring seed.
 - The observer places and routes at 47.71 MHz against a 25 MHz target.
 
 Open:
 
-- The observer and a transmit-only test are silent on the CDC. The reset pin reads high through the internal pull-up, so reset is not the cause. A counter clocked from P6 does not advance, which points at the oscillator or the P6 assumption. Confirm the 25 MHz oscillator on the part in hand before trusting the 25 MHz default.
+- No event source. The report reads zero events because nothing drives the event pins yet. The device on the CH340 port identifies as an ESP32-S3 (`ESP-ROM:esp32s3-20210327`) and carries unrelated firmware, while `firmware/esp32` targets a classic ESP32: it includes `esp32/rom/gpio.h`, and its map puts `ev_id[0]` and `ev_id[1]` on GPIO26 and GPIO27, which are SPI flash pins on an S3. Whether that board is the one wired to the event pins is not established, and the pin map has to be restated for whichever part drives them.
 
 ## Not yet measured
 

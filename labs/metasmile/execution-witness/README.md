@@ -46,12 +46,14 @@ rtl/w_ring.v       record store, one write port and two read ports
 rtl/w_crc32.v      byte serial CRC32
 rtl/w_uart_tx.v    8N1 transmitter
 rtl/w_uart_rx.v    8N1 receiver
+rtl/w_clock_probe.v  clock liveness probe, a square wave of one bit time
 rtl/w_pins.lpf     ECP5 pin and clock constraints
 sim/tb_witness.cpp deterministic bench, writes build/capture.bin
 host/witness.c     wire codec, verdict, serial reader
 tests/             codec and verdict vectors
 firmware/esp32/    probe driver and a four phase scenario
 tools/check_pins.py  ports, constraints, and firmware pins agree
+tools/uart_probe.py  raw serial read, for a line that may be silent
 docs/protocol.md   byte layouts and the chain invariant
 docs/board.md      pin map, wiring, and the timing budget
 ```
@@ -83,7 +85,8 @@ make container-test   # the same lint and test inside the pinned container
 report and a full ring dump over the modelled link, checks every field against
 the stimulus, and writes the same bytes to `build/capture.bin`. The verifier
 then recomputes the chain in independent C and has to agree. The three
-The three implementations of the fold, RTL, bench, and verifier, meet on unchanged bytes. A randomized stream is replayed against a reference model of the contract, and the two must agree on every aggregate in the report. The bench also checks the per-record flags, that `arm` clears the counters mid-run, and that two readouts of overlapping windows agree on the overlap.
+implementations of the fold, in RTL, in the bench, and in the verifier, meet on
+unchanged bytes. A randomized stream is replayed against a reference model of the contract, and the two must agree on every aggregate in the report. The bench also checks the per-record flags, that `arm` clears the counters mid-run, and that two readouts of overlapping windows agree on the overlap.
 
 Synthesis of the observer on `synth_ecp5`, LFE5U-25F, Yosys 0.65:
 
@@ -113,8 +116,8 @@ The exit code is 0 or 1, which is the whole interface a CI step needs.
 
 ```
 make -C labs/metasmile/execution-witness test
-./00-witness/build/witness baseline /dev/ttyUSB0 --out timing.json
-./00-witness/build/witness verify /dev/ttyUSB0 --baseline timing.json
+./labs/metasmile/execution-witness/build/witness baseline /dev/ttyUSB0 --out timing.json
+./labs/metasmile/execution-witness/build/witness verify /dev/ttyUSB0 --baseline timing.json
 ```
 
 `make test` runs that loop against the captured bench bytes, so the gate itself
@@ -142,8 +145,12 @@ counters already state exactly.
 
 ## Bring-up
 
-Two boards and a common ground. The ESP32 drives the event pins, the ECP5 runs
-the observer, and the host reads the observer's serial port. Pin assignments,
-clock assumptions, and the wiring rules are in `docs/board.md`. The device and
-the pin map are the only parts of the build that are not yet confirmed against
-hardware.
+Two boards and a common ground. The MCU drives the event pins, the ECP5 runs the
+observer, and the host reads the observer's serial port. Pin assignments, the
+clock, the wiring rules, and what the bench has confirmed are in
+`docs/board.md`.
+
+On hardware, the observer half is closed: the clock is measured, the link frames
+its reports, and a run with no events returns `ACCEPT: ok`. The event source is
+not running yet, and `docs/board.md` records the part on the bench that does not
+match the firmware's target.

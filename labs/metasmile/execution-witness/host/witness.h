@@ -28,6 +28,9 @@ uint64_t w_fold_rec(uint64_t h, const struct w_record *r);
 int w_parse_report(const uint8_t *b, struct w_report *r);
 int w_parse_record(const uint8_t *b, struct w_record *r);
 
+/* Frames a report by its magic and CRC, discarding stray bytes in front. */
+int w_read_report(int fd, uint8_t *buf);
+
 /* Returns 0 when every contract holds and the commitment replays. */
 int w_verify(const struct w_report *r, const struct w_record *recs, size_t n,
              char *why, size_t why_len);

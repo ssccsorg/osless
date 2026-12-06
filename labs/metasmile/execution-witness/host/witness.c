@@ -210,8 +210,10 @@ int w_compare(const struct w_report *run, const struct w_report *base, double to
     return 0;
 }
 
-#ifndef W_NO_MAIN
-
+/* Reading starts at byte one, so the framing helpers live with the codec.
+   A CDC open leaves a stray byte in flight and the observer answers each
+   stray byte with 0x15, so a report is found by its magic and its own CRC
+   instead of by its position in the stream. */
 static int read_exact(int fd, uint8_t *b, size_t n) {
     size_t got = 0;
     while (got < n) {
@@ -221,6 +223,31 @@ static int read_exact(int fd, uint8_t *b, size_t n) {
     }
     return 0;
 }
+
+int w_read_report(int fd, uint8_t *buf) {
+    static const char magic[4] = { 'W', '1', 'T', 'N' };
+    size_t n = 0;
+    for (int guard = 0; guard < 4096; guard++) {
+        uint8_t b;
+        if (read_exact(fd, &b, 1)) return -1;
+        if (n < 4) {
+            if (b == (uint8_t)magic[n]) {
+                buf[n++] = b;
+            } else {
+                n = (b == (uint8_t)magic[0]) ? 1 : 0;
+                if (n) buf[0] = b;
+            }
+            continue;
+        }
+        buf[n++] = b;
+        if (n < W_REPORT_LEN) continue;
+        if (w_crc32(buf, 152) == rd32(buf + 152)) return 0;
+        n = 0;
+    }
+    return -1;
+}
+
+#ifndef W_NO_MAIN
 
 static int open_src(const char *src, int *interactive) {
     if (strcmp(src, "-") == 0) { *interactive = 0; return 0; }
@@ -233,7 +260,10 @@ static int open_src(const char *src, int *interactive) {
         cfsetospeed(&t, B115200);
         t.c_cflag &= ~(tcflag_t)(CSTOPB | PARENB | CRTSCTS);
         t.c_cflag |= CLOCAL | CREAD;
+        t.c_cc[VMIN] = 0;
+        t.c_cc[VTIME] = 20;   /* a silent board returns instead of blocking */
         if (tcsetattr(fd, TCSANOW, &t) != 0) { close(fd); return -1; }
+        tcflush(fd, TCIFLUSH);
         *interactive = 1;
     } else {
         *interactive = 0;
@@ -247,9 +277,12 @@ static int capture(int fd, int interactive, struct w_report *r,
                    struct w_record **out, size_t *nout, int verbose) {
     uint8_t buf[W_REPORT_LEN];
     if (interactive) {
-        if (req(fd, (const uint8_t *)"P", 1)) return -1;
+        if (req(fd, (const uint8_t *)"P", 1)) { fprintf(stderr, "request failed\n"); return -1; }
+        if (w_read_report(fd, buf)) { fprintf(stderr, "no report in the stream\n"); return -1; }
+    } else if (read_exact(fd, buf, W_REPORT_LEN)) {
+        fprintf(stderr, "short report\n");
+        return -1;
     }
-    if (read_exact(fd, buf, W_REPORT_LEN)) { fprintf(stderr, "short report\n"); return -1; }
     int rc = w_parse_report(buf, r);
     if (rc) { fprintf(stderr, "report rejected (%d)\n", rc); return -1; }
 
@@ -257,22 +290,22 @@ static int capture(int fd, int interactive, struct w_report *r,
     struct w_record *recs = calloc(n ? n : 1, sizeof *recs);
     if (!recs) return -1;
 
-    if (interactive) {
+    if (interactive && n != 0) {
         uint8_t q[5] = { 'R', (uint8_t)(r->head >> 8), (uint8_t)r->head,
                          (uint8_t)(n >> 8), (uint8_t)n };
-        if (req(fd, q, sizeof q)) { free(recs); return -1; }
+        if (req(fd, q, sizeof q)) { fprintf(stderr, "dump request failed\n"); free(recs); return -1; }
         uint8_t h[4];
-        if (read_exact(fd, h, 4)) { free(recs); return -1; }
+        if (read_exact(fd, h, 4)) { fprintf(stderr, "short dump header\n"); free(recs); return -1; }
         if (h[0] != 'D') { fprintf(stderr, "dump header %02x\n", h[0]); free(recs); return -1; }
         n = (size_t)((h[2] << 8) | h[3]);
         for (size_t i = 0; i < n; i++) {
             uint8_t b[W_REC_LEN];
-            if (read_exact(fd, b, W_REC_LEN)) { free(recs); return -1; }
+            if (read_exact(fd, b, W_REC_LEN)) { fprintf(stderr, "short dump at %zu of %zu\n", i, n); free(recs); return -1; }
             w_parse_record(b, &recs[i]);
         }
         uint8_t k[4];
-        if (read_exact(fd, k, 4)) { free(recs); return -1; }
-    } else {
+        if (read_exact(fd, k, 4)) { fprintf(stderr, "short dump crc\n"); free(recs); return -1; }
+    } else if (!interactive) {
         uint8_t h[4];
         if (read_exact(fd, h, 4)) { free(recs); return -1; }
         size_t m = (size_t)((h[2] << 8) | h[3]);

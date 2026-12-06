@@ -13,6 +13,14 @@ while idle, and the host sends one command at a time.
 
 Any other byte answers `0x15`. A zero count is rejected with `0x15`.
 
+## Reading the link
+
+Opening a USB CDC puts a few stray bytes on the wire, and the observer answers
+each one with `0x15`. A report is therefore found by its magic and its CRC
+rather than by its position: the host discards bytes until a 160 byte candidate
+starting at `W1TN` passes the CRC check. The dump frame follows the same rule,
+and a host asks for one only when the reported window is non empty.
+
 ## Report
 
 160 bytes. All multi byte fields are little endian. CRC32 covers bytes 0 to 151

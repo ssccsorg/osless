@@ -26,9 +26,17 @@ IDCODE    ?= 0x41111043
 CONTAINER := container
 COMPOSE   := docker compose -f $(CONTAINER)/compose.yaml
 
+# Clock probe: the candidate clock ball is the only thing that changes per run.
+PROBE_CLK_SITE ?= P6
+PROBE_LPF      := $(BUILD)/clock_probe.lpf
+
+OCD_ARGS := -f interface/cmsis-dap.cfg \
+            -c "transport select jtag" -c "adapter speed 1000" \
+            -c "jtag newtap ecp5 tap -irlen 8 -expected-id $(IDCODE)" -c "init"
+
 LINT_FLAGS := -Wall -Wno-fatal -Wno-PINMISSING -Wno-UNUSEDSIGNAL -Wno-DECLFILENAME
 
-.PHONY: all lint sim test synth clean pins place bitstream svf jtag program container-check container-build container-test
+.PHONY: all lint sim test synth clean pins place bitstream svf jtag program clock-probe jtag-clock-probe container-check container-build container-test
 
 all: lint sim test
 
@@ -43,6 +51,8 @@ $(BUILD)/obj_dir/witness_sim: $(RTL) sim/tb_witness.cpp | $(BUILD)
 
 lint: pins container-check
 	$(VERILATOR) --lint-only $(LINT_FLAGS) --top-module w_top $(RTL_ABS)
+	$(VERILATOR) --lint-only $(LINT_FLAGS) --top-module w_clock_probe \
+		$(abspath rtl/w_clock_probe.v)
 
 sim: $(BUILD)/obj_dir/witness_sim
 	./$(BUILD)/obj_dir/witness_sim
@@ -94,10 +104,26 @@ bitstream: $(BUILD)/witness.bit
 svf: $(BUILD)/witness.svf
 
 jtag: $(BUILD)/witness.svf
-	$(OCD) -f interface/cmsis-dap.cfg \
-		-c "transport select jtag" -c "adapter speed 1000" \
-		-c "jtag newtap ecp5 tap -irlen 8 -expected-id $(IDCODE)" \
-		-c "init" -c "svf $<" -c "shutdown"
+	$(OCD) $(OCD_ARGS) -c "svf $<" -c "shutdown"
+
+$(PROBE_LPF): rtl/w_clock_probe.lpf.in | $(BUILD)
+	sed 's/@CLK_SITE@/$(PROBE_CLK_SITE)/' $< > $@
+
+$(BUILD)/clock_probe.json: rtl/w_clock_probe.v | $(BUILD)
+	$(YOSYS) -q -p "read_verilog $<; synth_ecp5 -top w_clock_probe -json $@"
+
+$(BUILD)/clock_probe.config: $(BUILD)/clock_probe.json $(PROBE_LPF)
+	@command -v $(NEXTPNR) >/dev/null 2>&1 || { \
+		echo "$(NEXTPNR) is required for place and route; see docs/board.md"; exit 1; }
+	$(NEXTPNR) $(DEVICE) --json $< --lpf $(PROBE_LPF) --textcfg $@
+
+$(BUILD)/clock_probe.svf: $(BUILD)/clock_probe.config
+	$(ECPPACK) --svf $@ $<
+
+clock-probe: $(BUILD)/clock_probe.svf
+
+jtag-clock-probe: $(BUILD)/clock_probe.svf
+	$(OCD) $(OCD_ARGS) -c "svf $<" -c "shutdown"
 
 program: bitstream
 	@test -d $(ICELINK) || { \

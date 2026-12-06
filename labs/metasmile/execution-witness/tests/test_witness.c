@@ -4,6 +4,7 @@
 
 #include <stdio.h>
 #include <string.h>
+#include <unistd.h>
 
 static int fails;
 
@@ -87,6 +88,31 @@ int main(void) {
     buf[152] ^= 1;
     CHECK(w_parse_report(buf, &p) == -2, "crc reject");
     build_report(buf, &r);
+
+    /* A UART open can leave stray bytes in front of a report. */
+    uint8_t framed[4 + W_REPORT_LEN];
+    memset(framed, 0x15, 4);
+    memcpy(framed + 4, buf, W_REPORT_LEN);
+    int fds[2];
+    CHECK(pipe(fds) == 0, "pipe");
+    CHECK(write(fds[1], framed, sizeof framed) == (ssize_t)sizeof framed, "write");
+    close(fds[1]);
+    uint8_t got[W_REPORT_LEN];
+    CHECK(w_read_report(fds[0], got) == 0, "resync on stray bytes");
+    CHECK(memcmp(got, buf, W_REPORT_LEN) == 0, "framed report is the report");
+    close(fds[0]);
+
+    /* A magic that fails its crc restarts the search, not the read. */
+    uint8_t twice[4 + 2 * W_REPORT_LEN];
+    memcpy(twice, "W1TN", 4);
+    memset(twice + 4, 0xA5, W_REPORT_LEN);
+    memcpy(twice + 4 + W_REPORT_LEN, buf, W_REPORT_LEN);
+    CHECK(pipe(fds) == 0, "pipe");
+    CHECK(write(fds[1], twice, sizeof twice) == (ssize_t)sizeof twice, "write");
+    close(fds[1]);
+    CHECK(w_read_report(fds[0], got) == 0, "resync after a bad crc");
+    CHECK(memcmp(got, buf, W_REPORT_LEN) == 0, "second candidate is the report");
+    close(fds[0]);
 
     recs[2].cyc = recs[1].cyc;
     CHECK(w_verify(&p, recs, 4, why, sizeof why) != 0, "non monotone accepted");

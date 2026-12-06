@@ -1,0 +1,8 @@
+# Clock probe. Only the clock site changes between runs; uart_txd stays on the
+# iCELink CDC so the read path is the one the observer uses.
+LOCATE COMP "clk" SITE "@CLK_SITE@";
+IOBUF PORT "clk" IO_TYPE=LVCMOS33;
+FREQUENCY PORT "clk" 25 MHZ;
+
+LOCATE COMP "uart_txd" SITE "B9";
+IOBUF PORT "uart_txd" IO_TYPE=LVCMOS33;
