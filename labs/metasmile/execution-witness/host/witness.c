@@ -288,9 +288,13 @@ static int arm_board(int fd, int interactive) {
     return -1;
 }
 
-static int capture(int fd, int interactive, struct w_report *r,
+static int capture(int fd, int interactive, const char *save, struct w_report *r,
                    struct w_record **out, size_t *nout, int verbose) {
     uint8_t buf[W_REPORT_LEN];
+    struct w_record *recs = NULL;
+    uint8_t *frame = NULL;
+    size_t frame_len = 0;
+
     if (interactive) {
         if (req(fd, (const uint8_t *)"P", 1)) { fprintf(stderr, "request failed\n"); return -1; }
         if (w_read_report(fd, buf)) { fprintf(stderr, "no report in the stream\n"); return -1; }
@@ -302,51 +306,94 @@ static int capture(int fd, int interactive, struct w_report *r,
     if (rc) { fprintf(stderr, "report rejected (%d)\n", rc); return -1; }
 
     size_t n = r->len;
-    struct w_record *recs = calloc(n ? n : 1, sizeof *recs);
+    recs = calloc(n ? n : 1, sizeof *recs);
     if (!recs) return -1;
+    if (save) {
+        if (n == 0) { fprintf(stderr, "--save needs a non empty window\n"); goto fail; }
+        frame = malloc(W_REPORT_LEN + 8 + (size_t)W_DEPTH * W_REC_LEN);
+        if (!frame) goto fail;
+        memcpy(frame, buf, W_REPORT_LEN);
+    }
 
     if (interactive && n != 0) {
         uint8_t q[5] = { 'R', (uint8_t)(r->head >> 8), (uint8_t)r->head,
                          (uint8_t)(n >> 8), (uint8_t)n };
-        if (req(fd, q, sizeof q)) { fprintf(stderr, "dump request failed\n"); free(recs); return -1; }
+        if (req(fd, q, sizeof q)) { fprintf(stderr, "dump request failed\n"); goto fail; }
         uint8_t h[4];
-        if (read_exact(fd, h, 4)) { fprintf(stderr, "short dump header\n"); free(recs); return -1; }
-        if (h[0] != 'D') { fprintf(stderr, "dump header %02x\n", h[0]); free(recs); return -1; }
+        if (read_exact(fd, h, 4)) { fprintf(stderr, "short dump header\n"); goto fail; }
+        if (h[0] != 'D') { fprintf(stderr, "dump header %02x\n", h[0]); goto fail; }
         n = (size_t)((h[2] << 8) | h[3]);
+        /* The header comes off the wire, so it is checked before it sizes a
+           write into recs. */
+        if (n > W_DEPTH || n > (size_t)r->len) {
+            fprintf(stderr, "dump header claims %zu records\n", n);
+            goto fail;
+        }
+        if (frame) memcpy(frame + W_REPORT_LEN, h, 4);
         for (size_t i = 0; i < n; i++) {
             uint8_t b[W_REC_LEN];
-            if (read_exact(fd, b, W_REC_LEN)) { fprintf(stderr, "short dump at %zu of %zu\n", i, n); free(recs); return -1; }
+            if (read_exact(fd, b, W_REC_LEN)) { fprintf(stderr, "short dump at %zu of %zu\n", i, n); goto fail; }
             w_parse_record(b, &recs[i]);
+            if (frame) memcpy(frame + W_REPORT_LEN + 4 + i * W_REC_LEN, b, W_REC_LEN);
         }
         uint8_t k[4];
         /* Consumed and not asserted: the chain replay binds these same bytes,
            so a corrupted dump fails the verdict anyway. */
-        if (read_exact(fd, k, 4)) { fprintf(stderr, "short dump crc\n"); free(recs); return -1; }
+        if (read_exact(fd, k, 4)) { fprintf(stderr, "short dump crc\n"); goto fail; }
+        if (frame) {
+            memcpy(frame + W_REPORT_LEN + 4 + n * W_REC_LEN, k, 4);
+            frame_len = W_REPORT_LEN + 4 + n * W_REC_LEN + 4;
+        }
     } else if (!interactive) {
         uint8_t h[4];
-        if (read_exact(fd, h, 4)) { free(recs); return -1; }
+        if (read_exact(fd, h, 4)) goto fail;
         size_t m = (size_t)((h[2] << 8) | h[3]);
-        if (m > n) { fprintf(stderr, "capture holds %zu records, report says %zu\n", m, n); free(recs); return -1; }
+        if (m > n) {
+            fprintf(stderr, "capture holds %zu records, report says %zu\n", m, n);
+            goto fail;
+        }
+        if (frame) memcpy(frame + W_REPORT_LEN, h, 4);
         for (size_t i = 0; i < m; i++) {
             uint8_t b[W_REC_LEN];
-            if (read_exact(fd, b, W_REC_LEN)) { free(recs); return -1; }
+            if (read_exact(fd, b, W_REC_LEN)) goto fail;
             w_parse_record(b, &recs[i]);
+            if (frame) memcpy(frame + W_REPORT_LEN + 4 + i * W_REC_LEN, b, W_REC_LEN);
         }
         uint8_t k[4];
-        if (read_exact(fd, k, 4)) { free(recs); return -1; }
+        if (read_exact(fd, k, 4)) goto fail;
+        if (frame) {
+            memcpy(frame + W_REPORT_LEN + 4 + m * W_REC_LEN, k, 4);
+            frame_len = W_REPORT_LEN + 4 + m * W_REC_LEN + 4;
+        }
         n = m;
     }
+
+    if (frame) {
+        FILE *f = fopen(save, "wb");
+        if (!f) { fprintf(stderr, "%s: cannot write\n", save); goto fail; }
+        if (fwrite(frame, 1, frame_len, f) != frame_len || fclose(f) != 0) {
+            fprintf(stderr, "%s: short write\n", save);
+            goto fail;
+        }
+    }
+
+    free(frame);
     (void)verbose;
     *out = recs;
     *nout = n;
     return 0;
+
+fail:
+    free(frame);
+    free(recs);
+    return -1;
 }
 
 static void usage(void) {
     fprintf(stderr,
             "usage:\n"
-            "  witness verify <device|-> [--baseline base.json] [--tol 0.10] [--json] [--dump]\n"
-            "  witness baseline <device|-> --out base.json\n"
+            "  witness verify <device|-> [--baseline base.json] [--tol 0.10] [--json] [--dump] [--save capture.bin]\n"
+            "  witness baseline <device|-> --out base.json [--save capture.bin]\n"
             "  witness arm <device>\n"
             "  <device> requests a report and a window dump over the link;\n"
             "  - reads a recorded capture from stdin (report, then dump frame).\n");
@@ -367,13 +414,14 @@ int main(int argc, char **argv) {
     }
 
     int json = 0, dump = 0;
-    const char *base_path = NULL, *out_path = NULL;
+    const char *base_path = NULL, *out_path = NULL, *save_path = NULL;
     double tol = 0.10;
     for (int i = 3; i < argc; i++) {
         if (!strcmp(argv[i], "--json")) json = 1;
         else if (!strcmp(argv[i], "--dump")) dump = 1;
         else if (!strcmp(argv[i], "--baseline") && i + 1 < argc) base_path = argv[++i];
         else if (!strcmp(argv[i], "--out") && i + 1 < argc) out_path = argv[++i];
+        else if (!strcmp(argv[i], "--save") && i + 1 < argc) save_path = argv[++i];
         else if (!strcmp(argv[i], "--tol") && i + 1 < argc) tol = atof(argv[++i]);
         else { fprintf(stderr, "unknown flag %s\n", argv[i]); return 2; }
     }
@@ -389,7 +437,7 @@ int main(int argc, char **argv) {
     struct w_report r;
     struct w_record *recs = NULL;
     size_t n = 0;
-    if (capture(fd, interactive, &r, &recs, &n, 0)) return 1;
+    if (capture(fd, interactive, save_path, &r, &recs, &n, 0)) return 1;
 
     char why[160] = "ok";
     int rc = w_verify(&r, recs, n, why, sizeof why);

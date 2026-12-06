@@ -55,9 +55,11 @@ Produced by one run of the gate on the board, with no external driver:
 target:    LFE5U-25F-6BG256C, w_top with SELFTEST=1
 toolchain: Yosys 0.65, nextpnr-ecp5, ecppack, OpenOCD 0.12
 commit:    1d4980a
-command:   make jtag-selftest; witness arm; witness baseline; witness arm; witness verify --baseline
+command:   make jtag-selftest; witness arm; witness baseline; witness arm; witness verify --baseline --save record/selftest_1200.bin
 expected:  the injector's events replay from chain base to chain head, and the gate accepts the second run within 10%
 observed:  1200 events, 1024 records; order 0, balance 0, deadline 0, open 0000; phases 800/800; ACCEPT ok
+adapter:   witness
+artifact:  record/selftest_1200.bin
 
 ## Layout
 
