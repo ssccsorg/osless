@@ -26,7 +26,7 @@
         --muted: #5b616b;
         --line: #e3e6ea;
         --surface: #f6f7f8;
-        --link: #ffffff;
+        --link: #16181d;
         --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
       }
@@ -119,14 +119,67 @@
         gap: 4px 18px;
       }
 
-      .site-nav a {
+      .site-nav a,
+      .site-nav .peek {
         color: var(--muted);
         text-decoration: none;
       }
 
-      .site-nav a:hover {
+      .site-nav a:hover,
+      .site-nav .peek:hover,
+      .site-nav .peek:focus-visible {
         color: var(--fg);
         text-decoration: underline;
+        text-decoration-style: solid;
+      }
+
+      .peek {
+        position: relative;
+        cursor: help;
+        text-decoration: underline;
+        text-decoration-style: dotted;
+        text-underline-offset: 3px;
+      }
+
+      .peek-panel {
+        position: fixed;
+        top: 76px;
+        right: max(22px, calc(50vw - 23rem));
+        width: min(20rem, calc(100vw - 44px));
+        padding: 14px 16px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 2px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+        color: var(--fg);
+        font: 14px/1.55 var(--sans);
+        text-align: left;
+        text-decoration: none;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-4px);
+        transition: opacity 120ms ease, transform 120ms ease, visibility 0s linear 120ms;
+        pointer-events: none;
+        z-index: 20;
+      }
+
+      .peek-panel strong {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .peek:hover .peek-panel,
+      .peek:focus-visible .peek-panel {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition: opacity 120ms ease, transform 120ms ease;
       }
 
       main {
@@ -277,11 +330,11 @@
       <header class="site-header">
         <a class="wordmark" href="/">OSless</a>
         <nav class="site-nav" aria-label="Sections">
-          <a href="#why">Why</a>
-          <a href="#scope">Focus</a>
-          <a href="#contract">Target</a>
-          <a href="#start">Start</a>
-          <a href="#fellows">Fellows</a>
+          <span class="peek" tabindex="0">Why<span class="peek-panel" aria-hidden="true"><strong>Why build without an OS</strong>An operating system brings scheduling, abstractions, and background machinery you did not write.</span></span>
+          <span class="peek" tabindex="0">Focus<span class="peek-panel" aria-hidden="true"><strong>Focus areas</strong>Bare-metal execution, direct state and storage, reproducible verification, open records and RFCs.</span></span>
+          <span class="peek" tabindex="0">Target<span class="peek-panel" aria-hidden="true"><strong>Target notes</strong>Entry, memory, peripherals, build, and behavior, written down before the claim.</span></span>
+          <span class="peek" tabindex="0">Start<span class="peek-panel" aria-hidden="true"><strong>Start here</strong>Clone the repository, choose a topic, create a directory, merge on green.</span></span>
+          <span class="peek" tabindex="0">Fellows<span class="peek-panel" aria-hidden="true"><strong>Fellows</strong>llm.asm, coreboot, U-Boot, MCUboot, Embassy, Memtest86+, rust-raspberrypi-OS-tutorials.</span></span>
         </nav>
       </header>
 
@@ -317,7 +370,7 @@
             <li>
               <h3>Choose a topic.</h3>
               <p>
-                Start from one of the <a href="#scope">focus areas</a>: bare-metal execution,
+                Start from one of the <span class="peek" tabindex="0">focus areas<span class="peek-panel" aria-hidden="true"><strong>Focus areas</strong>Bare-metal execution, direct state and storage, reproducible verification, open records and RFCs.</span></span>: bare-metal execution,
                 direct state and storage, reproducible verification, or open records. Or bring
                 a problem that is on none of them. The first topic you set and push on becomes
                 ours, and once you set a boundary, you go to the end of it.
