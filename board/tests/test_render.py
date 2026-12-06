@@ -70,6 +70,14 @@ class Board(unittest.TestCase):
             place = next(item["at"] for item in document["resources"] if item["kind"] == "place")
             self.assertEqual(place["memberPanel"], "osless-record")
 
+    def test_each_place_has_a_cell_when_more_than_one(self):
+        cells = []
+        for document in self.board["projects"]:
+            place = next(item["at"] for item in document["resources"] if item["kind"] == "place")
+            self.assertEqual(len(place["cell"]), 4)
+            cells.append(tuple(map(tuple, place["cell"])))
+        self.assertNotEqual(cells[0], cells[1])
+
     def test_real_board_validates(self):
         entries = project.scan(REPO)
         board, manifest = render.assemble(entries, "test")

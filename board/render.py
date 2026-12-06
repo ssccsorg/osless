@@ -7,6 +7,7 @@ because a run's line is tokens and a sentence is not one.
 """
 
 import argparse
+import importlib
 import json
 import sys
 from pathlib import Path
@@ -29,12 +30,24 @@ def board_id(entry):
     return "{}__{}".format(entry["lab"], entry["topic"])
 
 
-def run_text(entry):
+def adapter_named(name):
+    """The module a record names, loaded from the adapters beside this file."""
+    return importlib.import_module("adapters." + name)
+
+
+def run_text(entry, root="."):
     """One topic's run: the structure as tokens, the prose kept to the place."""
+    ident = board_id(entry)
     lines = ["# {}/{}".format(entry["lab"], entry["topic"]), "seed 0"]
-    if entry["record"]:
+    if entry.get("adapter"):
+        artifact = entry.get("artifact")
+        if not artifact:
+            raise ValueError("{}: an adapter without an artifact".format(ident))
+        topic = Path(root) / "labs" / entry["lab"] / entry["topic"]
+        lines.extend(adapter_named(entry["adapter"]).run_lines(entry, topic / artifact, ident))
+    elif entry["record"]:
         size = len(entry["observed"].encode("utf-8"))
-        lines.append("fact observed {} {}/observed".format(size, board_id(entry)))
+        lines.append("fact observed {} {}/observed".format(size, ident))
         lines.append("intent verify observed check-gate")
     else:
         lines.append("hint record none")
@@ -60,7 +73,27 @@ def unit(entry):
     return one
 
 
-def document(entry, azimuth):
+def place_of(entry, azimuth, count):
+    """A project's place. More than one project means a cell each, so two labs do not share a direction."""
+    ident = board_id(entry)
+    place = {
+        "view": list(VIEW),
+        "sector": [azimuth, 40],
+        "memberPanel": MEMBER_PANEL,
+        "units": {ident: unit(entry)},
+    }
+    if count > 1:
+        half = round(180.0 / count, 4)
+        place["cell"] = [
+            [round(azimuth - half, 4), 20],
+            [round(azimuth + half, 4), 20],
+            [round(azimuth + half, 4), 60],
+            [round(azimuth - half, 4), 60],
+        ]
+    return place
+
+
+def document(entry, azimuth, count):
     ident = board_id(entry)
     return {
         "format": FORMAT,
@@ -69,15 +102,7 @@ def document(entry, azimuth):
             {"kind": "record", "at": "scenario/{}.txt".format(ident)},
             {"kind": "status", "at": "running" if entry["record"] else "idle"},
             {"kind": "clock", "at": {"record": "the run"}},
-            {
-                "kind": "place",
-                "at": {
-                    "view": list(VIEW),
-                    "sector": [azimuth, 40],
-                    "memberPanel": MEMBER_PANEL,
-                    "units": {ident: unit(entry)},
-                },
-            },
+            {"kind": "place", "at": place_of(entry, azimuth, count)},
         ],
     }
 
@@ -107,7 +132,7 @@ def validate(board):
 def assemble(entries, source):
     count = len(entries)
     documents = [
-        document(entry, round(360.0 * index / count, 1) if count else 0.0)
+        document(entry, round(360.0 * index / count, 1) if count else 0.0, count)
         for index, entry in enumerate(entries)
     ]
     board = {
@@ -122,12 +147,12 @@ def assemble(entries, source):
     return validate(board), manifest
 
 
-def write(out_dir, board, manifest, entries):
+def write(out_dir, board, manifest, entries, root="."):
     out = Path(out_dir)
     (out / "scenario").mkdir(parents=True, exist_ok=True)
     for entry in entries:
         target = out / "scenario" / "{}.txt".format(board_id(entry))
-        target.write_text(run_text(entry), encoding="utf-8")
+        target.write_text(run_text(entry, root), encoding="utf-8")
     (out / "projects.json").write_text(json.dumps(board, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
@@ -135,7 +160,7 @@ def write(out_dir, board, manifest, entries):
 def render(root, out_dir, source):
     entries = project.scan(root)
     board, manifest = assemble(entries, source)
-    write(out_dir, board, manifest, entries)
+    write(out_dir, board, manifest, entries, root)
     return board, manifest
 
 

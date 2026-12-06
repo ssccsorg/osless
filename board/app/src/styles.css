@@ -7,8 +7,6 @@
    class they write is a class Tailwind kept, one line a package. */
 @source '../skene/packages/ui/src';
 @source '../skene/packages/frame/src';
-@source '../skene/packages/view-media/src';
-@source '../skene/packages/view-map/src';
 @source '../skene/packages/view-shell/src';
 @source '../skene/packages/view-graph/src';
 @source './';

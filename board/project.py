@@ -12,7 +12,7 @@ import re
 import sys
 from pathlib import Path
 
-RECORD_KEYS = ("target", "toolchain", "commit", "command", "expected", "observed")
+RECORD_KEYS = ("target", "toolchain", "commit", "command", "expected", "observed", "adapter", "artifact")
 RECORD_LINE = re.compile(r"^\s*(%s)\s*:\s*(.*?)\s*$" % "|".join(RECORD_KEYS))
 FORMAT = "board-index/1"
 
