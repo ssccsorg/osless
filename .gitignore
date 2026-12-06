@@ -19,3 +19,6 @@ labs/metasmile/execution-witness/firmware/esp32/dependencies.lock
 # Python bytecode
 __pycache__/
 *.pyc
+
+# board build
+board/out/
