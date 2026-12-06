@@ -179,6 +179,88 @@ static void arm() {
     CHECK(uart_recv(&a) == 0 && a == 0x06, "arm ack %02x", a);
 }
 
+// Contract parameters come from w_top's defaults.
+static const uint16_t BUD[4]  = {0, 2000, 0, 8000};
+static const uint16_t WBUD[4] = {0, 1200, 0, 4800};
+static const bool DL_EN[4]  = {false, true, false, true};
+static const bool ORD_EN[4] = {true, true, true, true};
+static const bool BAL_EN[4] = {true, true, false, false};
+
+// Reference model for the aggregates the report exposes. Intervals come from
+// the tick that raised the strobe, which differs from the recorded uptime by a
+// constant the model never needs.
+struct Model {
+    uint64_t total = 0;
+    uint16_t cnt[16] = {0};
+    uint64_t last[16] = {0};
+    uint16_t imin[4], imax[4], iviol[4], iwarn[4];
+    uint16_t ord = 0, bal = 0, dl = 0;
+    uint16_t depth[4] = {0};
+    uint16_t phase = 0;
+
+    Model() {
+        for (int i = 0; i < 4; i++) { imin[i] = 0xFFFF; imax[i] = 0; iviol[i] = 0; iwarn[i] = 0; }
+    }
+
+    uint16_t nest() const {
+        return (uint16_t)((depth[3] ? 8 : 0) | (depth[2] ? 4 : 0) |
+                          (depth[1] ? 2 : 0) | (depth[0] ? 1 : 0));
+    }
+
+    void event(int id, uint64_t c) {
+        bool first = cnt[id] == 0;
+        uint64_t d64 = c - last[id];
+        uint16_t d16 = (d64 >> 16) ? 0xFFFF : (uint16_t)d64;
+        int rid = id & 3;
+        bool rid_ok = (id >> 2) == 0;
+        bool has_dl = rid_ok && DL_EN[rid];
+        bool dl_bad = has_dl && !first && ((d64 >> 16) || d16 > BUD[rid]);
+        bool warn_bad = has_dl && !first && ((d64 >> 16) || d16 > WBUD[rid]);
+        bool ord_on = rid_ok && ORD_EN[rid];
+        bool ord_bad = ord_on && (id != (int)phase);
+        int bgrp = (id >> 1) & 3;
+        bool b_on = id < 8 && BAL_EN[bgrp];
+        bool b_dir = id & 1;
+        bool bal_bad = b_on && b_dir && depth[bgrp] == 0;
+
+        total++;
+        if (cnt[id] != 0xFFFF) cnt[id]++;
+        if (rid_ok) {
+            if (!first) {
+                if (d16 < imin[rid]) imin[rid] = d16;
+                if (d16 > imax[rid]) imax[rid] = d16;
+            }
+            if (dl_bad) iviol[rid]++;
+            if (warn_bad && iwarn[rid] != 0xFFFF) iwarn[rid]++;
+        }
+        if (dl_bad) dl++;
+        if (ord_bad) { ord++; phase = (uint16_t)(((id & 3) + 1) & 3); }
+        else if (ord_on) phase = (uint16_t)((phase + 1) & 3);
+        if (b_on) {
+            if (!b_dir) { if (depth[bgrp] != 0xFFFF) depth[bgrp]++; }
+            else if (depth[bgrp] != 0) depth[bgrp]--;
+            else bal++;
+        }
+        last[id] = c;
+    }
+};
+
+static void cmp_model(const Report &r, const Model &m, const char *tag) {
+    CHECK(r.total == m.total, "%s total %" PRIu64 " != %" PRIu64, tag, r.total, m.total);
+    for (int i = 0; i < 16; i++)
+        CHECK(r.cnt[i] == m.cnt[i], "%s cnt[%d] %u != %u", tag, i, r.cnt[i], m.cnt[i]);
+    for (int i = 0; i < 4; i++) {
+        CHECK(r.imin[i] == m.imin[i], "%s imin[%d] %u != %u", tag, i, r.imin[i], m.imin[i]);
+        CHECK(r.imax[i] == m.imax[i], "%s imax[%d] %u != %u", tag, i, r.imax[i], m.imax[i]);
+        CHECK(r.iviol[i] == m.iviol[i], "%s iviol[%d] %u != %u", tag, i, r.iviol[i], m.iviol[i]);
+        CHECK(r.iwarn[i] == m.iwarn[i], "%s iwarn[%d] %u != %u", tag, i, r.iwarn[i], m.iwarn[i]);
+    }
+    CHECK(r.ordv == m.ord, "%s ord %u != %u", tag, r.ordv, m.ord);
+    CHECK(r.balv == m.bal, "%s bal %u != %u", tag, r.balv, m.bal);
+    CHECK((unsigned)r.dlv == (unsigned)m.dl, "%s dl %u != %u", tag, (unsigned)r.dlv, (unsigned)m.dl);
+    CHECK(r.nest == m.nest(), "%s nest %04x != %04x", tag, r.nest, m.nest());
+}
+
 int main(int argc, char **argv) {
     std::setvbuf(stdout, nullptr, _IONBF, 0);
     Verilated::commandArgs(argc, argv);
@@ -283,6 +365,80 @@ int main(int argc, char **argv) {
         CHECK((recs.front().idf & 0xF) == (1100 - 1024) % 4, "wrap window start id");
     }
     if (capf) { std::fclose(capf); capf = nullptr; }
+
+    // Arm clears counters mid-run, including the chain and the open sections.
+    arm();
+    for (int i = 0; i < 8; i++) emit(i, 0, 4);
+    arm();
+    emit(0, 0x55, 4); emit(1, 0x66, 4);
+    get_report(r);
+    CHECK(r.total == 2 && r.cnt[0] == 1 && r.cnt[1] == 1,
+          "rearm total/count %" PRIu64 "/%u/%u", r.total, r.cnt[0], r.cnt[1]);
+    CHECK(r.ordv == 0 && r.balv == 0 && r.nest == 0 && r.dlv == 0, "rearm violations");
+    CHECK(r.htotal != 0xCBF29CE484222325ull, "rearm chain did not advance");
+
+    // Per-record flags: first, order, balance, then a deadline on the tail.
+    arm();
+    emit(1, 0x77, 4);
+    {
+        std::vector<Rec> one;
+        CHECK(get_dump(0, 1, one, nullptr) == 0, "flag dump");
+        uint8_t fl = one[0].idf >> 4;
+        CHECK(fl == 0xD, "record flags %x", fl);
+    }
+    arm();
+    emit(1, 0, 4); emit(1, 0, 4);
+    tick_n(2200);
+    emit(1, 0, 4);
+    get_report(r);
+    {
+        std::vector<Rec> recs;
+        CHECK(get_dump(0, 3, recs, nullptr) == 0, "flag dump 3");
+        CHECK((recs[0].idf >> 4) == 0xD, "first flag %x", recs[0].idf >> 4);
+        CHECK((recs[2].idf >> 4) & 0x2, "deadline flag %x", recs[2].idf >> 4);
+    }
+
+    // Differential model over randomized streams. The fabric and the model must
+    // agree on every aggregate the report exposes, not only the clean path.
+    {
+        uint32_t seed = 0xC0FFEE11u;
+        auto next = [&]() { seed = seed * 1664525u + 1013904223u; return seed; };
+        char tag[16];
+        bool saw_ord = false, saw_dl = false;
+        for (int run = 0; run < 3; run++) {
+            Model m;
+            arm();
+            for (int i = 0; i < 150; i++) {
+                int id = (int)(next() % 16);
+                uint8_t tv = (uint8_t)(next() & 0xFF);
+                int gap = 1 + (int)(next() % 2400);
+                m.event(id, (uint64_t)cyc);
+                emit(id, tv, gap);
+            }
+            get_report(r);
+            std::snprintf(tag, sizeof tag, "rand%d", run);
+            cmp_model(r, m, tag);
+            saw_ord = saw_ord || m.ord > 0;
+            saw_dl = saw_dl || m.dl > 0;
+        }
+        CHECK(saw_ord && saw_dl, "random streams missed a violation class");
+    }
+
+    // Two readouts of overlapping windows must agree byte for byte on the overlap.
+    arm();
+    for (int k = 0; k < 1200; k++) emit(k & 3, k & 0xFF, 3);
+    get_report(r);
+    {
+        std::vector<Rec> a, b;
+        CHECK(get_dump((uint16_t)r.head, 600, a, nullptr) == 0, "overlap a");
+        CHECK(get_dump((uint16_t)((r.head + 300) % 1024), 600, b, nullptr) == 0, "overlap b");
+        int same = 0;
+        for (int i = 0; i < 300; i++) {
+            const Rec &x = a[300 + i], &y = b[i];
+            if (x.cyc == y.cyc && x.idf == y.idf && x.tag == y.tag) same++;
+        }
+        CHECK(same == 300, "overlap agreement %d/300", same);
+    }
 
     std::printf("%s  cycles=%ld\n", fails ? "FAILED" : "PASS", cyc);
     delete dut;

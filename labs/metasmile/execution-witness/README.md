@@ -80,7 +80,7 @@ make synth    # yosys synth_ecp5, prints the resource count
 report and a full ring dump over the modelled link, checks every field against
 the stimulus, and writes the same bytes to `build/capture.bin`. The verifier
 then recomputes the chain in independent C and has to agree. The three
-implementations of the fold, RTL, bench, and verifier, meet on unchanged bytes.
+The three implementations of the fold, RTL, bench, and verifier, meet on unchanged bytes. A randomized stream is replayed against a reference model of the contract, and the two must agree on every aggregate in the report. The bench also checks the per-record flags, that `arm` clears the counters mid-run, and that two readouts of overlapping windows agree on the overlap.
 
 Synthesis of the observer on `synth_ecp5`, LFE5U-25F, Yosys 0.65:
 
