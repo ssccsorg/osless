@@ -46,6 +46,6 @@ click. Ask for write access if you contribute regularly.
 
 ## The site
 
-Edit `www/index.html` and `www/manifest.txt` together. The deployed CSP sets
+Edit `www/index.html`; it is the whole site. The deployed CSP sets
 `script-src 'none'`, so the site stays free of scripts, build steps, and external
 assets.

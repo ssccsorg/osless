@@ -43,8 +43,6 @@ jobs:
           set -eu
           test -f index.html
           test -s index.html
-          test -f manifest.txt
-          test -s manifest.txt
           grep -q '<!doctype html>' index.html
           if grep -qi '<script' index.html; then
             echo "::error::index.html must not contain scripts."
