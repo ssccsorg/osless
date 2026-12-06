@@ -36,11 +36,11 @@ A README can promise anything. A binary either runs or it does not, and a flash
 image either holds state or it does not. A claim about care, safety, or intent is
 a claim about behaviour, and it is checked like any other.
 
-## Rooms
+## Directories
 
-Every participant gets a room and the freedom to work badly in it. Nobody edits
-another person's room. Disagreement happens in the open, in an issue or a pull
-request, and evidence settles it, not volume.
+Every participant gets a directory and the freedom to work badly in it. Nobody
+edits another person's directory. Disagreement happens in the open, in an issue
+or a pull request, and evidence settles it, not volume.
 
 ## Scope and enforcement
 

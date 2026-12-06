@@ -1,19 +1,19 @@
 # Labs
 
-One directory per person or group, and one room per topic inside it.
+One directory per person or group, and one directory per topic inside it.
 
 ```
 labs/<lab>/<topic>/
 ```
 
-The room is the unit of ownership. Whoever opens it introduces the work in its
-own `README.md`, in their own words, and answers for it.
+The topic directory is the unit of ownership. Whoever starts it introduces the
+work in its own `README.md`, in their own words, and answers for it.
 
 Shared material lives in `libs/`, one directory per function.
 
-Names sort lexicographically, so there is no numbering to maintain and a new room
-never collides with an old one. Recency is not encoded in the name; the commit
-history carries it.
+Names sort lexicographically, so there is no numbering to maintain and a new
+directory never collides with an old one. Recency is not encoded in the name; the
+commit history carries it.
 
 ## Record format
 
@@ -31,10 +31,10 @@ saves the next reader more time than a clean result.
 
 ## Builds
 
-A room's build reads only from its own directory. Nothing outside it is an input,
-so a change elsewhere cannot silently alter a result. What a room needs from
+A lab's build reads only from its own directory. Nothing outside it is an input,
+so a change elsewhere cannot silently alter a result. What a lab needs from
 `libs/` it copies in and cites. What it runs from `libs/gates` it does not copy:
-a verdict cites the gate commit and the room commit, so two rooms compare without
+a verdict cites the gate commit and the lab commit, so two labs compare without
 sharing a build.
 
 ## Target contract
