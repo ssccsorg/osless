@@ -41,6 +41,7 @@ def parse(data):
         "balance": int.from_bytes(report[42:44], "little"),
         "open": int.from_bytes(report[44:46], "little"),
         "deadline": int.from_bytes(report[48:52], "little"),
+        "cycles": int.from_bytes(report[56:64], "little"),
         "events": events,
         "phases": phases,
     }
@@ -69,3 +70,27 @@ def run_lines(entry, artifact, ident):
         lines.append("claim verify witness")
         lines.append("conclude verify {}".format("pass" if clean else "fail"))
     return lines
+
+
+def summary(parsed):
+    """The observed line a record carries, read off the report's own numbers."""
+    clean = parsed["order"] == 0 and parsed["balance"] == 0 and parsed["deadline"] == 0 and parsed["open"] == 0
+    measured = [phase for phase in parsed["phases"] if phase[0] != 0xFFFF]
+    if measured:
+        smallest = min(phase[0] for phase in measured)
+        largest = max(phase[1] for phase in measured)
+        phases = "phases {}/{}".format(smallest, largest) if smallest == largest else "phases {}..{}".format(smallest, largest)
+    else:
+        phases = "no phases"
+    return "{} cycles={}; {} events, {} records; order {}, balance {}, deadline {}, open {:04X}; {}; {}".format(
+        "PASS" if clean else "FAIL",
+        parsed["cycles"],
+        parsed["total"],
+        len(parsed["events"]),
+        parsed["order"],
+        parsed["balance"],
+        parsed["deadline"],
+        parsed["open"],
+        phases,
+        "ACCEPT ok" if clean else "ACCEPT refused",
+    )
