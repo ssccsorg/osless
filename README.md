@@ -1,4 +1,4 @@
-# OSless · Bare Computing Guild
+# OSless · Bare Computing Paradigm
 
 Exploring beyond OS abstractions.
 
