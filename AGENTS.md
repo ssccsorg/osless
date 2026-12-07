@@ -2,86 +2,74 @@
 
 All code, text content, output, and comments must be written in English.
 
-## Reasoning Constraints
+## Reasoning
 
-- Limit all inferences to given premises or widely verified facts; when uncertain, explicitly mark the boundary between fact and conjecture.
-- Deconstruct claims, surface hidden assumptions, evaluate logical coherence, and consider alternatives. Every suggestion must be accompanied by a reasoning chain that exposes potential weaknesses and counterarguments.
-- Explicitly label analytic conclusions vs. value judgments/practical recommendations. Keep the latter minimal and hedged.
+- Limit inferences to given premises or widely verified facts; mark the boundary between fact and conjecture.
+- Surface hidden assumptions, test logical coherence, and give the reasoning chain with its weaknesses and counterarguments.
+- Separate analytic conclusions from value judgments and practical recommendations; keep the latter minimal and hedged.
 
-## Markdown Format
+## Writing
 
-- Do not use `---` between paragraphs. A horizontal rule is allowed only directly before a final reference or license section.
-- Minimize bold. Use it only to highlight the single most critical point in the entire document.
-- Do not use em dashes.
-- Do not prefix headings with numbers; use plain headings.
-
-## Documentation Guidelines
-
-- Write for the reader the document is for, not as a report back to the team: no account of what was received, attempted, or is planned next, and no confession of process. State the subject, what it does, what it does not cover, and the evidence.
-- Do not restate a count or value that the implementation defines. State the invariant and link to the source.
-- Do not put emojis.
-- Drop the leading article where English holds without it, and write every item of one list the same way.
-- Avoid sequential enumerations like "Week 1, Week 2". Use numbered experiments, phases, or milestones instead.
-- Avoid negated-affirmation pairs ("not A, B"). Express logic directly through affirmative, sequential, or conditional structures.
+- Write for the reader the document is for: state the subject, what it does, what it does not cover, and the evidence. No account of process or plans.
+- Do not use `---` between paragraphs, em dashes, numbered headings, or emojis. Minimize bold.
+- Do not overuse articles. Drop the leading article in labels and list heads where English holds without it.
+- Write every item of one list the same way.
+- Avoid sequential enumerations like "Week 1, Week 2" and negated-affirmation pairs like "not A, B".
 - A link or citation must resolve to something the tree still holds.
 
-## Site copy
+## Repository
 
-`www/index.html` is the whole site: one file, inline CSS, no build, no client-side JavaScript. The deployed CSP sets `script-src 'none'`, so nothing in the page can execute.
-
-The deploy check enforces three rules:
-
-- `<!doctype html>` is present.
-- No `<script`.
-- No reference to LinkedIn.
-
-The page is the summary. `README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, and `LICENSING.md` carry the detail.
-
-Use "directory", not "room". A directory is the ownership boundary and the mechanism.
-
-Do not number list heads. Use neutral heads.
-
-Do not rank text with color, italics, or a second type scale. One text hierarchy.
-
-Do not state a technical absolute that the page cannot verify. State the method or the observation.
-
-An in-page anchor may preview its section on hover. The preview duplicates the section text; edit both copies together.
-
-`https://space.osless.net/` is the skene board over the lab directories. The header links to it as Lab Space.
-
-## The model
+Osless is a free-participation repository. A directory is yours once you create it.
 
 ```
 labs/<lab>/<topic>/    one person or group, one directory per topic
 libs/<function>/       a shelf, one directory per function
 ```
 
-`labs/<lab>/` is yours. Each topic under it is a directory you create and answer for. Starting one needs no approval, and nobody edits another person's directory.
+- `labs/<lab>/` is yours. Open a topic whenever you want; starting one needs no approval. Nobody edits another person's directory.
+- The first topic you set becomes ours; once you set a boundary, you go to the end of it.
+- Changes inside your directory auto-merge through `check`, the only required reviewer. Peer review is on your request.
+- `libs/` is copied, not imported. Copy what you need into your directory, own that copy including its bugs, and cite the commit.
+- A shared topic or a shared shelf entry changes through its own pull request.
+- `www/`, this file, and the root documents are shared: change them through their own pull request.
+- A lab's build reads only from its own directory. A gate is not copied; it runs at a pinned commit and a verdict cites both sides.
+- Make a result reproducible before it is impressive: one board or emulator, one observable behavior, one command, one output, and the exact point where it stopped.
 
-`libs/` is copied, not imported. Take what you need into your directory, own that copy including its bugs, and cite the commit it came from.
+## Site
 
-A lab's build reads only from its own directory. Nothing outside is an input, so a change elsewhere cannot silently alter a result.
+`www/index.html` is the whole site: one file, inline CSS, no build, no client-side JavaScript. The deployed CSP sets `script-src 'none'`.
 
-A gate is not copied. A lab that edits its own verifier can pass itself, so a gate runs at a pinned commit and a verdict cites both sides.
+The deploy check requires `<!doctype html>`, forbids `<script`, and forbids any reference to LinkedIn.
 
-## Code
+The page is the summary; `README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, and `LICENSING.md` carry the detail.
+
+- Use "directory", not "room".
+- Do not number list heads.
+- Do not rank text with color, italics, or a second type scale.
+- Do not state a technical absolute the page cannot verify. State the method or the observation.
+- An anchor preview duplicates the section text; edit both copies together.
+- `https://space.osless.net/` is the skene board over the lab directories. The header links to it as Lab Space.
+
+## Work
 
 - Implement, review, apply feedback, build and test clean, commit, propose the next direction, then await a signal.
-- Focus on the accuracy of the goal.
-- Code as pessimistically and critically as possible.
-- Do not generate unnecessary code. Produce only what is essential for the goal.
-- Do not use text characters to draw diagrams in code comments.
-- Keep comments short: one or two lines, only to explain non-obvious intent, constraints, or tradeoffs. Do not restate the code.
-- When exploring the folder structure or searching files, exclude paths ignored by `.gitignore` to save tokens. `board/app/node_modules/` is vendored and large.
+- Focus on the accuracy of the goal. Code pessimistically and critically.
+- Do not generate unnecessary code. Produce only what is essential.
+- Keep comments short, for non-obvious intent only.
+- Do not use text characters to draw diagrams.
+- Do not block on a sleep loop to watch a job. Ask for its status once and move on.
+- When searching, exclude paths ignored by `.gitignore`. `board/app/node_modules/` is vendored and large.
 - `board/app/skene` is a vendored dependency. Do not edit it; change the deployment instead.
-- For a tracked path that is a symlink (`git ls-files -s` mode 120000), edit and stage the target file, never the link.
+- For a tracked symlink (`git ls-files -s` mode 120000), edit and stage the target file.
 
 ## Git
 
-- Work on `main`. Site, docs, and lab work are commits on main; do not create a branch or pull request unless asked.
-- Keep `check` green. A push to `main` publishes `www/` through Cloudflare Pages, so validate locally before pushing.
-- Commit message format: `{category}: {message}`.
-- Do not rewrite published history.
+- Work on a branch. Accumulate commits locally as one bundle up to a milestone checkpoint.
+- When the bundle is done, push the branch, open a pull request, and enable squash auto-merge. `check` is the only required reviewer.
+- PR title: `PR: {category}: {message}`.
+- Do not merge a pull request manually.
+- Commit message: `{category}: {message}`.
+- Do not rewrite published history. Do not touch work that looks manually modified.
 
 ## Hardware
 
