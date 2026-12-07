@@ -150,6 +150,20 @@
                 text-decoration: underline;
             }
 
+            .lab-space {
+                margin-left: auto;
+                padding: 3px 10px;
+                border: 1px solid var(--line);
+                border-radius: 2px;
+                color: var(--fg);
+                text-decoration: none;
+                white-space: nowrap;
+            }
+
+            .lab-space:hover {
+                border-color: var(--muted);
+            }
+
             .peek {
                 position: relative;
             }
@@ -692,6 +706,12 @@
                         </span>
                     </span>
                 </nav>
+                <a
+                    class="lab-space"
+                    href="https://space.osless.net/"
+                    title="Your lab directory, rendered at space.osless.net"
+                    >Lab Space</a
+                >
             </header>
 
             <main id="main">
