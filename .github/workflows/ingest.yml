@@ -1,0 +1,66 @@
+name: Ingest a lab run into the board
+
+# A manual trigger runs a lab's gate, writes the run into its record, and applies it through a pull
+# request. It needs INGEST_TOKEN: a pull request opened with GITHUB_TOKEN does not trigger the check,
+# so the merge would wait forever. The token is a fine-grained PAT with contents and pull-requests
+# write on this repository.
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: the lab topic directory
+        required: true
+        default: labs/metasmile/execution-witness
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the token
+        env:
+          TOKEN: ${{ secrets.INGEST_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::INGEST_TOKEN is not set. A pull request opened with GITHUB_TOKEN does not trigger the check, so the ingest needs a token that does."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.INGEST_TOKEN }}
+
+      - name: Lab tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator yosys
+
+      - name: Run the gate
+        run: make -C "${{ inputs.topic }}" test
+
+      - name: Ingest the run
+        run: python3 board/ingest.py --topic "${{ inputs.topic }}" --capture "${{ inputs.topic }}/build/capture.bin" --commit "${{ github.sha }}"
+
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ secrets.INGEST_TOKEN }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "the record already matches the run"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          branch="ingest/${{ github.run_id }}"
+          git checkout -b "$branch"
+          git add -A
+          git commit -m "labs: ingest the run at ${{ github.sha }}"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" --title "PR: labs: ingest the run at ${{ github.sha }}" --body "The record and its capture from a fresh run of ${{ inputs.topic }}."
+          gh pr merge --auto --squash --delete-branch
