@@ -64,7 +64,10 @@ The page is the summary; `README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, a
 
 ## Git
 
-- Do not merge a pull request.
+- Work on a branch. Accumulate commits locally as one bundle up to a milestone checkpoint.
+- When the bundle is done, push the branch, open a pull request, and enable squash auto-merge. `check` is the only required reviewer.
+- PR title: `PR: {category}: {message}`.
+- Do not merge a pull request manually.
 - Commit message: `{category}: {message}`.
 - Do not rewrite published history. Do not touch work that looks manually modified.
 
