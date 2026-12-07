@@ -14,13 +14,14 @@ All code, text content, output, and comments must be written in English.
 - Minimize bold. Use it only to highlight the single most critical point in the entire document.
 - Do not use em dashes.
 - Do not prefix headings with numbers; use plain headings.
+- Do not overuse articles. Drop the leading article in labels, list heads, row keys, table terms, and figure labels where English holds without it.
 
 ## Documentation Guidelines
 
 - Write for the reader the document is for, not as a report back to the team: no account of what was received, attempted, or is planned next, and no confession of process. State the subject, what it does, what it does not cover, and the evidence.
 - Do not restate a count or value that the implementation defines. State the invariant and link to the source.
 - Do not put emojis.
-- Drop the leading article where English holds without it, and write every item of one list the same way.
+- Write every item of one list the same way.
 - Avoid sequential enumerations like "Week 1, Week 2". Use numbered experiments, phases, or milestones instead.
 - Avoid negated-affirmation pairs ("not A, B"). Express logic directly through affirmative, sequential, or conditional structures.
 - A link or citation must resolve to something the tree still holds.
@@ -72,15 +73,23 @@ A gate is not copied. A lab that edits its own verifier can pass itself, so a ga
 - Do not generate unnecessary code. Produce only what is essential for the goal.
 - Do not use text characters to draw diagrams in code comments.
 - Keep comments short: one or two lines, only to explain non-obvious intent, constraints, or tradeoffs. Do not restate the code.
+- Do not block on a sleep loop to watch a job. Ask for its status once, report the run's address or the failing line, and move to the next step.
 - When exploring the folder structure or searching files, exclude paths ignored by `.gitignore` to save tokens. `board/app/node_modules/` is vendored and large.
 - `board/app/skene` is a vendored dependency. Do not edit it; change the deployment instead.
 - For a tracked path that is a symlink (`git ls-files -s` mode 120000), edit and stage the target file, never the link.
 
 ## Git
 
-- Work on `main`. Site, docs, and lab work are commits on main; do not create a branch or pull request unless asked.
-- Keep `check` green. A push to `main` publishes `www/` through Cloudflare Pages, so validate locally before pushing.
-- Commit message format: `{category}: {message}`.
+- Do not push.
+- Do not merge a pull request or any branch.
+- When starting a new task subject:
+    1. Create a GitHub issue, add relevant labels, then link the branch that will contain the work.
+    2. Create a branch as `{issue-number}-{subject-alphabetic-words-with-dashes}`.
+- PR title: `PR: {category}: {message}`. Include `#{issue}` after the category in PR branches; omit it on `main`.
+- Commit message: `{category}: {message}`. Include `#{issue}` after the category in PR branches; omit it on `main`.
+- Do not test by pushing to GitHub.
+- Do not touch work that looks manually modified.
+- Keep `check` green. A merge to `main` publishes `www/` through Cloudflare Pages.
 - Do not rewrite published history.
 
 ## Hardware
