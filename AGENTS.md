@@ -64,8 +64,8 @@ The page is the summary; `README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, a
 
 ## Git
 
-- Work on a branch. Accumulate commits locally as one bundle up to a milestone checkpoint.
-- When the bundle is done, push the branch, open a pull request, and enable squash auto-merge. `check` is the only required reviewer.
+- Work on a branch.
+- Commit as you work; when all work is done, push once, open a pull request, and enable squash auto-merge. `check` is the only required reviewer.
 - PR title: `PR: {category}: {message}`.
 - Do not merge a pull request manually.
 - Commit message: `{category}: {message}`.
