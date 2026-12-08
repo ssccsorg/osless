@@ -59,11 +59,22 @@ def verdict_of(entry):
     return stated.lower()
 
 
+def check_claim(entry):
+    """A claim states a question: it has no run to describe and nothing to answer."""
+    for key in ("adapter", "artifact", "verdict", "answers"):
+        if entry.get(key):
+            raise ValueError("{}: a claim states no {}".format(entry["id"], key))
+
+
 def run_text(entry, root="."):
     """One view's run: the structure as tokens, the prose kept to the place."""
     ident = board_id(entry)
     lines = ["# {}".format(entry["id"]), "seed 0"]
-    if entry.get("adapter"):
+    if entry.get("claim"):
+        check_claim(entry)
+        size = len(entry["expected"].encode("utf-8"))
+        lines.append("fact expected {} {}/expected".format(size, ident))
+    elif entry.get("adapter"):
         artifact = entry.get("artifact")
         if not artifact:
             raise ValueError("{}: an adapter without an artifact".format(ident))
@@ -76,9 +87,6 @@ def run_text(entry, root="."):
         verdict = verdict_of(entry)
         if verdict:
             lines.append("conclude verify {}".format(verdict))
-    elif entry.get("claim"):
-        size = len(entry["expected"].encode("utf-8"))
-        lines.append("fact expected {} {}/expected".format(size, ident))
     else:
         lines.append("hint record none")
     return "\n".join(lines) + "\n"
@@ -89,14 +97,18 @@ def facts(entry):
         return []
     return [
         {"label": key, "value": entry[key]}
-        for key in ("view", "target", "toolchain", "commit", "command", "expected", "observed", "verdict")
+        for key in (
+            "view", "target", "toolchain", "commit", "command", "expected", "observed", "verdict", "answers"
+        )
         if entry.get(key)
     ]
 
 
-def unit(entry, position, count):
+def unit(entry, position, count, answer=None):
     one = {"label": entry["id"], "at": {"record": unit_at(position, count)}}
     held = facts(entry)
+    if answer is not None:
+        held = held + [{"label": "answered by", "value": answer.get("view") or answer["id"]}]
     if held:
         one["icon"] = "reader"
         one["attributes"] = {"facts": held}
@@ -113,17 +125,25 @@ def unit_at(position, count):
 def answers_in(views):
     """The run that answers each claim, keyed by the claim's own address.
 
-    A run names the claim it answers by the name the claim states, and a topic answers one
-    question with one run.
+    A run names the claim it answers by the name the claim states, a claim is named once, and
+    a topic answers one question with one run.
     """
-    claims = {entry.get("view"): entry for entry in views if entry.get("claim") and entry.get("view")}
+    claims = {}
+    for entry in views:
+        if not entry.get("claim"):
+            continue
+        check_claim(entry)
+        name = entry.get("view")
+        if not name:
+            continue
+        if name in claims:
+            raise ValueError("{}: is named {} like {}".format(entry["id"], name, claims[name]["id"]))
+        claims[name] = entry
     held = {}
     for entry in views:
         name = entry.get("answers")
         if not name:
             continue
-        if entry.get("claim"):
-            raise ValueError("{}: a claim answers nothing".format(entry["id"]))
         if name not in claims:
             raise ValueError("{}: answers {}, which is no claim in this topic".format(entry["id"], name))
         claim = claims[name]
@@ -180,14 +200,14 @@ def campaigns(views):
     return held
 
 
-def place_of(azimuth, share, views, total):
+def place_of(azimuth, share, views, total, answered):
     """The topic's place: one ground, and a unit standing on it for each view."""
     place = {
         "view": list(VIEW),
         "sector": [rad(azimuth), rad(RING)],
         "memberPanel": MEMBER_PANEL,
         "units": {
-            board_id(entry): unit(entry, position, len(views))
+            board_id(entry): unit(entry, position, len(views), answered.get(entry["id"]))
             for position, entry in enumerate(views)
         },
     }
@@ -209,19 +229,23 @@ def opening(views):
 
 def document(views, azimuth, share, total):
     ident = board_id(opening(views))
+    answered = answers_in(views)
     resources = [
         {"kind": "record", "at": "scenario/{}.txt".format(ident)},
-        {"kind": "status", "at": "running" if any(view["record"] for view in views) else "idle"},
+        {
+            "kind": "status",
+            "at": "running" if any(view["record"] or view.get("claim") for view in views) else "idle",
+        },
         {"kind": "clock", "at": {"record": "the run"}},
     ]
     held = campaigns(views)
     if held:
         resources.append({"kind": "campaigns", "at": held})
-    resources.append({"kind": "place", "at": place_of(azimuth, share, views, total)})
+    resources.append({"kind": "place", "at": place_of(azimuth, share, views, total, answered)})
     return {"format": FORMAT, "id": ident, "resources": resources}
 
 
-def validate(board):
+def validate(board, runs):
     """The checks skene's bundle reader makes, so a bad board fails here first."""
     seen = set()
     for document in board.get("projects", []):
@@ -240,8 +264,16 @@ def validate(board):
         record = [resource for resource in document["resources"] if resource["kind"] == "record"]
         if len(record) != 1 or not isinstance(record[0]["at"], str) or not record[0]["at"]:
             raise ValueError("project {}: needs exactly one record path".format(document["id"]))
+        if record[0]["at"] not in runs:
+            raise ValueError("project {}: opens on {}, which the build does not write".format(document["id"], record[0]["at"]))
         for held in (resource["at"] for resource in document["resources"] if resource["kind"] == "campaigns"):
-            missions(document["id"], held)
+            for campaign in missions(document["id"], held):
+                if campaign["record"] not in runs:
+                    raise ValueError(
+                        "project {}: campaign {} names {}, which the build does not write".format(
+                            document["id"], campaign["id"], campaign["record"]
+                        )
+                    )
     return board
 
 
@@ -265,6 +297,7 @@ def missions(project, held):
         for edge in ("start", "end"):
             if not isinstance(campaign.get(edge), dict):
                 raise ValueError("{}: {} is a condition".format(where, edge))
+    return held
 
 
 def grouped(entries):
@@ -291,10 +324,11 @@ def assemble(entries, source):
     manifest = {
         "format": MANIFEST_FORMAT,
         "source": source,
-        "projects": [board_id(views[0]) for _, views in topics],
+        "projects": [board_id(opening(views)) for _, views in topics],
         "runs": [board_id(entry) for entry in entries],
     }
-    return validate(board), manifest
+    runs = {"scenario/{}.txt".format(board_id(entry)) for entry in entries}
+    return validate(board, runs), manifest
 
 
 def write(out_dir, board, manifest, entries, root="."):

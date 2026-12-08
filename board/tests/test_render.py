@@ -92,11 +92,33 @@ class Board(unittest.TestCase):
         self.assertEqual(question["record"], "scenario/epsilon__answered.txt")
         self.assertEqual([objective["id"] for objective in question["objectives"]], ["answer"])
 
+    def test_the_answer_is_a_fact_on_both_views(self):
+        place = held(self.board, "epsilon__answered", "place")
+        run = place["units"]["epsilon__answered"]["attributes"]["facts"]
+        self.assertIn({"label": "answers", "value": "question"}, run)
+        claim = place["units"]["epsilon__answered__2"]["attributes"]["facts"]
+        self.assertIn({"label": "answered by", "value": "bench"}, claim)
+
     def test_a_run_that_answers_no_claim_is_refused(self):
         views = [dict(entry) for entry in self.entries if entry["topic_id"] == "epsilon/answered"]
         views[0]["answers"] = "nothing"
         with self.assertRaises(ValueError):
             render.campaigns(views)
+
+    def test_an_answer_in_another_topic_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for where, text in (
+                ("labs/a/ask", "view:      question\nexpected:  one\n"),
+                (
+                    "labs/b/run",
+                    "view:      bench\nexpected:  two\nobserved:  two\nanswers:   question\n",
+                ),
+            ):
+                directory = Path(tmp) / where
+                directory.mkdir(parents=True)
+                (directory / "README.md").write_text(text, encoding="utf-8")
+            with self.assertRaises(ValueError):
+                render.assemble(project.scan(tmp), "test")
 
     def test_two_runs_answering_one_claim_are_refused(self):
         views = [dict(entry) for entry in self.entries if entry["topic_id"] == "epsilon/answered"]
@@ -113,13 +135,57 @@ class Board(unittest.TestCase):
         with self.assertRaises(ValueError):
             render.campaigns(views)
 
+    def test_two_claims_with_one_name_are_refused(self):
+        views = [
+            {"id": "a/b#1", "view": "question", "record": False, "claim": True, "expected": "one"},
+            {"id": "a/b#2", "view": "question", "record": False, "claim": True, "expected": "two"},
+        ]
+        with self.assertRaises(ValueError):
+            render.campaigns(views)
+
+    def test_a_claim_with_a_run_is_refused(self):
+        claim = {
+            "id": "a/b",
+            "lab": "a",
+            "topic": "b",
+            "projection": 1,
+            "projections": 1,
+            "record": False,
+            "claim": True,
+            "view": "question",
+            "expected": "one",
+            "adapter": "witness",
+            "artifact": "record/capture.bin",
+        }
+        with self.assertRaises(ValueError):
+            render.run_text(claim)
+
+    def test_a_claim_with_a_verdict_is_refused(self):
+        claim = {
+            "id": "a/b",
+            "lab": "a",
+            "topic": "b",
+            "projection": 1,
+            "projections": 1,
+            "record": False,
+            "claim": True,
+            "view": "question",
+            "expected": "one",
+            "verdict": "pass",
+        }
+        with self.assertRaises(ValueError):
+            render.run_text(claim)
+
     def test_a_claim_is_not_a_run(self):
-        self.assertEqual(held(self.board, "delta__ask", "status"), "idle")
         self.assertEqual(held(self.board, "delta__ask", "record"), "scenario/delta__ask.txt")
         place = held(self.board, "delta__ask", "place")
         facts = place["units"]["delta__ask"]["attributes"]["facts"]
         self.assertIn("expected", [fact["label"] for fact in facts])
         self.assertNotIn("observed", [fact["label"] for fact in facts])
+
+    def test_a_claim_keeps_the_project_running(self):
+        self.assertEqual(held(self.board, "delta__ask", "status"), "running")
+        self.assertEqual(held(self.board, "alpha__two", "status"), "idle")
 
     def test_a_stated_verdict_adds_the_pass_objective(self):
         missions = held(self.board, "beta__pair", "campaigns")
@@ -231,7 +297,34 @@ class Board(unittest.TestCase):
             ]
         }
         with self.assertRaises(ValueError):
-            render.validate(bad)
+            render.validate(bad, set())
+
+    def test_a_campaign_that_names_no_run_is_refused(self):
+        bad = {
+            "projects": [
+                {
+                    "format": "project/1",
+                    "id": "x",
+                    "resources": [
+                        {"kind": "record", "at": "scenario/x.txt"},
+                        {
+                            "kind": "campaigns",
+                            "at": [
+                                {
+                                    "id": "view-1",
+                                    "title": "t",
+                                    "record": "scenario/missing.txt",
+                                    "start": {"time": 0},
+                                    "end": {"intent": "verify"},
+                                }
+                            ],
+                        },
+                    ],
+                }
+            ]
+        }
+        with self.assertRaises(ValueError):
+            render.validate(bad, {"scenario/x.txt"})
 
     def test_validate_refuses_an_extra_field(self):
         bad = {
@@ -245,7 +338,7 @@ class Board(unittest.TestCase):
             ]
         }
         with self.assertRaises(ValueError):
-            render.validate(bad)
+            render.validate(bad, set())
 
     def test_every_place_declares_the_record_panel(self):
         for document in self.board["projects"]:
@@ -289,7 +382,8 @@ class Board(unittest.TestCase):
     def test_real_board_validates(self):
         entries = project.scan(REPO)
         board, manifest = render.assemble(entries, "test")
-        render.validate(board)
+        runs = {"scenario/{}.txt".format(run) for run in manifest["runs"]}
+        render.validate(board, runs)
         self.assertEqual(manifest["projects"], ["metasmile__execution-witness"])
         self.assertEqual(
             manifest["runs"],

@@ -1,6 +1,7 @@
 """Tests for the board projection index."""
 
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -67,6 +68,25 @@ class Blocks(unittest.TestCase):
         )
         self.assertEqual(len(held), 2)
         self.assertNotIn("adapter", held[0])
+
+    def test_a_blank_line_ends_a_block(self):
+        held = project.records(
+            "target:    one\n"
+            "expected:  e1\n"
+            "observed:  o1\n"
+            "\n"
+            "verdict:   pass\n"
+        )
+        self.assertEqual(len(held), 1)
+        self.assertNotIn("verdict", held[0])
+
+    def test_an_observation_without_an_expectation_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp) / "labs" / "a" / "b"
+            directory.mkdir(parents=True)
+            (directory / "README.md").write_text("observed:  o\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                project.scan(tmp)
 
     def test_a_block_keeps_the_lines_it_spans(self):
         text = "# One\n\ntarget:    t\nexpected:  e\nobserved:  o\n"

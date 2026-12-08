@@ -22,8 +22,8 @@ FORMAT = "board-index/1"
 def key_blocks(text):
     """Every run of key lines a README states, with the lines it spans.
 
-    A block runs from its first key to the next key the block already holds, so
-    two runs in one file stay two blocks. Prose after a key ends the block.
+    A block ends at the first line that is not a key, blank or prose, and a key
+    the block already holds starts another one, so two runs stay two blocks.
     """
     lines = text.splitlines()
     found = []
@@ -41,7 +41,7 @@ def key_blocks(text):
             if value:
                 fields[key] = value
             continue
-        if fields and line.strip():
+        if fields:
             found.append({"fields": fields, "start": start, "end": number})
             fields, start = {}, None
     if fields:
@@ -55,8 +55,12 @@ def blocks(text):
 
 
 def claims(text):
-    """The blocks that state a question and no run yet: an expectation with nothing observed."""
-    return [block for block in key_blocks(text) if "expected" in block["fields"] and "observed" not in block["fields"]]
+    """The fields of each block that states a question and no run yet."""
+    return [
+        block["fields"]
+        for block in key_blocks(text)
+        if "expected" in block["fields"] and "observed" not in block["fields"]
+    ]
 
 
 def records(text):
@@ -80,8 +84,12 @@ def scan(root):
         topic = readme.parent.name
         topic_id = "{}/{}".format(lab, topic)
         text = readme.read_text(encoding="utf-8", errors="replace")
-        views = [{"fields": block["fields"], "record": True} for block in blocks(text)]
-        views += [{"fields": block["fields"], "record": False, "claim": True} for block in claims(text)]
+        for block in key_blocks(text):
+            held = block["fields"]
+            if "observed" in held and "expected" not in held:
+                raise ValueError("{}: states an observation and no expectation".format(readme))
+        views = [{"fields": fields, "record": True} for fields in records(text)]
+        views += [{"fields": fields, "record": False, "claim": True} for fields in claims(text)]
         if not views:
             views = [{"fields": None, "record": False}]
         for number, view in enumerate(views, start=1):

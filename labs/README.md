@@ -36,10 +36,11 @@ states the expectation alone is a claim: a question with no run yet. The board
 draws a claim as a campaign that has not answered, so a lab's open questions
 stand beside its runs instead of waiting in a document.
 
-A run that answers a claim names it with `answers: <view>`. The question's
-campaign is then read over that run, so it closes, and an unanswered question
-keeps its own run, which states the expectation and nothing observed. One run
-answers one question.
+A run that answers a claim names it with `answers: <view>`, inside the topic that
+states the question, and one run answers one question. The question's campaign is
+then read over that run, so it closes, and an unanswered question keeps its own
+run, which states the expectation and nothing observed. A claim states no
+adapter, artifact, verdict, or answers: it is a question, not a run.
 
 A block states its outcome with `verdict: pass` or `verdict: fail`. The board
 reads it to decide whether the run passed, and a block with an adapter states no
@@ -49,8 +50,10 @@ a record and reached the gate.
 
 A topic is a perspective, and each block is a view of it: one run on an
 emulator, one on a board, one with a second toolchain. Write one block per view
-the board should place. Prose between two blocks ends the first, and a key
-stated twice starts a new one, so a topic with three runs has three blocks.
+the board should place. Any line that is not one of these keys ends a block, a
+blank line included, and a key stated twice starts a new one. A block that
+states `observed` without `expected` is a fault and stops the build, so a record
+split by a blank line is named rather than guessed.
 
 A view is a campaign read over its own run. The run is the scenario the block
 produces, its end is the gate it reached, and its two objectives are that the

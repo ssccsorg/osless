@@ -75,6 +75,7 @@ A few rules hold the board together.
 
 - A gate verdict cites the gate commit, the lab commit, and the volume address. Two labs compare because they cite the same gate.
 - A view is a campaign over its own run. Its start, its end, and its objectives are predicates over the records that run wrote, so the board states no objective a record cannot prove.
+- An answer resolves inside the topic that states the question, and one run answers one question.
 - A volume is portable: coordinate-named files, a `blob` key, and a `format` key. Moving it transplants the board.
 - A lab with a volume is drawn as a chain, a lab with only a record block as a minimal chain, and a lab with neither stays as a place with no record, its path printed by the build.
 - The picture is static. A build names the source commit and the volume manifest it was built from, so the site cannot show a board of a tree nobody reviewed.
