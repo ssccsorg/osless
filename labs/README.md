@@ -34,6 +34,11 @@ emulator, one on a board, one with a second toolchain. Write one block per view
 the board should place. Prose between two blocks ends the first, and a key
 stated twice starts a new one, so a topic with three runs has three blocks.
 
+A view is a campaign read over its own run. The run is the scenario the block
+produces, its end is the gate it reached, and its two objectives are that the
+run wrote a record and that it reached the gate. The board reads those from the
+records the run wrote, so a view it cannot check is not shown as met.
+
 A record that the board should read from an artifact names the adapter and the
 artifact beside the two lines. The adapter is a module under `board/adapters/`,
 and the artifact is a path inside the topic.

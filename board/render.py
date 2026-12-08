@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
 """Render the board index as a skene board.
 
-The board is a set of projects over the records the labs state. A topic is a
-perspective and each view it states is a place; the views of one topic share a
-sector so they read as one viewpoint. The run text carries the structure; the
-prose (expected and observed) is a unit's own facts, because a run's line is
-tokens and a sentence is not one.
+The board is one project per lab topic. A topic's record blocks are the runs it holds: the first is the
+project's record, and each is a campaign read over its own run. The run text carries the structure; the
+prose (expected and observed) is a unit's own facts, because a run's line is tokens and a sentence is not.
 """
 
 import argparse
 import importlib
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -27,7 +26,6 @@ VIEW = [0, 0, 640, 360]
 AT = [320, 180]
 MEMBER_PANEL = "osless-record"
 RING = 40.0  # degrees above the horizon a place stands at
-STEP = 45.0  # degrees between the views one topic states
 
 
 def rad(degrees):
@@ -75,8 +73,8 @@ def facts(entry):
     ]
 
 
-def unit(entry):
-    one = {"label": entry["id"], "at": {"record": list(AT)}}
+def unit(entry, position, count):
+    one = {"label": entry["id"], "at": {"record": unit_at(position, count)}}
     held = facts(entry)
     if held:
         one["icon"] = "reader"
@@ -84,40 +82,75 @@ def unit(entry):
     return one
 
 
-def place_of(entry, azimuth, share, position, count, total):
-    """A view's place. The topic owns the sector, and each of its views takes a cell inside it."""
-    ident = board_id(entry)
+def unit_at(position, count):
+    """Where a view stands inside the place: the middle when it is alone, a row when it has siblings."""
+    if count == 1:
+        return list(AT)
+    return [round(VIEW[2] * (position + 0.5) / count, 1), AT[1]]
+
+
+def campaigns(views):
+    """One mission per view, read over that view's run.
+
+    The two objectives are the two things a record can prove whatever wrote it: the run left a fact,
+    and the run reached the gate. A prose record and an adapter's capture both state them.
+    """
+    held = []
+    for number, entry in enumerate(views, start=1):
+        if not entry["record"]:
+            continue
+        held.append({
+            "id": "view-{}".format(number),
+            "title": entry.get("target") or "{} view {}".format(entry["id"], number),
+            "record": "scenario/{}.txt".format(board_id(entry)),
+            "start": {"time": 0},
+            "end": {"intent": "verify"},
+            "objectives": [
+                {
+                    "id": "record",
+                    "title": "the run wrote its record",
+                    "when": {"count": {"kind": "fact", "atLeast": 1}},
+                },
+                {"id": "gate", "title": "the run reached the gate", "when": {"intent": "verify"}},
+            ],
+        })
+    return held
+
+
+def place_of(azimuth, share, views, total):
+    """The topic's place: one ground, and a unit standing on it for each view."""
     place = {
         "view": list(VIEW),
         "sector": [rad(azimuth), rad(RING)],
         "memberPanel": MEMBER_PANEL,
-        "units": {ident: unit(entry)},
+        "units": {
+            board_id(entry): unit(entry, position, len(views))
+            for position, entry in enumerate(views)
+        },
     }
     if total > 1:
-        # One view keeps its topic's whole share; several take a fixed step, so they sit together.
-        half = share / 2 if count == 1 else min(STEP, share / count) / 2
-        centre = azimuth if count == 1 else azimuth + (2 * position - count + 1) * half
+        half = share / 2
         place["cell"] = [
-            [rad(centre - half), rad(RING - 20)],
-            [rad(centre + half), rad(RING - 20)],
-            [rad(centre + half), rad(RING + 20)],
-            [rad(centre - half), rad(RING + 20)],
+            [rad(azimuth - half), rad(RING - 20)],
+            [rad(azimuth + half), rad(RING - 20)],
+            [rad(azimuth + half), rad(RING + 20)],
+            [rad(azimuth - half), rad(RING + 20)],
         ]
     return place
 
 
-def document(entry, azimuth, share, position, count, total):
-    ident = board_id(entry)
-    return {
-        "format": FORMAT,
-        "id": ident,
-        "resources": [
-            {"kind": "record", "at": "scenario/{}.txt".format(ident)},
-            {"kind": "status", "at": "running" if entry["record"] else "idle"},
-            {"kind": "clock", "at": {"record": "the run"}},
-            {"kind": "place", "at": place_of(entry, azimuth, share, position, count, total)},
-        ],
-    }
+def document(views, azimuth, share, total):
+    ident = board_id(views[0])
+    resources = [
+        {"kind": "record", "at": "scenario/{}.txt".format(ident)},
+        {"kind": "status", "at": "running" if views[0]["record"] else "idle"},
+        {"kind": "clock", "at": {"record": "the run"}},
+    ]
+    held = campaigns(views)
+    if held:
+        resources.append({"kind": "campaigns", "at": held})
+    resources.append({"kind": "place", "at": place_of(azimuth, share, views, total)})
+    return {"format": FORMAT, "id": ident, "resources": resources}
 
 
 def validate(board):
@@ -139,7 +172,31 @@ def validate(board):
         record = [resource for resource in document["resources"] if resource["kind"] == "record"]
         if len(record) != 1 or not isinstance(record[0]["at"], str) or not record[0]["at"]:
             raise ValueError("project {}: needs exactly one record path".format(document["id"]))
+        for held in (resource["at"] for resource in document["resources"] if resource["kind"] == "campaigns"):
+            missions(document["id"], held)
     return board
+
+
+def missions(project, held):
+    """The spine of a campaign declaration: a named mission, read over a named run."""
+    if not isinstance(held, list) or not held:
+        raise ValueError("project {}: campaigns is a non-empty list".format(project))
+    names = set()
+    for position, campaign in enumerate(held):
+        where = "project {}: campaigns[{}]".format(project, position)
+        name = campaign.get("id")
+        if not isinstance(name, str) or not re.match(r"^[a-z0-9][a-z0-9-]*$", name):
+            raise ValueError("{}: id is a lower-case name".format(where))
+        if name in names:
+            raise ValueError("{}: id is the name of another campaign".format(where))
+        names.add(name)
+        if not campaign.get("title"):
+            raise ValueError("{}: title is a name".format(where))
+        if not campaign.get("record"):
+            raise ValueError("{}: record is the run it is read over".format(where))
+        for edge in ("start", "end"):
+            if not isinstance(campaign.get(edge), dict):
+                raise ValueError("{}: {} is a condition".format(where, edge))
 
 
 def grouped(entries):
@@ -154,21 +211,20 @@ def grouped(entries):
 
 def assemble(entries, source):
     topics = grouped(entries)
-    total = len(entries)
+    total = len(topics)
     documents = []
     for index, (_, views) in enumerate(topics):
-        share = round(360.0 / len(topics), 4)
-        azimuth = round(share * index, 4)
-        for position, entry in enumerate(views):
-            documents.append(document(entry, azimuth, share, position, len(views), total))
+        share = round(360.0 / total, 4)
+        documents.append(document(views, round(share * index, 4), share, total))
     board = {
-        "note": "One project per record a topic states: a topic is a perspective, each block it states a view of it. Generated by board/render.py.",
+        "note": "One project per lab topic. Its record is the first run it states, and each run is a campaign read over its own. Generated by board/render.py.",
         "projects": documents,
     }
     manifest = {
         "format": MANIFEST_FORMAT,
         "source": source,
-        "projects": [board_id(entry) for entry in entries],
+        "projects": [board_id(views[0]) for _, views in topics],
+        "runs": [board_id(entry) for entry in entries],
     }
     return validate(board), manifest
 
