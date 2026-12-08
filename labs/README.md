@@ -31,6 +31,11 @@ verdict:   fail
 Keep the failure in the record. A wrong answer with the exact point of failure
 saves the next reader more time than a clean result.
 
+A run is a block that states an expectation and what was observed. A block that
+states the expectation alone is a claim: a question with no run yet. The board
+draws a claim as a campaign that has not answered, so a lab's open questions
+stand beside its runs instead of waiting in a document.
+
 A block states its outcome with `verdict: pass` or `verdict: fail`. The board
 reads it to decide whether the run passed, and a block with an adapter states no
 verdict because the capture already concludes one. A block that states no

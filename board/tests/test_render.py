@@ -29,7 +29,7 @@ class Board(unittest.TestCase):
     def test_every_topic_is_a_project(self):
         self.assertEqual(
             [item["id"] for item in self.board["projects"]],
-            ["alpha__one", "alpha__two", "beta__pair", "gamma__open"],
+            ["alpha__one", "alpha__two", "beta__pair", "delta__ask", "gamma__open"],
         )
 
     def test_every_project_has_a_record(self):
@@ -65,6 +65,26 @@ class Board(unittest.TestCase):
             [mission["title"] for mission in missions],
             ["emulator", "silicon"],
         )
+
+    def test_a_claim_is_an_open_campaign(self):
+        missions = held(self.board, "delta__ask", "campaigns")
+        self.assertEqual([mission["id"] for mission in missions], ["view-1"])
+        self.assertEqual([objective["id"] for objective in missions[0]["objectives"]], ["answer"])
+        ask = next(entry for entry in self.entries if entry["id"] == "delta/ask")
+        self.assertEqual(
+            render.run_text(ask),
+            "# delta/ask\nseed 0\nfact expected {} delta__ask/expected\n".format(
+                len(ask["expected"].encode("utf-8"))
+            ),
+        )
+
+    def test_a_claim_is_not_a_run(self):
+        self.assertEqual(held(self.board, "delta__ask", "status"), "idle")
+        self.assertEqual(held(self.board, "delta__ask", "record"), "scenario/delta__ask.txt")
+        place = held(self.board, "delta__ask", "place")
+        facts = place["units"]["delta__ask"]["attributes"]["facts"]
+        self.assertIn("expected", [fact["label"] for fact in facts])
+        self.assertNotIn("observed", [fact["label"] for fact in facts])
 
     def test_a_stated_verdict_adds_the_pass_objective(self):
         missions = held(self.board, "beta__pair", "campaigns")
@@ -115,10 +135,10 @@ class Board(unittest.TestCase):
 
     def test_each_topic_takes_its_share(self):
         alone = held(self.board, "alpha__one", "place")
-        self.assertAlmostEqual(math.degrees(alone["cell"][1][0] - alone["cell"][0][0]), 90.0, places=3)
+        self.assertAlmostEqual(math.degrees(alone["cell"][1][0] - alone["cell"][0][0]), 72.0, places=3)
 
     def test_every_cell_holds_its_sector(self):
-        for ident in ("alpha__one", "alpha__two", "beta__pair", "gamma__open"):
+        for ident in ("alpha__one", "alpha__two", "beta__pair", "delta__ask", "gamma__open"):
             place = held(self.board, ident, "place")
             yaws = [corner[0] for corner in place["cell"]]
             self.assertLessEqual(min(yaws), place["sector"][0])
@@ -140,7 +160,14 @@ class Board(unittest.TestCase):
             written = sorted(path.name for path in (Path(tmp) / "scenario").glob("*.txt"))
             self.assertEqual(
                 written,
-                ["alpha__one.txt", "alpha__two.txt", "beta__pair.txt", "beta__pair__2.txt", "gamma__open.txt"],
+                [
+                    "alpha__one.txt",
+                    "alpha__two.txt",
+                    "beta__pair.txt",
+                    "beta__pair__2.txt",
+                    "delta__ask.txt",
+                    "gamma__open.txt",
+                ],
             )
             for mission in held(self.board, "beta__pair", "campaigns"):
                 self.assertTrue((Path(tmp) / mission["record"]).is_file())
@@ -192,11 +219,18 @@ class Board(unittest.TestCase):
     def test_the_manifest_names_the_projects_and_their_runs(self):
         self.assertEqual(
             self.manifest["projects"],
-            ["alpha__one", "alpha__two", "beta__pair", "gamma__open"],
+            ["alpha__one", "alpha__two", "beta__pair", "delta__ask", "gamma__open"],
         )
         self.assertEqual(
             self.manifest["runs"],
-            ["alpha__one", "alpha__two", "beta__pair", "beta__pair__2", "gamma__open"],
+            [
+                "alpha__one",
+                "alpha__two",
+                "beta__pair",
+                "beta__pair__2",
+                "delta__ask",
+                "gamma__open",
+            ],
         )
 
     def test_real_board_validates(self):

@@ -76,13 +76,16 @@ def run_text(entry, root="."):
         verdict = verdict_of(entry)
         if verdict:
             lines.append("conclude verify {}".format(verdict))
+    elif entry.get("claim"):
+        size = len(entry["expected"].encode("utf-8"))
+        lines.append("fact expected {} {}/expected".format(size, ident))
     else:
         lines.append("hint record none")
     return "\n".join(lines) + "\n"
 
 
 def facts(entry):
-    if not entry["record"]:
+    if not entry["record"] and not entry.get("claim"):
         return []
     return [
         {"label": key, "value": entry[key]}
@@ -116,18 +119,27 @@ def campaigns(views):
     """
     held = []
     for number, entry in enumerate(views, start=1):
-        if not entry["record"]:
+        if entry.get("claim"):
+            objectives = [
+                {
+                    "id": "answer",
+                    "title": "the run answered the question",
+                    "when": {"fact": "observed"},
+                }
+            ]
+        elif entry["record"]:
+            objectives = [
+                {
+                    "id": "record",
+                    "title": "the run wrote its record",
+                    "when": {"count": {"kind": "fact", "atLeast": 1}},
+                },
+                {"id": "gate", "title": "the run reached the gate", "when": {"intent": "verify"}},
+            ]
+            if verdict_of(entry) or entry.get("adapter"):
+                objectives.append({"id": "pass", "title": "the run passed its gate", "when": {"fact": "pass"}})
+        else:
             continue
-        objectives = [
-            {
-                "id": "record",
-                "title": "the run wrote its record",
-                "when": {"count": {"kind": "fact", "atLeast": 1}},
-            },
-            {"id": "gate", "title": "the run reached the gate", "when": {"intent": "verify"}},
-        ]
-        if verdict_of(entry) or entry.get("adapter"):
-            objectives.append({"id": "pass", "title": "the run passed its gate", "when": {"fact": "pass"}})
         held.append({
             "id": "view-{}".format(number),
             "title": entry.get("view") or entry.get("target") or "{} view {}".format(entry["id"], number),
@@ -161,11 +173,16 @@ def place_of(azimuth, share, views, total):
     return place
 
 
+def opening(views):
+    """The run the project opens on: its first record, or its first declaration when it has none."""
+    return next((view for view in views if view["record"]), views[0])
+
+
 def document(views, azimuth, share, total):
-    ident = board_id(views[0])
+    ident = board_id(opening(views))
     resources = [
         {"kind": "record", "at": "scenario/{}.txt".format(ident)},
-        {"kind": "status", "at": "running" if views[0]["record"] else "idle"},
+        {"kind": "status", "at": "running" if any(view["record"] for view in views) else "idle"},
         {"kind": "clock", "at": {"record": "the run"}},
     ]
     held = campaigns(views)

@@ -83,10 +83,20 @@ class Scan(unittest.TestCase):
         by_id = {item["id"]: item for item in self.entries}
         self.assertEqual(
             sorted(by_id),
-            ["alpha/one", "alpha/two", "beta/pair", "beta/pair#2", "gamma/open"],
+            ["alpha/one", "alpha/two", "beta/pair", "beta/pair#2", "delta/ask", "gamma/open"],
         )
         self.assertTrue(by_id["alpha/one"]["record"])
         self.assertFalse(by_id["alpha/two"]["record"])
+
+    def test_a_claim_is_a_view_with_no_run(self):
+        ask = next(item for item in self.entries if item["id"] == "delta/ask")
+        self.assertTrue(ask["claim"])
+        self.assertFalse(ask["record"])
+        self.assertEqual(ask["expected"], "the oscillator starts within 2 ms of reset")
+
+    def test_a_run_is_not_a_claim(self):
+        one = next(item for item in self.entries if item["id"] == "alpha/one")
+        self.assertFalse(one["claim"])
 
     def test_a_topic_is_one_perspective_with_its_views(self):
         views = [item for item in self.entries if item["topic_id"] == "beta/pair"]
