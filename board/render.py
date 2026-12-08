@@ -122,6 +122,8 @@ def answers_in(views):
         name = entry.get("answers")
         if not name:
             continue
+        if entry.get("claim"):
+            raise ValueError("{}: a claim answers nothing".format(entry["id"]))
         if name not in claims:
             raise ValueError("{}: answers {}, which is no claim in this topic".format(entry["id"], name))
         claim = claims[name]

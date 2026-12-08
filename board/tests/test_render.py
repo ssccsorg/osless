@@ -106,6 +106,13 @@ class Board(unittest.TestCase):
         with self.assertRaises(ValueError):
             render.campaigns(views)
 
+    def test_a_claim_that_answers_is_refused(self):
+        views = [dict(entry) for entry in self.entries if entry["topic_id"] == "epsilon/answered"]
+        claim = next(view for view in views if view["claim"])
+        claim["answers"] = "question"
+        with self.assertRaises(ValueError):
+            render.campaigns(views)
+
     def test_a_claim_is_not_a_run(self):
         self.assertEqual(held(self.board, "delta__ask", "status"), "idle")
         self.assertEqual(held(self.board, "delta__ask", "record"), "scenario/delta__ask.txt")
