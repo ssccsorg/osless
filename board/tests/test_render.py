@@ -29,7 +29,14 @@ class Board(unittest.TestCase):
     def test_every_topic_is_a_project(self):
         self.assertEqual(
             [item["id"] for item in self.board["projects"]],
-            ["alpha__one", "alpha__two", "beta__pair", "delta__ask", "gamma__open"],
+            [
+                "alpha__one",
+                "alpha__two",
+                "beta__pair",
+                "delta__ask",
+                "epsilon__answered",
+                "gamma__open",
+            ],
         )
 
     def test_every_project_has_a_record(self):
@@ -77,6 +84,27 @@ class Board(unittest.TestCase):
                 len(ask["expected"].encode("utf-8"))
             ),
         )
+
+    def test_an_answered_claim_is_read_over_its_answer(self):
+        missions = held(self.board, "epsilon__answered", "campaigns")
+        self.assertEqual([mission["title"] for mission in missions], ["bench", "question"])
+        question = missions[1]
+        self.assertEqual(question["record"], "scenario/epsilon__answered.txt")
+        self.assertEqual([objective["id"] for objective in question["objectives"]], ["answer"])
+
+    def test_a_run_that_answers_no_claim_is_refused(self):
+        views = [dict(entry) for entry in self.entries if entry["topic_id"] == "epsilon/answered"]
+        views[0]["answers"] = "nothing"
+        with self.assertRaises(ValueError):
+            render.campaigns(views)
+
+    def test_two_runs_answering_one_claim_are_refused(self):
+        views = [dict(entry) for entry in self.entries if entry["topic_id"] == "epsilon/answered"]
+        second = dict(views[0])
+        second["id"] = "epsilon/answered#3"
+        views.append(second)
+        with self.assertRaises(ValueError):
+            render.campaigns(views)
 
     def test_a_claim_is_not_a_run(self):
         self.assertEqual(held(self.board, "delta__ask", "status"), "idle")
@@ -135,10 +163,17 @@ class Board(unittest.TestCase):
 
     def test_each_topic_takes_its_share(self):
         alone = held(self.board, "alpha__one", "place")
-        self.assertAlmostEqual(math.degrees(alone["cell"][1][0] - alone["cell"][0][0]), 72.0, places=3)
+        self.assertAlmostEqual(math.degrees(alone["cell"][1][0] - alone["cell"][0][0]), 60.0, places=3)
 
     def test_every_cell_holds_its_sector(self):
-        for ident in ("alpha__one", "alpha__two", "beta__pair", "delta__ask", "gamma__open"):
+        for ident in (
+            "alpha__one",
+            "alpha__two",
+            "beta__pair",
+            "delta__ask",
+            "epsilon__answered",
+            "gamma__open",
+        ):
             place = held(self.board, ident, "place")
             yaws = [corner[0] for corner in place["cell"]]
             self.assertLessEqual(min(yaws), place["sector"][0])
@@ -166,6 +201,8 @@ class Board(unittest.TestCase):
                     "beta__pair.txt",
                     "beta__pair__2.txt",
                     "delta__ask.txt",
+                    "epsilon__answered.txt",
+                    "epsilon__answered__2.txt",
                     "gamma__open.txt",
                 ],
             )
@@ -219,7 +256,14 @@ class Board(unittest.TestCase):
     def test_the_manifest_names_the_projects_and_their_runs(self):
         self.assertEqual(
             self.manifest["projects"],
-            ["alpha__one", "alpha__two", "beta__pair", "delta__ask", "gamma__open"],
+            [
+                "alpha__one",
+                "alpha__two",
+                "beta__pair",
+                "delta__ask",
+                "epsilon__answered",
+                "gamma__open",
+            ],
         )
         self.assertEqual(
             self.manifest["runs"],
@@ -229,6 +273,8 @@ class Board(unittest.TestCase):
                 "beta__pair",
                 "beta__pair__2",
                 "delta__ask",
+                "epsilon__answered",
+                "epsilon__answered__2",
                 "gamma__open",
             ],
         )

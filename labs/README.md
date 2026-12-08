@@ -36,6 +36,11 @@ states the expectation alone is a claim: a question with no run yet. The board
 draws a claim as a campaign that has not answered, so a lab's open questions
 stand beside its runs instead of waiting in a document.
 
+A run that answers a claim names it with `answers: <view>`. The question's
+campaign is then read over that run, so it closes, and an unanswered question
+keeps its own run, which states the expectation and nothing observed. One run
+answers one question.
+
 A block states its outcome with `verdict: pass` or `verdict: fail`. The board
 reads it to decide whether the run passed, and a block with an adapter states no
 verdict because the capture already concludes one. A block that states no

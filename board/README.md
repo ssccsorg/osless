@@ -17,7 +17,9 @@ The board is a reading surface over artifacts. It is not a frontend to a backend
 - A record is a chain: what was expected, what was observed, and the gate that decided between them.
 - Two labs compare when they cite the same gate, whatever else they disagree about.
 - A topic with no record block still appears, with its path, so nothing quietly disappears.
-- A claim, which is an expectation with no run yet, is a campaign with one open objective: the run has not answered the question.
+- A claim, which is an expectation with no run yet, is a campaign with one
+  objective that stays open until a run names it with `answers:`. The answering
+  run then carries the question's campaign, so the board shows it closed.
 
 ## What a topic states
 

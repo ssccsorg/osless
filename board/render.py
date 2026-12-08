@@ -110,13 +110,37 @@ def unit_at(position, count):
     return [round(VIEW[2] * (position + 0.5) / count, 1), AT[1]]
 
 
+def answers_in(views):
+    """The run that answers each claim, keyed by the claim's own address.
+
+    A run names the claim it answers by the name the claim states, and a topic answers one
+    question with one run.
+    """
+    claims = {entry.get("view"): entry for entry in views if entry.get("claim") and entry.get("view")}
+    held = {}
+    for entry in views:
+        name = entry.get("answers")
+        if not name:
+            continue
+        if name not in claims:
+            raise ValueError("{}: answers {}, which is no claim in this topic".format(entry["id"], name))
+        claim = claims[name]
+        if claim["id"] in held:
+            raise ValueError(
+                "{}: answers {}, which {} already answers".format(entry["id"], name, held[claim["id"]]["id"])
+            )
+        held[claim["id"]] = entry
+    return held
+
+
 def campaigns(views):
     """One mission per view, read over that view's run.
 
     The first two objectives are what any record can prove: the run left a fact, and the run reached the
     gate. The third exists only when the view states an outcome, and it stays open while the run has not
-    concluded a pass.
+    concluded a pass. A claim is read over the run that answers it, and stays open until one does.
     """
+    answered = answers_in(views)
     held = []
     for number, entry in enumerate(views, start=1):
         if entry.get("claim"):
@@ -124,9 +148,11 @@ def campaigns(views):
                 {
                     "id": "answer",
                     "title": "the run answered the question",
-                    "when": {"fact": "observed"},
+                    "when": {"any": [{"intent": "verify"}, {"fact": "observed"}]},
                 }
             ]
+            answer = answered.get(entry["id"])
+            run = board_id(answer) if answer else board_id(entry)
         elif entry["record"]:
             objectives = [
                 {
@@ -138,12 +164,13 @@ def campaigns(views):
             ]
             if verdict_of(entry) or entry.get("adapter"):
                 objectives.append({"id": "pass", "title": "the run passed its gate", "when": {"fact": "pass"}})
+            run = board_id(entry)
         else:
             continue
         held.append({
             "id": "view-{}".format(number),
             "title": entry.get("view") or entry.get("target") or "{} view {}".format(entry["id"], number),
-            "record": "scenario/{}.txt".format(board_id(entry)),
+            "record": "scenario/{}.txt".format(run),
             "start": {"time": 0},
             "end": {"intent": "verify"},
             "objectives": objectives,
