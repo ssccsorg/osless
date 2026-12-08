@@ -47,7 +47,6 @@ The page is the summary; `README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, a
 - Do not number list heads.
 - Do not rank text with color, italics, or a second type scale.
 - Do not state a technical absolute the page cannot verify. State the method or the observation.
-- An anchor preview duplicates the section text; edit both copies together.
 - `https://space.osless.net/` is the skene board over the lab directories. The header links to it as Lab Space.
 
 ## Work
