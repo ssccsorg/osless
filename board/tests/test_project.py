@@ -1,6 +1,7 @@
 """Tests for the board projection index."""
 
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -22,6 +23,15 @@ class Blocks(unittest.TestCase):
         )[0]
         self.assertEqual(fields["target"], "qemu-riscv64-virt")
         self.assertEqual(fields["observed"], "hangs before uart init")
+
+    def test_reads_the_view_name(self):
+        fields = project.records(
+            "view:      silicon\n"
+            "target:    LFE5U-25F-6BG256C\n"
+            "expected:  the chain replays\n"
+            "observed:  the chain replays\n"
+        )[0]
+        self.assertEqual(fields["view"], "silicon")
 
     def test_needs_observed(self):
         self.assertEqual(project.records("expected: only this\n"), [])
@@ -59,6 +69,25 @@ class Blocks(unittest.TestCase):
         self.assertEqual(len(held), 2)
         self.assertNotIn("adapter", held[0])
 
+    def test_a_blank_line_ends_a_block(self):
+        held = project.records(
+            "target:    one\n"
+            "expected:  e1\n"
+            "observed:  o1\n"
+            "\n"
+            "verdict:   pass\n"
+        )
+        self.assertEqual(len(held), 1)
+        self.assertNotIn("verdict", held[0])
+
+    def test_an_observation_without_an_expectation_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp) / "labs" / "a" / "b"
+            directory.mkdir(parents=True)
+            (directory / "README.md").write_text("observed:  o\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                project.scan(tmp)
+
     def test_a_block_keeps_the_lines_it_spans(self):
         text = "# One\n\ntarget:    t\nexpected:  e\nobserved:  o\n"
         block = project.blocks(text)[0]
@@ -74,10 +103,37 @@ class Scan(unittest.TestCase):
         by_id = {item["id"]: item for item in self.entries}
         self.assertEqual(
             sorted(by_id),
-            ["alpha/one", "alpha/two", "beta/pair", "beta/pair#2"],
+            [
+                "alpha/one",
+                "alpha/two",
+                "beta/pair",
+                "beta/pair#2",
+                "delta/ask",
+                "epsilon/answered",
+                "epsilon/answered#2",
+                "gamma/open",
+            ],
         )
         self.assertTrue(by_id["alpha/one"]["record"])
         self.assertFalse(by_id["alpha/two"]["record"])
+
+    def test_a_claim_is_a_view_with_no_run(self):
+        ask = next(item for item in self.entries if item["id"] == "delta/ask")
+        self.assertTrue(ask["claim"])
+        self.assertFalse(ask["record"])
+        self.assertEqual(ask["expected"], "the oscillator starts within 2 ms of reset")
+
+    def test_a_run_is_not_a_claim(self):
+        one = next(item for item in self.entries if item["id"] == "alpha/one")
+        self.assertFalse(one["claim"])
+
+    def test_a_run_names_the_claim_it_answers(self):
+        bench = next(item for item in self.entries if item["id"] == "epsilon/answered")
+        self.assertTrue(bench["record"])
+        self.assertEqual(bench["answers"], "question")
+        question = next(item for item in self.entries if item["id"] == "epsilon/answered#2")
+        self.assertTrue(question["claim"])
+        self.assertEqual(question["view"], "question")
 
     def test_a_topic_is_one_perspective_with_its_views(self):
         views = [item for item in self.entries if item["topic_id"] == "beta/pair"]

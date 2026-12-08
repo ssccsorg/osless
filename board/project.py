@@ -14,16 +14,16 @@ import re
 import sys
 from pathlib import Path
 
-RECORD_KEYS = ("target", "toolchain", "commit", "command", "expected", "observed", "adapter", "artifact")
+RECORD_KEYS = ("view", "verdict", "answers", "target", "toolchain", "commit", "command", "expected", "observed", "adapter", "artifact")
 RECORD_LINE = re.compile(r"^\s*(%s)\s*:\s*(.*?)\s*$" % "|".join(RECORD_KEYS))
 FORMAT = "board-index/1"
 
 
-def blocks(text):
-    """The record blocks a README states, each with the lines it spans.
+def key_blocks(text):
+    """Every run of key lines a README states, with the lines it spans.
 
-    A block runs from its first key to the next key the block already holds, so
-    two runs in one file stay two blocks. Prose after a key ends the block.
+    A block ends at the first line that is not a key, blank or prose, and a key
+    the block already holds starts another one, so two runs stay two blocks.
     """
     lines = text.splitlines()
     found = []
@@ -41,12 +41,26 @@ def blocks(text):
             if value:
                 fields[key] = value
             continue
-        if fields and line.strip():
+        if fields:
             found.append({"fields": fields, "start": start, "end": number})
             fields, start = {}, None
     if fields:
         found.append({"fields": fields, "start": start, "end": len(lines)})
-    return [block for block in found if "expected" in block["fields"] and "observed" in block["fields"]]
+    return found
+
+
+def blocks(text):
+    """The blocks that state a run: an expectation and what was observed."""
+    return [block for block in key_blocks(text) if "expected" in block["fields"] and "observed" in block["fields"]]
+
+
+def claims(text):
+    """The fields of each block that states a question and no run yet."""
+    return [
+        block["fields"]
+        for block in key_blocks(text)
+        if "expected" in block["fields"] and "observed" not in block["fields"]
+    ]
 
 
 def records(text):
@@ -55,7 +69,12 @@ def records(text):
 
 
 def scan(root):
-    """One entry per view under labs/<lab>/<topic>, sorted by topic and view number."""
+    """One entry per view under labs/<lab>/<topic>, sorted by topic and view number.
+
+    A record block is a run. A block that states an expectation and no run is a
+    claim, and it is a view too: the question the lab has not answered yet. The
+    runs come first, so a project opens on work rather than on a declaration.
+    """
     projects = []
     labs = Path(root) / "labs"
     if not labs.is_dir():
@@ -64,19 +83,28 @@ def scan(root):
         lab = readme.parent.parent.name
         topic = readme.parent.name
         topic_id = "{}/{}".format(lab, topic)
-        held = records(readme.read_text(encoding="utf-8", errors="replace")) or [None]
-        for number, fields in enumerate(held, start=1):
+        text = readme.read_text(encoding="utf-8", errors="replace")
+        for block in key_blocks(text):
+            held = block["fields"]
+            if "observed" in held and "expected" not in held:
+                raise ValueError("{}: states an observation and no expectation".format(readme))
+        views = [{"fields": fields, "record": True} for fields in records(text)]
+        views += [{"fields": fields, "record": False, "claim": True} for fields in claims(text)]
+        if not views:
+            views = [{"fields": None, "record": False}]
+        for number, view in enumerate(views, start=1):
             entry = {
                 "id": topic_id if number == 1 else "{}#{}".format(topic_id, number),
                 "topic_id": topic_id,
                 "lab": lab,
                 "topic": topic,
                 "projection": number,
-                "projections": len(held),
-                "record": fields is not None,
+                "projections": len(views),
+                "record": view["record"],
+                "claim": view.get("claim", False),
             }
-            if fields is not None:
-                entry.update(fields)
+            if view["fields"] is not None:
+                entry.update(view["fields"])
             projects.append(entry)
     projects.sort(key=lambda item: (item["topic_id"], item["projection"]))
     return projects

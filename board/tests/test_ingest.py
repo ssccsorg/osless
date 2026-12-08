@@ -75,6 +75,32 @@ class Ingest(unittest.TestCase):
             self.assertEqual((topic / "record" / "second.bin").read_bytes(), built.read_bytes())
             self.assertFalse((topic / "record" / "first.bin").exists())
 
+    def test_ingest_leaves_a_claim_alone(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            topic = topic_with(
+                tmp,
+                "# topic\n\n"
+                "view:      question\n"
+                "expected:  the answer is 4\n"
+                "\n"
+                "One run answers it:\n"
+                "\n"
+                "commit:    old\n"
+                "expected:  the answer is 4\n"
+                "observed:  old\n"
+                "adapter:   witness\n"
+                "artifact:  record/capture.bin\n",
+            )
+            built = Path(tmp) / "capture.bin"
+            built.write_bytes(capture([(10, 1, 0x4D, 0)], total=1))
+
+            observed = ingest.ingest(topic, built, "abc123")
+
+            text = (topic / "README.md").read_text(encoding="utf-8")
+            self.assertIn("expected:  the answer is 4\n", text)
+            self.assertIn("observed:  " + observed, text)
+            self.assertIn("view:      question\n", text)
+
     def test_a_capture_that_names_no_view_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
             topic = topic_with(

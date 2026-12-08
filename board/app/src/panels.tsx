@@ -14,7 +14,7 @@ function RecordMember({ unit, place }: MemberPanelProps) {
       <div className="flex items-center gap-2">
         <span className={TITLE}>{unit.label ?? unit.id}</span>
         <span className="ml-auto text-muted-foreground tabular-nums">
-          {unit.written ? `${unit.written} written` : 'no record'}
+          {unit.written ? `${unit.written} written` : facts.length ? null : 'no record'}
         </span>
       </div>
       <div className="flex items-center gap-2">
