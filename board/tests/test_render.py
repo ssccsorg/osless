@@ -29,7 +29,7 @@ class Board(unittest.TestCase):
     def test_every_topic_is_a_project(self):
         self.assertEqual(
             [item["id"] for item in self.board["projects"]],
-            ["alpha__one", "alpha__two", "beta__pair"],
+            ["alpha__one", "alpha__two", "beta__pair", "gamma__open"],
         )
 
     def test_every_project_has_a_record(self):
@@ -65,8 +65,44 @@ class Board(unittest.TestCase):
             [mission["title"] for mission in missions],
             ["emulator", "silicon"],
         )
-        for mission in missions:
-            self.assertEqual([objective["id"] for objective in mission["objectives"]], ["record", "gate"])
+
+    def test_a_stated_verdict_adds_the_pass_objective(self):
+        missions = held(self.board, "beta__pair", "campaigns")
+        self.assertEqual(
+            [objective["id"] for objective in missions[0]["objectives"]],
+            ["record", "gate", "pass"],
+        )
+        self.assertEqual(
+            [objective["id"] for objective in missions[1]["objectives"]],
+            ["record", "gate"],
+        )
+
+    def test_a_stated_verdict_concludes_the_run(self):
+        passes = next(entry for entry in self.entries if entry["id"] == "beta/pair")
+        fails = next(entry for entry in self.entries if entry["id"] == "gamma/open")
+        self.assertTrue(render.run_text(passes).endswith("conclude verify pass\n"))
+        self.assertTrue(render.run_text(fails).endswith("conclude verify fail\n"))
+
+    def test_a_failed_view_keeps_its_pass_objective(self):
+        missions = held(self.board, "gamma__open", "campaigns")
+        self.assertEqual(
+            [objective["id"] for objective in missions[0]["objectives"]],
+            ["record", "gate", "pass"],
+        )
+
+    def test_an_unknown_verdict_is_refused(self):
+        entry = dict(next(entry for entry in self.entries if entry["id"] == "gamma/open"))
+        entry["verdict"] = "mostly"
+        with self.assertRaises(ValueError):
+            render.run_text(entry)
+
+    def test_a_record_with_an_adapter_states_no_verdict(self):
+        entry = next(entry for entry in project.scan(REPO) if entry["id"] == "metasmile/execution-witness")
+        self.assertIsNone(render.verdict_of(dict(entry)))
+        stated = dict(entry)
+        stated["verdict"] = "pass"
+        with self.assertRaises(ValueError):
+            render.verdict_of(stated)
 
     def test_a_view_without_a_name_is_titled_by_its_target(self):
         missions = held(self.board, "alpha__one", "campaigns")
@@ -79,10 +115,10 @@ class Board(unittest.TestCase):
 
     def test_each_topic_takes_its_share(self):
         alone = held(self.board, "alpha__one", "place")
-        self.assertAlmostEqual(math.degrees(alone["cell"][1][0] - alone["cell"][0][0]), 120.0, places=3)
+        self.assertAlmostEqual(math.degrees(alone["cell"][1][0] - alone["cell"][0][0]), 90.0, places=3)
 
     def test_every_cell_holds_its_sector(self):
-        for ident in ("alpha__one", "alpha__two", "beta__pair"):
+        for ident in ("alpha__one", "alpha__two", "beta__pair", "gamma__open"):
             place = held(self.board, ident, "place")
             yaws = [corner[0] for corner in place["cell"]]
             self.assertLessEqual(min(yaws), place["sector"][0])
@@ -102,7 +138,10 @@ class Board(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             render.write(tmp, self.board, self.manifest, self.entries, FIXTURES)
             written = sorted(path.name for path in (Path(tmp) / "scenario").glob("*.txt"))
-            self.assertEqual(written, ["alpha__one.txt", "alpha__two.txt", "beta__pair.txt", "beta__pair__2.txt"])
+            self.assertEqual(
+                written,
+                ["alpha__one.txt", "alpha__two.txt", "beta__pair.txt", "beta__pair__2.txt", "gamma__open.txt"],
+            )
             for mission in held(self.board, "beta__pair", "campaigns"):
                 self.assertTrue((Path(tmp) / mission["record"]).is_file())
             self.assertEqual(json.loads((Path(tmp) / "projects.json").read_text(encoding="utf-8")), self.board)
@@ -151,10 +190,13 @@ class Board(unittest.TestCase):
         self.assertEqual(len(set(cells)), len(cells))
 
     def test_the_manifest_names_the_projects_and_their_runs(self):
-        self.assertEqual(self.manifest["projects"], ["alpha__one", "alpha__two", "beta__pair"])
+        self.assertEqual(
+            self.manifest["projects"],
+            ["alpha__one", "alpha__two", "beta__pair", "gamma__open"],
+        )
         self.assertEqual(
             self.manifest["runs"],
-            ["alpha__one", "alpha__two", "beta__pair", "beta__pair__2"],
+            ["alpha__one", "alpha__two", "beta__pair", "beta__pair__2", "gamma__open"],
         )
 
     def test_real_board_validates(self):

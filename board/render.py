@@ -44,6 +44,21 @@ def adapter_named(name):
     return importlib.import_module("adapters." + name)
 
 
+def verdict_of(entry):
+    """The outcome a record states, or None when it states none.
+
+    An adapter is the instrument, so its capture states the outcome and the block does not repeat it.
+    """
+    stated = entry.get("verdict")
+    if stated is None:
+        return None
+    if entry.get("adapter"):
+        raise ValueError("{}: the adapter states the verdict, so the record does not".format(entry["id"]))
+    if stated.lower() not in ("pass", "fail"):
+        raise ValueError("{}: verdict is pass or fail".format(entry["id"]))
+    return stated.lower()
+
+
 def run_text(entry, root="."):
     """One view's run: the structure as tokens, the prose kept to the place."""
     ident = board_id(entry)
@@ -58,6 +73,9 @@ def run_text(entry, root="."):
         size = len(entry["observed"].encode("utf-8"))
         lines.append("fact observed {} {}/observed".format(size, ident))
         lines.append("intent verify observed check-gate")
+        verdict = verdict_of(entry)
+        if verdict:
+            lines.append("conclude verify {}".format(verdict))
     else:
         lines.append("hint record none")
     return "\n".join(lines) + "\n"
@@ -68,7 +86,7 @@ def facts(entry):
         return []
     return [
         {"label": key, "value": entry[key]}
-        for key in ("view", "target", "toolchain", "commit", "command", "expected", "observed")
+        for key in ("view", "target", "toolchain", "commit", "command", "expected", "observed", "verdict")
         if entry.get(key)
     ]
 
@@ -92,27 +110,31 @@ def unit_at(position, count):
 def campaigns(views):
     """One mission per view, read over that view's run.
 
-    The two objectives are the two things a record can prove whatever wrote it: the run left a fact,
-    and the run reached the gate. A prose record and an adapter's capture both state them.
+    The first two objectives are what any record can prove: the run left a fact, and the run reached the
+    gate. The third exists only when the view states an outcome, and it stays open while the run has not
+    concluded a pass.
     """
     held = []
     for number, entry in enumerate(views, start=1):
         if not entry["record"]:
             continue
+        objectives = [
+            {
+                "id": "record",
+                "title": "the run wrote its record",
+                "when": {"count": {"kind": "fact", "atLeast": 1}},
+            },
+            {"id": "gate", "title": "the run reached the gate", "when": {"intent": "verify"}},
+        ]
+        if verdict_of(entry) or entry.get("adapter"):
+            objectives.append({"id": "pass", "title": "the run passed its gate", "when": {"fact": "pass"}})
         held.append({
             "id": "view-{}".format(number),
             "title": entry.get("view") or entry.get("target") or "{} view {}".format(entry["id"], number),
             "record": "scenario/{}.txt".format(board_id(entry)),
             "start": {"time": 0},
             "end": {"intent": "verify"},
-            "objectives": [
-                {
-                    "id": "record",
-                    "title": "the run wrote its record",
-                    "when": {"count": {"kind": "fact", "atLeast": 1}},
-                },
-                {"id": "gate", "title": "the run reached the gate", "when": {"intent": "verify"}},
-            ],
+            "objectives": objectives,
         })
     return held
 

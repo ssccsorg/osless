@@ -4,6 +4,7 @@ A fixture that states two views of one topic: the same contract, run on an
 emulator and on a board.
 
 view:      emulator
+verdict:   pass
 target:    qemu-riscv64-virt
 toolchain: riscv64-unknown-elf-gcc 14.2.0
 commit:    abc123

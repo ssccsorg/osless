@@ -11,6 +11,9 @@ The board is a reading surface over artifacts. It is not a frontend to a backend
 - Each view is a campaign read over its own run: the board marks the run ended
   when its gate was reached, and counts the objectives that run met. The
   campaign's name is the block's `view` line, or its target when it states none.
+- A view that states its outcome carries a third objective, that the run passed
+  its gate. It stays open until the run concludes a pass, which is what keeps a
+  failed run visible as unfinished work.
 - A record is a chain: what was expected, what was observed, and the gate that decided between them.
 - Two labs compare when they cite the same gate, whatever else they disagree about.
 - A topic with no record block still appears, with its path, so nothing quietly disappears.

@@ -83,7 +83,7 @@ class Scan(unittest.TestCase):
         by_id = {item["id"]: item for item in self.entries}
         self.assertEqual(
             sorted(by_id),
-            ["alpha/one", "alpha/two", "beta/pair", "beta/pair#2"],
+            ["alpha/one", "alpha/two", "beta/pair", "beta/pair#2", "gamma/open"],
         )
         self.assertTrue(by_id["alpha/one"]["record"])
         self.assertFalse(by_id["alpha/two"]["record"])

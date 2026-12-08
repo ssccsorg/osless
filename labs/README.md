@@ -25,10 +25,17 @@ commit:    <sha>
 command:   make run
 expected:  jumps to 0x80000000 and prints "ok" on uart0
 observed:  jumps to 0x80000000; hangs before uart init
+verdict:   fail
 ```
 
 Keep the failure in the record. A wrong answer with the exact point of failure
 saves the next reader more time than a clean result.
+
+A block states its outcome with `verdict: pass` or `verdict: fail`. The board
+reads it to decide whether the run passed, and a block with an adapter states no
+verdict because the capture already concludes one. A block that states no
+verdict declares no pass objective, so the board claims only that the run wrote
+a record and reached the gate.
 
 A topic is a perspective, and each block is a view of it: one run on an
 emulator, one on a board, one with a second toolchain. Write one block per view
