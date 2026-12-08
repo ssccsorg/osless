@@ -80,9 +80,8 @@ def scan(root):
         topic = readme.parent.name
         topic_id = "{}/{}".format(lab, topic)
         text = readme.read_text(encoding="utf-8", errors="replace")
-        views = [{"fields": fields, "record": True} for fields in records(text)]
-        views += [{"fields": fields, "record": False, "claim": True} for fields in
-                  [block["fields"] for block in claims(text)]]
+        views = [{"fields": block["fields"], "record": True} for block in blocks(text)]
+        views += [{"fields": block["fields"], "record": False, "claim": True} for block in claims(text)]
         if not views:
             views = [{"fields": None, "record": False}]
         for number, view in enumerate(views, start=1):
