@@ -68,7 +68,7 @@ def facts(entry):
         return []
     return [
         {"label": key, "value": entry[key]}
-        for key in ("target", "toolchain", "commit", "command", "expected", "observed")
+        for key in ("view", "target", "toolchain", "commit", "command", "expected", "observed")
         if entry.get(key)
     ]
 
@@ -101,7 +101,7 @@ def campaigns(views):
             continue
         held.append({
             "id": "view-{}".format(number),
-            "title": entry.get("target") or "{} view {}".format(entry["id"], number),
+            "title": entry.get("view") or entry.get("target") or "{} view {}".format(entry["id"], number),
             "record": "scenario/{}.txt".format(board_id(entry)),
             "start": {"time": 0},
             "end": {"intent": "verify"},

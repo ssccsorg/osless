@@ -18,6 +18,7 @@ commit history carries it.
 ## Record format
 
 ```
+view:      emulator
 target:    qemu-riscv64-virt
 toolchain: riscv64-unknown-elf-gcc 14.2.0
 commit:    <sha>
@@ -37,7 +38,9 @@ stated twice starts a new one, so a topic with three runs has three blocks.
 A view is a campaign read over its own run. The run is the scenario the block
 produces, its end is the gate it reached, and its two objectives are that the
 run wrote a record and that it reached the gate. The board reads those from the
-records the run wrote, so a view it cannot check is not shown as met.
+records the run wrote, so a view it cannot check is not shown as met. The
+`view` line names the campaign; a block that states none is titled by its
+target.
 
 A record that the board should read from an artifact names the adapter and the
 artifact beside the two lines. The adapter is a module under `board/adapters/`,

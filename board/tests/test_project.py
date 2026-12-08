@@ -23,6 +23,15 @@ class Blocks(unittest.TestCase):
         self.assertEqual(fields["target"], "qemu-riscv64-virt")
         self.assertEqual(fields["observed"], "hangs before uart init")
 
+    def test_reads_the_view_name(self):
+        fields = project.records(
+            "view:      silicon\n"
+            "target:    LFE5U-25F-6BG256C\n"
+            "expected:  the chain replays\n"
+            "observed:  the chain replays\n"
+        )[0]
+        self.assertEqual(fields["view"], "silicon")
+
     def test_needs_observed(self):
         self.assertEqual(project.records("expected: only this\n"), [])
 

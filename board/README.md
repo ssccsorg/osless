@@ -9,7 +9,8 @@ The board is a reading surface over artifacts. It is not a frontend to a backend
 - A lab topic is a project. Each record block it states is a view of it, and
   the views stand as members of one place.
 - Each view is a campaign read over its own run: the board marks the run ended
-  when its gate was reached, and counts the objectives that run met.
+  when its gate was reached, and counts the objectives that run met. The
+  campaign's name is the block's `view` line, or its target when it states none.
 - A record is a chain: what was expected, what was observed, and the gate that decided between them.
 - Two labs compare when they cite the same gate, whatever else they disagree about.
 - A topic with no record block still appears, with its path, so nothing quietly disappears.

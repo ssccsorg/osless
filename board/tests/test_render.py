@@ -63,10 +63,19 @@ class Board(unittest.TestCase):
         )
         self.assertEqual(
             [mission["title"] for mission in missions],
-            ["qemu-riscv64-virt", "LFE5U-25F-6BG256C"],
+            ["emulator", "silicon"],
         )
         for mission in missions:
             self.assertEqual([objective["id"] for objective in mission["objectives"]], ["record", "gate"])
+
+    def test_a_view_without_a_name_is_titled_by_its_target(self):
+        missions = held(self.board, "alpha__one", "campaigns")
+        self.assertEqual([mission["title"] for mission in missions], ["qemu-riscv64-virt"])
+
+    def test_the_view_name_is_a_fact(self):
+        place = held(self.board, "beta__pair", "place")
+        labels = [fact["label"] for fact in place["units"]["beta__pair__2"]["attributes"]["facts"]]
+        self.assertEqual(labels[0], "view")
 
     def test_each_topic_takes_its_share(self):
         alone = held(self.board, "alpha__one", "place")

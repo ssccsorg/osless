@@ -3,6 +3,7 @@
 A fixture that states two views of one topic: the same contract, run on an
 emulator and on a board.
 
+view:      emulator
 target:    qemu-riscv64-virt
 toolchain: riscv64-unknown-elf-gcc 14.2.0
 commit:    abc123
@@ -12,6 +13,7 @@ observed:  prints ok on uart0
 
 The same contract, on a board with no driver:
 
+view:      silicon
 target:    LFE5U-25F-6BG256C
 toolchain: Yosys 0.65
 commit:    1d4980a

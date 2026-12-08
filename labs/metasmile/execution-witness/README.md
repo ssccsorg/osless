@@ -41,6 +41,7 @@ inside it, which is the failure this exists to catch.
 
 Produced by one run of the gate on this tree.
 
+view:      emulator
 target:    verilator w_top (ECP5 RTL), host
 toolchain: Verilator 5.048, cc, make
 commit:    7496efd8d5271104da27d80aea6f98634942a858
@@ -52,6 +53,7 @@ artifact:  record/capture.bin
 
 Produced by one run of the gate on the board, with no external driver:
 
+view:      silicon
 target:    LFE5U-25F-6BG256C, w_top with SELFTEST=1
 toolchain: Yosys 0.65, nextpnr-ecp5, ecppack, OpenOCD 0.12
 commit:    1d4980a
