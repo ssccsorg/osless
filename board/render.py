@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Render the board index as a skene board.
 
-The board is a set of projects over the records the labs state. The run text
-carries the structure; the prose (expected and observed) is a unit's own facts,
-because a run's line is tokens and a sentence is not one.
+The board is a set of projects over the records the labs state. A topic is a
+perspective and each view it states is a place; the views of one topic share a
+sector so they read as one viewpoint. The run text carries the structure; the
+prose (expected and observed) is a unit's own facts, because a run's line is
+tokens and a sentence is not one.
 """
 
 import argparse
 import importlib
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -23,11 +26,19 @@ KNOWN_RESOURCES = {
 VIEW = [0, 0, 640, 360]
 AT = [320, 180]
 MEMBER_PANEL = "osless-record"
+RING = 40.0  # degrees above the horizon a place stands at
+STEP = 45.0  # degrees between the views one topic states
+
+
+def rad(degrees):
+    """A bearing in the radians the board reads."""
+    return round(math.radians(degrees), 6)
 
 
 def board_id(entry):
-    """The address a unit and a record's origin share: a lab and a topic with no slash."""
-    return "{}__{}".format(entry["lab"], entry["topic"])
+    """The address a unit and a record's origin share: the topic, and the view when a topic has more than one."""
+    base = "{}__{}".format(entry["lab"], entry["topic"])
+    return base if entry["projection"] == 1 else "{}__{}".format(base, entry["projection"])
 
 
 def adapter_named(name):
@@ -36,9 +47,9 @@ def adapter_named(name):
 
 
 def run_text(entry, root="."):
-    """One topic's run: the structure as tokens, the prose kept to the place."""
+    """One view's run: the structure as tokens, the prose kept to the place."""
     ident = board_id(entry)
-    lines = ["# {}/{}".format(entry["lab"], entry["topic"]), "seed 0"]
+    lines = ["# {}".format(entry["id"]), "seed 0"]
     if entry.get("adapter"):
         artifact = entry.get("artifact")
         if not artifact:
@@ -65,7 +76,7 @@ def facts(entry):
 
 
 def unit(entry):
-    one = {"label": "{}/{}".format(entry["lab"], entry["topic"]), "at": {"record": list(AT)}}
+    one = {"label": entry["id"], "at": {"record": list(AT)}}
     held = facts(entry)
     if held:
         one["icon"] = "reader"
@@ -73,27 +84,29 @@ def unit(entry):
     return one
 
 
-def place_of(entry, azimuth, count):
-    """A project's place. More than one project means a cell each, so two labs do not share a direction."""
+def place_of(entry, azimuth, share, position, count, total):
+    """A view's place. The topic owns the sector, and each of its views takes a cell inside it."""
     ident = board_id(entry)
     place = {
         "view": list(VIEW),
-        "sector": [azimuth, 40],
+        "sector": [rad(azimuth), rad(RING)],
         "memberPanel": MEMBER_PANEL,
         "units": {ident: unit(entry)},
     }
-    if count > 1:
-        half = round(180.0 / count, 4)
+    if total > 1:
+        # One view keeps its topic's whole share; several take a fixed step, so they sit together.
+        half = share / 2 if count == 1 else min(STEP, share / count) / 2
+        centre = azimuth if count == 1 else azimuth + (2 * position - count + 1) * half
         place["cell"] = [
-            [round(azimuth - half, 4), 20],
-            [round(azimuth + half, 4), 20],
-            [round(azimuth + half, 4), 60],
-            [round(azimuth - half, 4), 60],
+            [rad(centre - half), rad(RING - 20)],
+            [rad(centre + half), rad(RING - 20)],
+            [rad(centre + half), rad(RING + 20)],
+            [rad(centre - half), rad(RING + 20)],
         ]
     return place
 
 
-def document(entry, azimuth, count):
+def document(entry, azimuth, share, position, count, total):
     ident = board_id(entry)
     return {
         "format": FORMAT,
@@ -102,7 +115,7 @@ def document(entry, azimuth, count):
             {"kind": "record", "at": "scenario/{}.txt".format(ident)},
             {"kind": "status", "at": "running" if entry["record"] else "idle"},
             {"kind": "clock", "at": {"record": "the run"}},
-            {"kind": "place", "at": place_of(entry, azimuth, count)},
+            {"kind": "place", "at": place_of(entry, azimuth, share, position, count, total)},
         ],
     }
 
@@ -129,14 +142,27 @@ def validate(board):
     return board
 
 
+def grouped(entries):
+    """The entries in topic order, each topic with the views it holds."""
+    topics = []
+    for entry in entries:
+        if not topics or topics[-1][0] != entry["topic_id"]:
+            topics.append((entry["topic_id"], []))
+        topics[-1][1].append(entry)
+    return topics
+
+
 def assemble(entries, source):
-    count = len(entries)
-    documents = [
-        document(entry, round(360.0 * index / count, 1) if count else 0.0, count)
-        for index, entry in enumerate(entries)
-    ]
+    topics = grouped(entries)
+    total = len(entries)
+    documents = []
+    for index, (_, views) in enumerate(topics):
+        share = round(360.0 / len(topics), 4)
+        azimuth = round(share * index, 4)
+        for position, entry in enumerate(views):
+            documents.append(document(entry, azimuth, share, position, len(views), total))
     board = {
-        "note": "One project per lab topic, read from the record the topic states. Generated by board/render.py.",
+        "note": "One project per record a topic states: a topic is a perspective, each block it states a view of it. Generated by board/render.py.",
         "projects": documents,
     }
     manifest = {

@@ -6,7 +6,9 @@ The board is a reading surface over artifacts. It is not a frontend to a backend
 
 ## What you see
 
-- A lab topic is a place. The mark rises with the number of records the topic holds.
+- A lab topic is a perspective on its own work. Each record block it states is
+  a view of it, and each view is a place; the views of one topic sit together in
+  one sector.
 - A record is a chain: what was expected, what was observed, and the gate that decided between them.
 - Two labs compare when they cite the same gate, whatever else they disagree about.
 - A topic with no record block still appears, with its path, so nothing quietly disappears.
@@ -24,7 +26,15 @@ expected:  jumps to 0x80000000 and prints "ok" on uart0
 observed:  jumps to 0x80000000; hangs before uart init
 ```
 
-`board/project.py` reads those blocks and writes an index, and the board draws the index. The records are kept as a volume, a directory of literal files named by coordinate, so a volume can be moved and read anywhere. `nexus` is the backend that keeps a volume and verifies it.
+`board/project.py` reads those blocks and writes an index, and the board draws
+the index. A topic may state more than one block: the emulator run, the board
+run, a second toolchain. Each block is a view of the same perspective, and gets
+its own place inside the topic's sector. Prose between two blocks ends the
+first; a key stated twice starts a new one.
+
+The records are kept as a volume, a directory of literal files named by
+coordinate, so a volume can be moved and read anywhere. `nexus` is the backend
+that keeps a volume and verifies it.
 
 ## Where things live
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Write a lab's run into its record, so the board reads the run and not a hand copy.
 
-The record block names an adapter; the adapter parses the capture and states the observed line. This rewrites
-the `commit` and `observed` lines and copies the capture the record's `artifact` names.
+The record block names an adapter; the adapter parses the capture and states the observed line. A topic may state
+more than one view, so the capture selects the block that names it and only that block is rewritten.
 """
 
 import argparse
@@ -18,12 +18,24 @@ def adapter_named(name):
     return importlib.import_module("adapters." + name)
 
 
-def rewrite(text, key, value):
-    """Set one `key: value` line, keeping the alignment the record uses."""
-    pattern = re.compile(r"^(\s*%s\s*:\s*)(.*)$" % key, re.M)
-    if not pattern.search(text):
-        raise ValueError("the record has no {} line".format(key))
-    return pattern.sub(lambda match: match.group(1) + value, text, count=1)
+def block_of(blocks, capture):
+    """The block the capture belongs to: the one whose artifact has the capture's file name."""
+    held = [block for block in blocks if Path(block["fields"].get("artifact", "")).name == Path(capture).name]
+    if len(held) != 1:
+        stated = ", ".join(block["fields"].get("artifact", "no artifact") for block in blocks)
+        raise ValueError("{} names no single record: {}".format(Path(capture).name, stated))
+    return held[0]
+
+
+def set_field(lines, block, key, value):
+    """Set one `key: value` line inside a block, keeping the alignment the record uses."""
+    pattern = re.compile(r"^(\s*%s\s*:\s*)(.*?)\s*$" % key)
+    for number in range(block["start"], block["end"]):
+        match = pattern.match(lines[number])
+        if match is not None:
+            lines[number] = match.group(1) + value
+            return
+    raise ValueError("the record has no {} line".format(key))
 
 
 def ingest(topic, capture, commit):
@@ -31,17 +43,23 @@ def ingest(topic, capture, commit):
     capture = Path(capture)
     readme = topic / "README.md"
     text = readme.read_text(encoding="utf-8")
-    fields = project.parse_record(text)
-    if not fields or not fields.get("adapter"):
-        raise ValueError("{}: the record names no adapter".format(readme))
+    blocks = project.blocks(text)
+    if not blocks:
+        raise ValueError("{}: states no record".format(readme))
+    block = block_of(blocks, capture)
+    fields = block["fields"]
+    if not fields.get("adapter") or not fields.get("artifact"):
+        raise ValueError("{}: the record names no adapter and artifact".format(readme))
     adapter = adapter_named(fields["adapter"])
     observed = adapter.summary(adapter.parse(capture.read_bytes()))
-    text = rewrite(text, "commit", commit)
-    text = rewrite(text, "observed", observed)
-    readme.write_text(text, encoding="utf-8")
-    record = topic / "record"
-    record.mkdir(exist_ok=True)
-    shutil.copyfile(capture, record / "capture.bin")
+    lines = text.splitlines()
+    set_field(lines, block, "commit", commit)
+    set_field(lines, block, "observed", observed)
+    readme.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    artifact = topic / fields["artifact"]
+    artifact.parent.mkdir(parents=True, exist_ok=True)
+    if artifact.resolve() != capture.resolve():
+        shutil.copyfile(capture, artifact)
     return observed
 
 

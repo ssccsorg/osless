@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Project the community's lab records into a board index.
 
-The index is the input to the board renderer. It reads the record block a lab
-already writes and adds nothing the lab did not state. A topic without a record
-block stays in the index with `record: false`, so nothing disappears.
+The index is the input to the board renderer. It reads the record blocks a lab
+already writes and adds nothing the lab did not state. A topic is a perspective:
+each block it states is a view of it, so a topic with two runs is two entries. A
+topic without a record block stays in the index with `record: false`, so nothing
+disappears.
 """
 
 import argparse
@@ -17,27 +19,43 @@ RECORD_LINE = re.compile(r"^\s*(%s)\s*:\s*(.*?)\s*$" % "|".join(RECORD_KEYS))
 FORMAT = "board-index/1"
 
 
-def parse_record(text):
-    """Return the record fields a README states, or None when it states no record.
+def blocks(text):
+    """The record blocks a README states, each with the lines it spans.
 
-    A record needs an expected and an observed value. Keys are read on a line of
-    their own, so prose that names one does not count.
+    A block runs from its first key to the next key the block already holds, so
+    two runs in one file stay two blocks. Prose after a key ends the block.
     """
+    lines = text.splitlines()
+    found = []
     fields = {}
-    for line in text.splitlines():
+    start = None
+    for number, line in enumerate(lines):
         match = RECORD_LINE.match(line)
-        if match is None:
+        if match is not None:
+            key, value = match.group(1), match.group(2)
+            if start is None:
+                start = number
+            elif key in fields:
+                found.append({"fields": fields, "start": start, "end": number})
+                fields, start = {}, number
+            if value:
+                fields[key] = value
             continue
-        key, value = match.group(1), match.group(2)
-        if value and key not in fields:
-            fields[key] = value
-    if "expected" in fields and "observed" in fields:
-        return fields
-    return None
+        if fields and line.strip():
+            found.append({"fields": fields, "start": start, "end": number})
+            fields, start = {}, None
+    if fields:
+        found.append({"fields": fields, "start": start, "end": len(lines)})
+    return [block for block in found if "expected" in block["fields"] and "observed" in block["fields"]]
+
+
+def records(text):
+    """The record fields of each block, in the order the README states them."""
+    return [block["fields"] for block in blocks(text)]
 
 
 def scan(root):
-    """One entry per topic under labs/<lab>/<topic>, sorted by id."""
+    """One entry per view under labs/<lab>/<topic>, sorted by topic and view number."""
     projects = []
     labs = Path(root) / "labs"
     if not labs.is_dir():
@@ -45,17 +63,22 @@ def scan(root):
     for readme in sorted(labs.glob("*/*/README.md")):
         lab = readme.parent.parent.name
         topic = readme.parent.name
-        fields = parse_record(readme.read_text(encoding="utf-8", errors="replace"))
-        entry = {
-            "id": "{}/{}".format(lab, topic),
-            "lab": lab,
-            "topic": topic,
-            "record": fields is not None,
-        }
-        if fields is not None:
-            entry.update(fields)
-        projects.append(entry)
-    projects.sort(key=lambda item: item["id"])
+        topic_id = "{}/{}".format(lab, topic)
+        held = records(readme.read_text(encoding="utf-8", errors="replace")) or [None]
+        for number, fields in enumerate(held, start=1):
+            entry = {
+                "id": topic_id if number == 1 else "{}#{}".format(topic_id, number),
+                "topic_id": topic_id,
+                "lab": lab,
+                "topic": topic,
+                "projection": number,
+                "projections": len(held),
+                "record": fields is not None,
+            }
+            if fields is not None:
+                entry.update(fields)
+            projects.append(entry)
+    projects.sort(key=lambda item: (item["topic_id"], item["projection"]))
     return projects
 
 

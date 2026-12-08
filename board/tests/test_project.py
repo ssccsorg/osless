@@ -12,30 +12,83 @@ sys.path.insert(0, str(BOARD))
 import project  # noqa: E402
 
 
-class ParseRecord(unittest.TestCase):
+class Blocks(unittest.TestCase):
     def test_reads_the_block(self):
-        fields = project.parse_record(
+        fields = project.records(
             "# One\n\n"
             "target:    qemu-riscv64-virt\n"
             'expected:  prints "ok" on uart0\n'
             "observed:  hangs before uart init\n"
-        )
+        )[0]
         self.assertEqual(fields["target"], "qemu-riscv64-virt")
         self.assertEqual(fields["observed"], "hangs before uart init")
 
     def test_needs_observed(self):
-        self.assertIsNone(project.parse_record("expected: only this\n"))
+        self.assertEqual(project.records("expected: only this\n"), [])
 
     def test_ignores_prose(self):
-        self.assertIsNone(project.parse_record("The expected value is unknown.\n"))
+        self.assertEqual(project.records("The expected value is unknown.\n"), [])
+
+    def test_two_runs_are_two_blocks(self):
+        held = project.records(
+            "target:    one\n"
+            "expected:  e1\n"
+            "observed:  o1\n"
+            "\n"
+            "A second run:\n"
+            "\n"
+            "target:    two\n"
+            "expected:  e2\n"
+            "observed:  o2\n"
+        )
+        self.assertEqual([fields["observed"] for fields in held], ["o1", "o2"])
+
+    def test_a_later_block_does_not_fill_a_missing_key(self):
+        held = project.records(
+            "target:    one\n"
+            "expected:  e1\n"
+            "observed:  o1\n"
+            "\n"
+            "A second run:\n"
+            "\n"
+            "target:    two\n"
+            "expected:  e2\n"
+            "observed:  o2\n"
+            "adapter:   witness\n"
+        )
+        self.assertEqual(len(held), 2)
+        self.assertNotIn("adapter", held[0])
+
+    def test_a_block_keeps_the_lines_it_spans(self):
+        text = "# One\n\ntarget:    t\nexpected:  e\nobserved:  o\n"
+        block = project.blocks(text)[0]
+        self.assertEqual(block["start"], 2)
+        self.assertEqual(block["end"], 5)
 
 
 class Scan(unittest.TestCase):
+    def setUp(self):
+        self.entries = project.scan(FIXTURES)
+
     def test_record_flag(self):
-        by_id = {item["id"]: item for item in project.scan(FIXTURES)}
-        self.assertEqual(sorted(by_id), ["alpha/one", "alpha/two"])
+        by_id = {item["id"]: item for item in self.entries}
+        self.assertEqual(
+            sorted(by_id),
+            ["alpha/one", "alpha/two", "beta/pair", "beta/pair#2"],
+        )
         self.assertTrue(by_id["alpha/one"]["record"])
         self.assertFalse(by_id["alpha/two"]["record"])
+
+    def test_a_topic_is_one_perspective_with_its_views(self):
+        views = [item for item in self.entries if item["topic_id"] == "beta/pair"]
+        self.assertEqual([item["projection"] for item in views], [1, 2])
+        self.assertEqual({item["projections"] for item in views}, {2})
+        self.assertEqual([item["target"] for item in views], ["qemu-riscv64-virt", "LFE5U-25F-6BG256C"])
+
+    def test_a_topic_without_a_record_is_one_view(self):
+        two = next(item for item in self.entries if item["id"] == "alpha/two")
+        self.assertEqual(two["projection"], 1)
+        self.assertEqual(two["projections"], 1)
 
     def test_deterministic(self):
         self.assertEqual(project.build(FIXTURES, "c"), project.build(FIXTURES, "c"))
