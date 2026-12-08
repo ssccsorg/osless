@@ -59,8 +59,10 @@ A view is a campaign read over its own run. The run is the scenario the block
 produces, its end is the gate it reached, and its two objectives are that the
 run wrote a record and that it reached the gate. The board reads those from the
 records the run wrote, so a view it cannot check is not shown as met. The
-`view` line names the campaign; a block that states none is titled by its
-target.
+`view` line names the campaign, and a block that states none is titled by its
+target. The campaign's id is that name in lower case with other characters read
+as dashes, so a mission keeps its address when views are added. Two views that
+read as one id, and a name that reads as none, are refused.
 
 A record that the board should read from an artifact names the adapter and the
 artifact beside the two lines. The adapter is a module under `board/adapters/`,

@@ -63,7 +63,7 @@ class Board(unittest.TestCase):
 
     def test_each_view_is_a_campaign_read_over_its_own_run(self):
         missions = held(self.board, "beta__pair", "campaigns")
-        self.assertEqual([mission["id"] for mission in missions], ["view-1", "view-2"])
+        self.assertEqual([mission["id"] for mission in missions], ["emulator", "silicon"])
         self.assertEqual(
             [mission["record"] for mission in missions],
             ["scenario/beta__pair.txt", "scenario/beta__pair__2.txt"],
@@ -73,9 +73,60 @@ class Board(unittest.TestCase):
             ["emulator", "silicon"],
         )
 
+    def test_a_campaign_is_named_by_its_view_and_falls_back_to_its_place(self):
+        self.assertEqual(
+            [mission["id"] for mission in held(self.board, "epsilon__answered", "campaigns")],
+            ["bench", "question"],
+        )
+        one = next(entry for entry in self.entries if entry["id"] == "alpha/one")
+        self.assertIsNone(one.get("view"))
+        self.assertEqual([mission["id"] for mission in held(self.board, "alpha__one", "campaigns")], ["view-1"])
+
+    def test_two_view_names_that_read_as_one_id_are_refused(self):
+        views = [
+            {
+                "id": "a/b#1",
+                "lab": "a",
+                "topic": "b",
+                "projection": 1,
+                "view": "A B",
+                "record": True,
+                "expected": "e",
+                "observed": "o",
+            },
+            {
+                "id": "a/b#2",
+                "lab": "a",
+                "topic": "b",
+                "projection": 2,
+                "view": "a-b",
+                "record": True,
+                "expected": "e",
+                "observed": "o",
+            },
+        ]
+        with self.assertRaises(ValueError):
+            render.campaigns(views)
+
+    def test_a_view_name_that_reads_as_no_id_is_refused(self):
+        views = [
+            {
+                "id": "a/b",
+                "lab": "a",
+                "topic": "b",
+                "projection": 1,
+                "view": "***",
+                "record": True,
+                "expected": "e",
+                "observed": "o",
+            }
+        ]
+        with self.assertRaises(ValueError):
+            render.campaigns(views)
+
     def test_a_claim_is_an_open_campaign(self):
         missions = held(self.board, "delta__ask", "campaigns")
-        self.assertEqual([mission["id"] for mission in missions], ["view-1"])
+        self.assertEqual([mission["id"] for mission in missions], ["question"])
         self.assertEqual([objective["id"] for objective in missions[0]["objectives"]], ["answer"])
         ask = next(entry for entry in self.entries if entry["id"] == "delta/ask")
         self.assertEqual(

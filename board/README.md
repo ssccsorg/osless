@@ -74,7 +74,7 @@ serves that build. It needs git, node 20 or newer, npm, python3, and make.
 A few rules hold the board together.
 
 - A gate verdict cites the gate commit, the lab commit, and the volume address. Two labs compare because they cite the same gate.
-- A view is a campaign over its own run. Its start, its end, and its objectives are predicates over the records that run wrote, so the board states no objective a record cannot prove.
+- A view is a campaign over its own run. Its start, its end, and its objectives are predicates over the records that run wrote, so the board states no objective a record cannot prove. The campaign's id is its view name, so an address does not move when another view is added.
 - An answer resolves inside the topic that states the question, and one run answers one question.
 - A volume is portable: coordinate-named files, a `blob` key, and a `format` key. Moving it transplants the board.
 - A lab with a volume is drawn as a chain, a lab with only a record block as a minimal chain, and a lab with neither stays as a place with no record, its path printed by the build.

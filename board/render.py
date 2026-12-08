@@ -155,15 +155,19 @@ def answers_in(views):
     return held
 
 
+def slug(name):
+    """The name the frame reads as a campaign id: lower case, single dashes, no edges."""
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
 def campaigns(views):
     """One mission per view, read over that view's run.
 
-    The first two objectives are what any record can prove: the run left a fact, and the run reached the
-    gate. The third exists only when the view states an outcome, and it stays open while the run has not
-    concluded a pass. A claim is read over the run that answers it, and stays open until one does.
+    A campaign is named by its view, so the address of a mission does not move when a view is added.
     """
     answered = answers_in(views)
     held = []
+    used = {}
     for number, entry in enumerate(views, start=1):
         if entry.get("claim"):
             objectives = [
@@ -189,9 +193,16 @@ def campaigns(views):
             run = board_id(entry)
         else:
             continue
+        name = entry.get("view")
+        ident = slug(name) if name else "view-{}".format(number)
+        if not ident:
+            raise ValueError("{}: names no campaign".format(entry["id"]))
+        if ident in used:
+            raise ValueError("{}: names the campaign {}, which {} names".format(entry["id"], ident, used[ident]))
+        used[ident] = entry["id"]
         held.append({
-            "id": "view-{}".format(number),
-            "title": entry.get("view") or entry.get("target") or "{} view {}".format(entry["id"], number),
+            "id": ident,
+            "title": name or entry.get("target") or "{} view {}".format(entry["id"], number),
             "record": "scenario/{}.txt".format(run),
             "start": {"time": 0},
             "end": {"intent": "verify"},
