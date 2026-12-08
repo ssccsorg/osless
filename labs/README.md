@@ -29,6 +29,11 @@ observed:  jumps to 0x80000000; hangs before uart init
 Keep the failure in the record. A wrong answer with the exact point of failure
 saves the next reader more time than a clean result.
 
+A topic is a perspective, and each block is a view of it: one run on an
+emulator, one on a board, one with a second toolchain. Write one block per view
+the board should place. Prose between two blocks ends the first, and a key
+stated twice starts a new one, so a topic with three runs has three blocks.
+
 A record that the board should read from an artifact names the adapter and the
 artifact beside the two lines. The adapter is a module under `board/adapters/`,
 and the artifact is a path inside the topic.
@@ -37,6 +42,9 @@ and the artifact is a path inside the topic.
 adapter:   witness
 artifact:  record/capture.bin
 ```
+
+`board/ingest.py` writes a fresh run into the block whose `artifact` has the
+capture's file name, so a topic with two views ingests each into its own block.
 
 ## Builds
 
