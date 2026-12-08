@@ -43,10 +43,10 @@ Produced by one run of the gate on this tree.
 
 target:    verilator w_top (ECP5 RTL), host
 toolchain: Verilator 5.048, cc, make
-commit:    9d0563d
+commit:    7496efd8d5271104da27d80aea6f98634942a858
 command:   make -C labs/metasmile/execution-witness test
 expected:  the bench, the verifier and the RTL agree on the capture, and the gate accepts within 10%
-observed:  PASS cycles=4550265; 1100 events, 1024 records; order 0, balance 0, deadline 0, open 0000; phases 16/16; ACCEPT ok
+observed:  PASS cycles=4710; 1100 events, 1024 records; order 0, balance 0, deadline 0, open 0000; phases 16/16; ACCEPT ok
 adapter:   witness
 artifact:  record/capture.bin
 
