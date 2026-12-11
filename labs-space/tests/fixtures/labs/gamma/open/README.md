@@ -1,6 +1,6 @@
 # Open
 
-A fixture whose run states a failure, so the board has a campaign that is not done.
+A fixture whose run states a failure, so the lab space has a campaign that is not done.
 
 view:      bench
 target:    nrf52840-dk

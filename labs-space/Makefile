@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: lint test board view
+.PHONY: lint test space view
 
 lint:
 	$(PYTHON) -m py_compile project.py render.py ingest.py adapters/witness.py
@@ -9,7 +9,7 @@ lint:
 test:
 	$(PYTHON) -m unittest discover -s tests -v
 
-board:
+space:
 	$(PYTHON) render.py --root .. --out app
 
 view:

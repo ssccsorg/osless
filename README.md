@@ -11,6 +11,7 @@ The page is the summary for a visitor. This file is the working model.
 labs/<lab>/<topic>/    one person or group, one directory per topic
 libs/<capability>/     a shelf, shared implementations
 toolbox/               one image with the tools installed
+labs-space/            the projection of lab records, served at space.osless.net
 ```
 
 `labs/<lab>/` is yours. Each topic under it is a directory you create and answer
@@ -91,7 +92,8 @@ One required check, no approval. `check` reads the diff: the site rules under
 www/                                the site, one HTML file
 labs/metasmile/execution-witness/   external observer for timing and control flow
 labs/README.md                      record format and target contract
-libs/                               shared material, no entries yet
+libs/                               shared material, copied and cited
+labs-space/                         the projection of lab records, and its tests
 CODE_OF_CONDUCT.md                  what a contribution is judged by
 CONTRIBUTING.md                     the gate and the paths
 LICENSING.md                        the three licenses and their paths
@@ -105,7 +107,7 @@ the page can execute. `python3 -m http.server 4321 --directory www` serves it.
 
 ## Supporting infrastructure
 
-`www/` and `board/` serve the record. They are auxiliary infrastructure and not the
+`www/` and `labs-space/` serve the record. They are auxiliary infrastructure and not the
 project's work, so they are not counted in any measure of the project's code volume.
 
 ## Publishing

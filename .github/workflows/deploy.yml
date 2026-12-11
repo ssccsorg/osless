@@ -26,7 +26,7 @@ jobs:
         run: |
           set -eu
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            site=1; board=1; app=1
+            site=1; space=1; app=1
             labs=$(find labs -mindepth 2 -maxdepth 3 -name Makefile -exec dirname {} \; | sort -u | tr '\n' ' ')
           else
             if [ "${{ github.event_name }}" = "pull_request" ]; then
@@ -39,12 +39,12 @@ jobs:
             fi
             changed=$(git diff --name-only "$base"...HEAD)
             if printf '%s\n' "$changed" | grep -q '^www/'; then site=1; else site=0; fi
-            if printf '%s\n' "$changed" | grep -qE '^(board|labs)/'; then board=1; else board=0; fi
-            if printf '%s\n' "$changed" | grep -q '^board/app/'; then app=1; else app=0; fi
+            if printf '%s\n' "$changed" | grep -qE '^(labs-space|labs)/'; then space=1; else space=0; fi
+            if printf '%s\n' "$changed" | grep -q '^labs-space/app/'; then app=1; else app=0; fi
             labs=$(printf '%s\n' "$changed" | grep '^labs/' | cut -d/ -f1-3 | sort -u \
                    | while read -r d; do if [ -f "$d/Makefile" ]; then printf '%s ' "$d"; fi; done || true)
           fi
-          printf 'site=%s\nlabs=%s\nboard=%s\napp=%s\n' "$site" "$labs" "$board" "$app" >> "$GITHUB_OUTPUT"
+          printf 'site=%s\nlabs=%s\nspace=%s\napp=%s\n' "$site" "$labs" "$space" "$app" >> "$GITHUB_OUTPUT"
 
       - name: Static site
         if: steps.sel.outputs.site == '1'
@@ -81,20 +81,20 @@ jobs:
             echo "::endgroup::"
           done
 
-      - name: Board
-        if: steps.sel.outputs.board == '1'
-        run: make -C board lint test
+      - name: Lab space
+        if: steps.sel.outputs.space == '1'
+        run: make -C labs-space lint test
 
       - uses: actions/setup-node@v4
         if: steps.sel.outputs.app == '1'
         with:
           node-version: '22'
 
-      - name: Board app
+      - name: Lab space app
         if: steps.sel.outputs.app == '1'
         run: |
-          make -C board board
-          cd board/app
+          make -C labs-space space
+          cd labs-space/app
           node tools/frame.mjs
           npm install
           npm run build

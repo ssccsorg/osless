@@ -32,7 +32,7 @@ Keep the failure in the record. A wrong answer with the exact point of failure
 saves the next reader more time than a clean result.
 
 A run is a block that states an expectation and what was observed. A block that
-states the expectation alone is a claim: a question with no run yet. The board
+states the expectation alone is a claim: a question with no run yet. The lab space
 draws a claim as a campaign that has not answered, so a lab's open questions
 stand beside its runs instead of waiting in a document.
 
@@ -42,30 +42,30 @@ then read over that run, so it closes, and an unanswered question keeps its own
 run, which states the expectation and nothing observed. A claim states no
 adapter, artifact, verdict, or answers: it is a question, not a run.
 
-A block states its outcome with `verdict: pass` or `verdict: fail`. The board
+A block states its outcome with `verdict: pass` or `verdict: fail`. The lab space
 reads it to decide whether the run passed, and a block with an adapter states no
 verdict because the capture already concludes one. A block that states no
-verdict declares no pass objective, so the board claims only that the run wrote
+verdict declares no pass objective, so the lab space claims only that the run wrote
 a record and reached the gate.
 
 A topic is a perspective, and each block is a view of it: one run on an
 emulator, one on a board, one with a second toolchain. Write one block per view
-the board should place. Any line that is not one of these keys ends a block, a
+the lab space should place. Any line that is not one of these keys ends a block, a
 blank line included, and a key stated twice starts a new one. A block that
 states `observed` without `expected` is a fault and stops the build, so a record
 split by a blank line is named rather than guessed.
 
 A view is a campaign read over its own run. The run is the scenario the block
 produces, its end is the gate it reached, and its two objectives are that the
-run wrote a record and that it reached the gate. The board reads those from the
+run wrote a record and that it reached the gate. The lab space reads those from the
 records the run wrote, so a view it cannot check is not shown as met. The
 `view` line names the campaign, and a block that states none is titled by its
 target. The campaign's id is that name in lower case with other characters read
 as dashes, so a mission keeps its address when views are added. Two views that
 read as one id, and a name that reads as none, are refused.
 
-A record that the board should read from an artifact names the adapter and the
-artifact beside the two lines. The adapter is a module under `board/adapters/`,
+A record that the lab space should read from an artifact names the adapter and the
+artifact beside the two lines. The adapter is a module under `labs-space/adapters/`,
 and the artifact is a path inside the topic.
 
 ```
@@ -73,7 +73,7 @@ adapter:   witness
 artifact:  record/capture.bin
 ```
 
-`board/ingest.py` writes a fresh run into the block whose `artifact` has the
+`labs-space/ingest.py` writes a fresh run into the block whose `artifact` has the
 capture's file name, so a topic with two views ingests each into its own block.
 
 ## Builds
