@@ -81,6 +81,39 @@ units each role needs; `libs/compose` checks the shelf against it and lists what
 dimensions are the capability, the part, and the transport the part flashes over, so one unit
 serves every part that shares the capability and a new part adds a row rather than a copy.
 
+The map below is the example manifest. Each row a unit owns is a service in a Compose file, and the
+image a unit runs in is the one at the bottom.
+
+```mermaid
+flowchart TD
+    manifest[scenario manifest] --> writer[writer: stm32f767]
+    manifest --> readerA[reader-a: esp32-c6]
+    manifest --> readerB[reader-b: esp32-s3]
+    manifest --> witness[witness: ice40up5k]
+
+    writer --> swd[flash/swd]
+    readerA --> espflash[flash/espflash]
+    readerB --> espflash
+    readerB --> xtensa[toolchain/esp32-s3]
+    witness --> ice40[flash/ice40up5k]
+
+    writer --> shared[shared: identity/device, power, console]
+    readerA --> shared
+    readerB --> shared
+    witness --> shared
+
+    subgraph image [toolbox image]
+        tools[espflash, probe-rs, Xtensa GCC]
+        host[python3, mtools, uhubctl, qemu, openocd]
+    end
+
+    swd --> tools
+    espflash --> tools
+    xtensa --> tools
+    ice40 --> tools
+    shared --> host
+```
+
 A cold-start console read is `power` plus `console`. A UF2 image is `flash` plus whatever copies it
 onto the drive. An Xtensa build is `toolchain/esp32-s3` plus the image that installed the compiler.
 
