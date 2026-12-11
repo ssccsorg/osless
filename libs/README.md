@@ -70,3 +70,13 @@ flashers, is in the image.
 The two are pinned differently. A shelf entry has no version, and the commit is the lockfile. The
 image has a digest, and the digest is the lockfile. A fix in a copy stays in the copy; a fix in the
 image reaches every lab at once.
+
+## Composition
+
+A unit is picked by what the experiment needs, not by what the tree holds. Each unit states what it
+needs, what it takes and gives, and what it leaves out, so two units join without a shared build.
+
+A cold-start console read is `power` plus `console`. A UF2 image is `flash` plus whatever copies it
+onto the drive. An Xtensa build is `toolchain/esp32-s3` plus the image that installed the compiler.
+
+Copy the units a scenario uses, not the shelf.
