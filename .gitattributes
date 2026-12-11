@@ -1,8 +1,9 @@
-# Source aggregation counts labs/ and libs/. Every other path is support: the
-# site and the lab space serve the record, toolbox/ carries the environment, and
-# .github/ and the root script run the checks.
+# Source aggregation counts labs/ only. Every other path is support: libs/ is the
+# shelf a lab copies from, www/ and labs-space/ serve the record, toolbox/
+# carries the environment, and .github/ and the root script run the checks.
 www/** linguist-documentation
 labs-space/** linguist-documentation
+libs/** linguist-documentation
 toolbox/** linguist-documentation
 .github/** linguist-documentation
 run.sh linguist-documentation
