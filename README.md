@@ -107,9 +107,10 @@ the page can execute. `python3 -m http.server 4321 --directory www` serves it.
 
 ## Supporting infrastructure
 
-The project's source is `labs/` and `libs/`. Everything else is support: `www/` and `labs-space/`
-serve the record, `toolbox/` carries the environment, and `.github/` and the root script run the
-checks. None of it is counted in any measure of the project's code volume.
+The project's source is `labs/`. Everything else is support: `libs/` is the shelf a lab copies
+from, `www/` and `labs-space/` serve the record, `toolbox/` carries the environment, and `.github/`
+and the root script run the checks. None of it is counted in any measure of the project's code
+volume.
 
 ## Publishing
 
