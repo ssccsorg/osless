@@ -47,7 +47,8 @@ The page is the summary; `README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, a
 - Do not number list heads.
 - Do not rank text with color, italics, or a second type scale.
 - Do not state a technical absolute the page cannot verify. State the method or the observation.
-- `https://space.osless.net/` is the skene board over the lab directories. The header links to it as Lab Space.
+- `https://space.osless.net/` is the skene projection over the lab directories. The header links to it as Lab Space.
+- Use "lab space" for the projection. "Board" names physical hardware.
 
 ## Work
 
@@ -57,8 +58,8 @@ The page is the summary; `README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, a
 - Keep comments short, for non-obvious intent only.
 - Do not use text characters to draw diagrams.
 - Do not block on a sleep loop to watch a job. Ask for its status once and move on.
-- When searching, exclude paths ignored by `.gitignore`. `board/app/node_modules/` is vendored and large.
-- `board/app/skene` is a vendored dependency. Do not edit it; change the deployment instead.
+- When searching, exclude paths ignored by `.gitignore`. `labs-space/app/node_modules/` is vendored and large.
+- `labs-space/app/skene` is a vendored dependency. Do not edit it; change the deployment instead.
 - For a tracked symlink (`git ls-files -s` mode 120000), edit and stage the target file.
 
 ## Git

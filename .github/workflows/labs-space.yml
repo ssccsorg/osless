@@ -1,12 +1,12 @@
-name: Deploy the board to Cloudflare Pages
+name: Deploy the lab space to Cloudflare Pages
 
 on:
   push:
     branches: ["main"]
     paths:
-      - "board/**"
+      - "labs-space/**"
       - "labs/**"
-      - ".github/workflows/board.yml"
+      - ".github/workflows/labs-space.yml"
   workflow_dispatch:
 
 permissions:
@@ -39,10 +39,10 @@ jobs:
             echo "::warning::CF_PAGES_DEPLOY or CF_ACCOUNT_ID is not set; deployment skipped."
           fi
 
-      - name: Build the board
+      - name: Build the lab space
         run: |
-          make -C board board
-          cd board/app
+          make -C labs-space space
+          cd labs-space/app
           node tools/frame.mjs
           npm install
           npm run build
@@ -69,4 +69,4 @@ jobs:
         if: steps.credentials.outputs.ready == 'true'
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-        run: npx --yes wrangler@4.171.0 pages deploy board/app/dist --project-name=osless-space
+        run: npx --yes wrangler@4.171.0 pages deploy labs-space/app/dist --project-name=osless-space

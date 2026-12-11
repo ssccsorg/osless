@@ -23,13 +23,13 @@ labs/metasmile/execution-witness/firmware/esp32/dependencies.lock
 __pycache__/
 *.pyc
 
-# board build
-board/out/
+# lab space build
+labs-space/out/
 
-# board app
-board/app/skene/
-board/app/node_modules/
-board/app/dist/
-board/app/projects.json
-board/app/scenario/
-board/app/manifest.json
+# lab space app
+labs-space/app/skene/
+labs-space/app/node_modules/
+labs-space/app/dist/
+labs-space/app/projects.json
+labs-space/app/scenario/
+labs-space/app/manifest.json

@@ -1,14 +1,14 @@
-# The community board
+# The lab space
 
-A visual map of the community's work: the experiments in `labs/`, and the writing and documents around them, on one surface. Each lab topic is a place on the board, and its record is a chain you can follow, compare, and check.
+A visual map of the community's work: the experiments in `labs/`, and the writing and documents around them, on one surface. Each lab topic is a place in the lab space, and its record is a chain you can follow, compare, and check.
 
-The board is a reading surface over artifacts. It is not a frontend to a backend application: the records and documents already exist as files, and the board draws them. The one backend it uses is `nexus`, which stores a record by coordinate and lets a reader check it by recomputation instead of trusting the writer.
+The lab space is a reading surface over artifacts. It is not a frontend to a backend application: the records and documents already exist as files, and the lab space draws them. The one backend it uses is `nexus`, which stores a record by coordinate and lets a reader check it by recomputation instead of trusting the writer.
 
 ## What you see
 
 - A lab topic is a project. Each record block it states is a view of it, and
   the views stand as members of one place.
-- Each view is a campaign read over its own run: the board marks the run ended
+- Each view is a campaign read over its own run: the lab space marks the run ended
   when its gate was reached, and counts the objectives that run met. The
   campaign's name is the block's `view` line, or its target when it states none.
 - A view that states its outcome carries a third objective, that the run passed
@@ -19,7 +19,7 @@ The board is a reading surface over artifacts. It is not a frontend to a backend
 - A topic with no record block still appears, with its path, so nothing quietly disappears.
 - A claim, which is an expectation with no run yet, is a campaign with one
   objective that stays open until a run names it with `answers:`. The answering
-  run then carries the question's campaign, so the board shows it closed.
+  run then carries the question's campaign, so the lab space shows it closed.
 
 ## What a topic states
 
@@ -34,7 +34,7 @@ expected:  jumps to 0x80000000 and prints "ok" on uart0
 observed:  jumps to 0x80000000; hangs before uart init
 ```
 
-`board/project.py` reads those blocks and writes an index, and the board draws
+`labs-space/project.py` reads those blocks and writes an index, and the lab space draws
 the index. A topic may state more than one block: the emulator run, the board
 run, a second toolchain. Each block is a view of the same perspective, drawn as
 a member of the place and as a campaign read over its own run. Prose between two
@@ -49,7 +49,7 @@ that keeps a volume and verifies it.
 ```
 labs/<lab>/<topic>/   one person or group, one directory per topic
 libs/<function>/      a shelf a lab copies from and cites
-board/                the projection, this standard, and the tests
+labs-space/           the projection, this standard, and the tests
 www/                  the site, one file
 ```
 
@@ -65,20 +65,20 @@ From the repository root:
 ./run.sh
 ```
 
-It fetches the frame, installs the app's packages, renders the board from `labs/`, and serves it at
-`http://localhost:5296/`. `./run.sh build` writes the build to `board/app/dist`, and `./run.sh preview`
+It fetches the frame, installs the app's packages, renders the lab space from `labs/`, and serves it at
+`http://localhost:5296/`. `./run.sh build` writes the build to `labs-space/app/dist`, and `./run.sh preview`
 serves that build. It needs git, node 20 or newer, npm, python3, and make.
 
 ## The standard
 
-A few rules hold the board together.
+A few rules hold the lab space together.
 
 - A gate verdict cites the gate commit, the lab commit, and the volume address. Two labs compare because they cite the same gate.
-- A view is a campaign over its own run. Its start, its end, and its objectives are predicates over the records that run wrote, so the board states no objective a record cannot prove. The campaign's id is its view name, so an address does not move when another view is added.
+- A view is a campaign over its own run. Its start, its end, and its objectives are predicates over the records that run wrote, so the lab space states no objective a record cannot prove. The campaign's id is its view name, so an address does not move when another view is added.
 - An answer resolves inside the topic that states the question, and one run answers one question.
-- A volume is portable: coordinate-named files, a `blob` key, and a `format` key. Moving it transplants the board.
+- A volume is portable: coordinate-named files, a `blob` key, and a `format` key. Moving it transplants the lab space.
 - A lab with a volume is drawn as a chain, a lab with only a record block as a minimal chain, and a lab with neither stays as a place with no record, its path printed by the build.
-- The picture is static. A build names the source commit and the volume manifest it was built from, so the site cannot show a board of a tree nobody reviewed.
+- The picture is static. A build names the source commit and the volume manifest it was built from, so the site cannot show a projection of a tree nobody reviewed.
 
 ## Licence
 

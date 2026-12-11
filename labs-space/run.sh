@@ -1,8 +1,8 @@
 #!/bin/sh
-# Bring the community board up on this machine.
+# Bring the lab space up on this machine.
 #
 # It checks the tools, fetches the frame at its pinned commit, installs the app's packages, renders the
-# board from labs/, and serves it. Requires git, node 20 or newer, npm, python3, and make.
+# lab space from labs/, and serves it. Requires git, node 20 or newer, npm, python3, and make.
 set -eu
 cd "$(dirname "$0")"
 
@@ -28,8 +28,8 @@ if [ ! -d app/node_modules ]; then
   ( cd app && npm install )
 fi
 
-say "the board"
-make board
+say "the lab space"
+make space
 
 mode="${1:-dev}"
 case "$mode" in
@@ -39,7 +39,7 @@ case "$mode" in
     ;;
   build)
     ( cd app && npm run build )
-    say "built into board/app/dist"
+    say "built into labs-space/app/dist"
     ;;
   preview)
     ( cd app && npm run build )

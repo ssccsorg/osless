@@ -1,5 +1,5 @@
 # The site is prose, so keep it out of the language statistics.
 www/** linguist-documentation
 
-# The board is support infrastructure, so keep it out of the language statistics too.
-board/** linguist-documentation
+# The lab space is support infrastructure, so keep it out of the language statistics too.
+labs-space/** linguist-documentation

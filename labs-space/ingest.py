@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write a lab's run into its record, so the board reads the run and not a hand copy.
+"""Write a lab's run into its record, so the lab space reads the run and not a hand copy.
 
 The record block names an adapter; the adapter parses the capture and states the observed line. A topic may state
 more than one view, so the capture selects the block that names it and only that block is rewritten.

@@ -1,4 +1,4 @@
-name: Ingest a lab run into the board
+name: Ingest a lab run into the lab space
 
 # A manual trigger runs a lab's gate, writes the run into its record, and applies it through a pull
 # request. It needs INGEST_TOKEN: a pull request opened with GITHUB_TOKEN does not trigger the check,
@@ -45,7 +45,7 @@ jobs:
         run: make -C "${{ inputs.topic }}" test
 
       - name: Ingest the run
-        run: python3 board/ingest.py --topic "${{ inputs.topic }}" --capture "${{ inputs.topic }}/build/capture.bin" --commit "${{ github.sha }}"
+        run: python3 labs-space/ingest.py --topic "${{ inputs.topic }}" --capture "${{ inputs.topic }}/build/capture.bin" --commit "${{ github.sha }}"
 
       - name: Open a pull request
         env:

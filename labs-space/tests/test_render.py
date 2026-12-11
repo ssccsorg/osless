@@ -1,4 +1,4 @@
-"""Tests for the board renderer."""
+"""Tests for the lab space renderer."""
 
 import json
 import math
@@ -430,7 +430,7 @@ class Board(unittest.TestCase):
             ],
         )
 
-    def test_real_board_validates(self):
+    def test_real_record_validates(self):
         entries = project.scan(REPO)
         board, manifest = render.assemble(entries, "test")
         runs = {"scenario/{}.txt".format(run) for run in manifest["runs"]}

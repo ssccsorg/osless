@@ -1,4 +1,4 @@
-"""Tests for the board projection index."""
+"""Tests for the lab space projection index."""
 
 import sys
 import tempfile
