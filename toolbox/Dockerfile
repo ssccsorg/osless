@@ -32,9 +32,25 @@ RUN apt-get update \
         uhubctl \
     && rm -rf /var/lib/apt/lists/*
 
+# The CAD tools a die is built with: synthesis, place and route, and the bitstream packer. They
+# compute, and a compute step lives in the image; the probe that loads the result is on the host.
+ARG OSS_CAD_RELEASE=2026-12-10
+ARG OSS_CAD_TAG=20261210
+RUN set -eux; \
+    case "${TARGETARCH:-amd64}" in \
+        amd64) cad_arch=x64 ;; \
+        arm64) cad_arch=arm64 ;; \
+        *) echo "no oss-cad-suite build for ${TARGETARCH}" >&2; exit 1 ;; \
+    esac; \
+    curl --proto '=https' --tlsv1.2 -fsSL -o /tmp/oss-cad-suite.tgz \
+        "https://github.com/YosysHQ/oss-cad-suite-build/releases/download/${OSS_CAD_RELEASE}/oss-cad-suite-linux-${cad_arch}-${OSS_CAD_TAG}.tgz"; \
+    tar -xzf /tmp/oss-cad-suite.tgz -C /opt; \
+    rm -f /tmp/oss-cad-suite.tgz; \
+    /opt/oss-cad-suite/bin/yosys -V
+
 ENV RUSTUP_HOME=/usr/local/rustup \
     CARGO_HOME=/usr/local/cargo \
-    PATH=/usr/local/cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    PATH=/usr/local/cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/oss-cad-suite/bin
 
 # The bare-metal targets, rust-src for a no-std build without a precompiled core, and the LLVM
 # tools that size the result.

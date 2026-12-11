@@ -23,7 +23,8 @@ The directory is mounted at `/work`, and the container starts there.
 
 ## What runs where
 
-- Builds, emulators, and host harnesses run in the container on any host.
+- Builds, emulators, and host harnesses run in the container on any host. A bitstream is a build,
+  so it is made here; loading it onto a part needs the USB bus and belongs to the step after.
 - A physical board needs the USB bus. `run.sh` passes `/dev/bus/usb` on a Linux host. Docker on
   macOS does not expose a serial device, so there the flasher runs on the host and the container
   covers builds and emulation.
@@ -53,6 +54,8 @@ unit says so rather than implying a digest it does not have.
 - The Xtensa toolchain from `espup`, with `/root/export-esp.sh` present for
   `libs/toolchain/esp32-s3`.
 - `espflash`, `probe-rs`, `openocd`.
+- OSS CAD Suite: `yosys`, `nextpnr-ecp5`, `ecppack`, and `ecppll`, for building a bitstream from a
+design and its ROM.
 - `qemu-system-arm` and `qemu-system-misc` for RISC-V and Xtensa, plus `mtools`, `picocom`,
   `socat`, `uhubctl`, `jq`, `perl`, and `python3`.
 
