@@ -30,7 +30,7 @@ The directory is mounted at `/work`, and the container starts there.
 - Rust with `thumbv7em-none-eabihf` and `riscv32imac-unknown-none-elf`, `rust-src`, and
   `llvm-tools-preview`.
 - The Xtensa toolchain from `espup`, with `/root/export-esp.sh` present for
-  `libs/toolchain-resolve`.
+  `libs/toolchain/esp32-s3`.
 - `espflash`, `probe-rs`, `openocd`.
 - `qemu-system-arm` and `qemu-system-misc` for RISC-V and Xtensa, plus `mtools`, `picocom`,
   `socat`, `uhubctl`, `jq`, and `python3`.
