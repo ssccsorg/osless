@@ -15,6 +15,9 @@ RUN apt-get update \
         curl \
         git \
         jq \
+        libssl-dev \
+        libudev-dev \
+        libusb-1.0-0-dev \
         mtools \
         dosfstools \
         openocd \

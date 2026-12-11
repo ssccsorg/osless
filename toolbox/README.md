@@ -37,9 +37,11 @@ The directory is mounted at `/work`, and the container starts there.
 
 ## Known limits
 
-- The image is defined here and has not been built in the tree that added it. The first build
-  downloads the Rust toolchain, the Xtensa toolchain, and the crates, so it is slow once and
-  cached after.
+- The apt and Rust layers were checked in a container; the `cargo install` and `espup install`
+  layers were not. `libudev-dev`, `libusb-1.0-0-dev`, and `libssl-dev` are present because the
+  flashers link against them on Linux.
+- The first build downloads the Rust toolchain, the Xtensa toolchain, and the crates, so it is slow
+  once and cached after.
 - `uhubctl` switches a hub port, which needs `sudo -n` inside the container and a hub that can
   switch. A hub the host cannot switch stays unswitchable here.
 - A device path, a port, or a disk number is still forbidden inside the container. The utilities
