@@ -1,0 +1,6 @@
+{
+  "shared": ["identity/device", "console"],
+  "roles": {
+    "writer": {"part": "stm32f767", "needs": ["flash/swd", "flash/not-yet-written"]}
+  }
+}
