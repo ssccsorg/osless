@@ -558,33 +558,35 @@
                             </p>
                         </li>
                         <li>
-                            <h3>Direct state and storage</h3>
+                            <h3>State under direct control</h3>
                             <p>
-                                MMIO, flash erase and program cycles, wear
-                                behavior, atomic state updates, and record
-                                formats that need no database engine.
+                                MMIO, flash erase and program cycles, wear,
+                                atomic updates, and durability under a power
+                                cut. A record written on one part opens on a
+                                part that never ran the writer.
                             </p>
                         </li>
                         <li>
-                            <h3>Reproducible verification</h3>
+                            <h3>Evidence and its readers</h3>
                             <p>
-                                QEMU, Renode, deterministic host harnesses,
-                                logic captures, and hardware runs checked
-                                against identical inputs.
+                                Deterministic harnesses, emulators, logic
+                                captures, and hardware runs on identical inputs.
+                                A claim states its edge, and the reader is told
+                                what to recompute and what to refuse.
                             </p>
                         </li>
                         <li>
-                            <h3>Open records and provenance</h3>
+                            <h3>Provenance that survives the vendor</h3>
                             <p>
-                                Manifests, toolchain pins, build scripts, and
-                                failure logs published with the code. A spec
-                                names its source, the derivation is checked
-                                where it can be mechanical, and the rest is
-                                pinned to a revision.
+                                Sources named, derivations checked where they
+                                can be mechanical, revisions pinned where they
+                                cannot. Manifests, toolchain pins, and failure
+                                logs ship with the code, and no registrar is
+                                needed.
                             </p>
                         </li>
                         <li>
-                            <h3>The cost of an abstraction</h3>
+                            <h3>The cost of a layer</h3>
                             <p>
                                 Every layer between a device and its state is a
                                 place where a claim stops being checkable.
