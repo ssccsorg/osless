@@ -4,6 +4,6 @@
     "writer": {"part": "stm32f767", "needs": ["flash/swd"]},
     "reader-a": {"part": "esp32-c6", "needs": ["flash/espflash"]},
     "reader-b": {"part": "esp32-s3", "needs": ["flash/espflash", "toolchain/esp32-s3"]},
-    "witness": {"part": "ice40up5k", "needs": ["flash/ice40up5k"]}
+    "witness": {"part": "ice40up5k", "needs": ["flash/ice40up5k", "gpio/icesprog"]}
   }
 }

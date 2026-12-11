@@ -96,6 +96,7 @@ flowchart TD
     readerB --> espflash
     readerB --> xtensa[toolchain/esp32-s3]
     witness --> ice40[flash/ice40up5k]
+    witness --> pins[gpio/icesprog]
 
     writer --> shared[shared: identity/device, power, console]
     readerA --> shared
@@ -103,15 +104,15 @@ flowchart TD
     witness --> shared
 
     subgraph image [toolbox image]
-        tools[espflash, probe-rs, Xtensa GCC]
-        host[python3, mtools, uhubctl, qemu, openocd]
+        tools[espflash, probe-rs, Xtensa GCC, openocd, perl]
+        host[python3, mtools, uhubctl, qemu]
     end
 
     swd --> tools
     espflash --> tools
     xtensa --> tools
-    ice40 --> tools
     shared --> host
+    pins --> vendor[icesprog, built from the programmer's source]
 ```
 
 A cold-start console read is `power` plus `console`. A UF2 image is `flash` plus whatever copies it
