@@ -21,6 +21,7 @@ RUN apt-get update \
         mtools \
         dosfstools \
         openocd \
+        perl \
         picocom \
         pkg-config \
         python3 \
