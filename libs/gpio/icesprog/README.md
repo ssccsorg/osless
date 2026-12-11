@@ -3,7 +3,8 @@
 Drives and reads the pins of an iCESugar programmer.
 
 Needs `icesprog` and `perl`. `perl` is in the image. `icesprog` is not, so a lab builds it from the
-programmer's own source. Takes one pin and a level to drive, or one pin to
+programmer's own source; the version checked here is 1.1b. Takes one pin and a level to drive, or
+one pin to
 read, and prints the level it read on stdout with the programmer's own line on stderr:
 
 ```

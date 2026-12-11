@@ -28,6 +28,24 @@ The directory is mounted at `/work`, and the container starts there.
   macOS does not expose a serial device, so there the flasher runs on the host and the container
   covers builds and emulation.
 
+## Pinning a host-side tool
+
+The image is one pin on Linux and two on macOS. On Linux the bus is passed through, so the flasher
+in the image reaches the board and the digest covers it. On macOS the container cannot reach a
+serial device, so the flasher runs on the host and the image digest covers only the compute side.
+A host-side flasher is therefore pinned by the unit that needs it, not by the image: the unit README
+names the tool and the version it was checked against, and a release digest goes beside it when the
+vendor publishes one per architecture.
+
+| tool | source on this host | version checked |
+|---|---|---|
+| `openocd` | Homebrew | 0.12.0 |
+| `espflash` | cargo | 4.7.0 |
+| `icesprog` | built from the programmer's source | 1.1b |
+
+A vendor that publishes only a formula or a branch leaves the version string as the record. The
+unit says so rather than implying a digest it does not have.
+
 ## Contents
 
 - Rust with `thumbv7em-none-eabihf` and `riscv32imac-unknown-none-elf`, `rust-src`, and
@@ -36,7 +54,7 @@ The directory is mounted at `/work`, and the container starts there.
   `libs/toolchain/esp32-s3`.
 - `espflash`, `probe-rs`, `openocd`.
 - `qemu-system-arm` and `qemu-system-misc` for RISC-V and Xtensa, plus `mtools`, `picocom`,
-  `socat`, `uhubctl`, `jq`, and `python3`.
+  `socat`, `uhubctl`, `jq`, `perl`, and `python3`.
 
 ## Known limits
 
