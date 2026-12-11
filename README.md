@@ -9,7 +9,8 @@ The page is the summary for a visitor. This file is the working model.
 
 ```
 labs/<lab>/<topic>/    one person or group, one directory per topic
-libs/<function>/       a shelf, one directory per function
+libs/<capability>/     a shelf, shared implementations
+toolbox/               one image with the tools installed
 ```
 
 `labs/<lab>/` is yours. Each topic under it is a directory you create and answer
@@ -47,10 +48,23 @@ instrument.
 
 Three rules follow.
 
-- A shelf entry names a function, not a board or a vendor. `libs/uart`, not
-  `libs/esp32-uart`.
+- A shelf entry names a capability first. A shared file carries no part name;
+  an implementation for one part sits under the part's official name,
+  `libs/toolchain/esp32-s3`, not a vendor's product line.
 - A build reads only from its own directory. Nothing outside is an input.
 - Shared material changes through its own pull request.
+
+## Shelf and image
+
+A shelf entry is source a lab copies and owns. Put a file there when a lab would open it, edit it,
+and answer for the copy.
+
+The toolbox is an environment: one image with the compilers, emulators, and flashers installed.
+Put a program there when a lab would install it and never read it.
+
+The two are pinned differently. A shelf entry has no version, and the commit is the lockfile. The
+image has a digest, and the digest is the lockfile. A fix in a copy stays in the copy; a fix in the
+image reaches every lab at once.
 
 ## Why one repository
 

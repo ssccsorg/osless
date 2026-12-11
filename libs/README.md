@@ -60,3 +60,13 @@ libs/toolchain/esp32-s3/resolve.sh   the Xtensa lookup for one part
 
 The shared file carries no part name. A part directory carries the part's official name, not a
 vendor's product line.
+
+## Where this ends
+
+A shelf entry is source. `toolbox/` is the environment. A file a lab opens and edits is a shelf
+entry. A program a lab installs and never reads, including the compilers, the emulators, and the
+flashers, is in the image.
+
+The two are pinned differently. A shelf entry has no version, and the commit is the lockfile. The
+image has a digest, and the digest is the lockfile. A fix in a copy stays in the copy; a fix in the
+image reaches every lab at once.
