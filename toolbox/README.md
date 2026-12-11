@@ -4,8 +4,11 @@ One image with the toolset a bare-metal experiment needs: the compilers, the emu
 flashers, and the host utilities. A developer starts a container and the bench is already
 provisioned.
 
-Nothing here is a dependency of a lab. The image carries tools; a lab copies what it needs from
-`libs/`.
+A shelf entry is source a lab copies and owns. The toolbox is the other half: one image with the
+compilers, emulators, and flashers installed, run rather than copied and pinned by digest. Put a
+tool here when a lab would open its copy and edit it; put it in the image when a lab would install
+it and never read it. A shelf entry has no version, and the commit is the lockfile. The image has a
+digest, and the digest is the lockfile.
 
 ## Build
 
