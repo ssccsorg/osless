@@ -2,7 +2,9 @@
 
 Writes and reads target memory through an OpenOCD probe over SWD.
 
-Needs `openocd` and `perl`, both in the image. Takes the interface and target configuration by name
+Needs `openocd` and `perl`. `perl` is in the image. `openocd` is in the image on a Linux host; on
+macOS the container cannot reach the probe, so it runs on the host and was checked against 0.12.0.
+Takes the interface and target configuration by name
 (`stlink.cfg`, `stm32f7x.cfg`, or a path), the probe's USB serial when more than one probe is
 attached, and exactly one operation:
 

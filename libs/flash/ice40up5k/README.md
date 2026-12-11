@@ -3,7 +3,8 @@
 Writes a bitstream into an iCE40 part through the programmer on the board.
 
 Needs `icesprog` and `perl`. `perl` is in the image. `icesprog` is not, so a lab builds it from the
-programmer's own source and states which commit. Takes a bitstream and, when the caller wants the
+programmer's own source and states which commit; the version checked here is 1.1b. Takes a bitstream
+and, when the caller wants the
 part released into it, the pin the programmer holds the part in reset with, plus the settle the
 part needs before it answers:
 
