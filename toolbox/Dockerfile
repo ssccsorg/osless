@@ -47,7 +47,7 @@ RUN set -eux; \
         "https://github.com/YosysHQ/oss-cad-suite-build/releases/download/${OSS_CAD_RELEASE}/oss-cad-suite-linux-${cad_arch}-${OSS_CAD_TAG}.tgz"; \
     tar -xzf /tmp/oss-cad-suite.tgz -C /opt; \
     rm -f /tmp/oss-cad-suite.tgz; \
-    for tool in yosys nextpnr-ecp5 ecppack ecppll icesprog; do \
+    for tool in yosys nextpnr-ecp5 nextpnr-ice40 ecppack ecppll icetime icepack icesprog verilator iverilog dfu-util; do \
         test -x "/opt/oss-cad-suite/bin/$tool"; \
     done; \
     /opt/oss-cad-suite/bin/yosys -V

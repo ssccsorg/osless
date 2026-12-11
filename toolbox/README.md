@@ -54,8 +54,11 @@ unit says so rather than implying a digest it does not have.
 - The Xtensa toolchain from `espup`, with `/root/export-esp.sh` present for
   `libs/toolchain/esp32-s3`.
 - `espflash`, `probe-rs`, `openocd`.
-- OSS CAD Suite: `yosys`, `nextpnr-ecp5`, `ecppack`, and `ecppll`, for building a bitstream from a
-design and its ROM, and `icesprog` for the iCESugar programmer's flash and pins.
+- OSS CAD Suite: `yosys`, `nextpnr-ecp5`, `nextpnr-ice40`, `ecppack`, `ecppll`, `icetime`,
+  and `icepack`, for building an ECP5 or iCE40 bitstream, and `icesprog` for the iCESugar
+  programmer's flash and pins.
+- OSS CAD Suite also carries `verilator`, `iverilog`, and `dfu-util`, so a simulator and a
+  USB DFU writer are on the same path.
 - `qemu-system-arm` and `qemu-system-misc` for RISC-V and Xtensa, plus `mtools`, `picocom`,
   `socat`, `uhubctl`, `jq`, `perl`, and `python3`.
 
