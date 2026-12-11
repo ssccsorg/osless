@@ -2,10 +2,12 @@
 
 Reference material: utilities, harnesses, and gates worth copying.
 
-One directory per function.
+One directory per capability, and a directory per part under it when an implementation is specific
+to that part.
 
 ```
-libs/<function>/
+libs/<capability>/
+libs/<capability>/<part>/
 ```
 
 Nothing depends on this tree. A lab copies what it needs into its own directory
@@ -48,5 +50,13 @@ what makes two labs comparable, on one machine or across many.
 
 ## Naming
 
-A shelf entry names a function, not a board and not a vendor. `libs/uart`, not
-`libs/esp32-uart`. The part belongs to the lab that chose it.
+A shelf entry names a capability first. An implementation that one part needs goes under that
+capability, in a directory named for the part's official name.
+
+```
+libs/console/capture.py              the console reader every part uses
+libs/toolchain/esp32-s3/resolve.sh   the Xtensa lookup for one part
+```
+
+The shared file carries no part name. A part directory carries the part's official name, not a
+vendor's product line.

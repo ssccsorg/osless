@@ -43,7 +43,7 @@ RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
     && rustup component add rust-src llvm-tools-preview
 
 # The Xtensa toolchain and the flashers. espup writes /root/export-esp.sh, which
-# libs/toolchain-resolve sources when the linker is not already on the path.
+# libs/toolchain/esp32-s3 sources when the linker is not already on the path.
 RUN cargo install --locked espup espflash probe-rs-tools \
     && espup install \
     && test -f /root/export-esp.sh
