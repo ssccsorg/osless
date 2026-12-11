@@ -55,7 +55,7 @@ unit says so rather than implying a digest it does not have.
   `libs/toolchain/esp32-s3`.
 - `espflash`, `probe-rs`, `openocd`.
 - OSS CAD Suite: `yosys`, `nextpnr-ecp5`, `ecppack`, and `ecppll`, for building a bitstream from a
-design and its ROM.
+design and its ROM, and `icesprog` for the iCESugar programmer's flash and pins.
 - `qemu-system-arm` and `qemu-system-misc` for RISC-V and Xtensa, plus `mtools`, `picocom`,
   `socat`, `uhubctl`, `jq`, `perl`, and `python3`.
 

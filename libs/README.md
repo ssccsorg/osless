@@ -104,7 +104,7 @@ flowchart TD
     witness --> shared
 
     subgraph image [toolbox image]
-        tools[espflash, probe-rs, Xtensa GCC, openocd, perl]
+        tools[espflash, probe-rs, Xtensa GCC, openocd, perl, icesprog]
         host[python3, mtools, uhubctl, qemu]
     end
 
@@ -112,7 +112,7 @@ flowchart TD
     espflash --> tools
     xtensa --> tools
     shared --> host
-    pins --> vendor[icesprog, built from the programmer's source]
+    pins --> tools
 ```
 
 A cold-start console read is `power` plus `console`. A UF2 image is `flash` plus whatever copies it

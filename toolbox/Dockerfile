@@ -32,8 +32,9 @@ RUN apt-get update \
         uhubctl \
     && rm -rf /var/lib/apt/lists/*
 
-# The CAD tools a die is built with: synthesis, place and route, and the bitstream packer. They
-# compute, and a compute step lives in the image; the probe that loads the result is on the host.
+# The CAD tools a die is built with: synthesis, place and route, the bitstream packer, and the
+# programmer that loads the result onto an iCE40. They compute, and a compute step lives in the
+# image; the probe that loads the result is on the host.
 ARG OSS_CAD_RELEASE=2026-12-10
 ARG OSS_CAD_TAG=20261210
 RUN set -eux; \
@@ -46,6 +47,9 @@ RUN set -eux; \
         "https://github.com/YosysHQ/oss-cad-suite-build/releases/download/${OSS_CAD_RELEASE}/oss-cad-suite-linux-${cad_arch}-${OSS_CAD_TAG}.tgz"; \
     tar -xzf /tmp/oss-cad-suite.tgz -C /opt; \
     rm -f /tmp/oss-cad-suite.tgz; \
+    for tool in yosys nextpnr-ecp5 ecppack ecppll icesprog; do \
+        test -x "/opt/oss-cad-suite/bin/$tool"; \
+    done; \
     /opt/oss-cad-suite/bin/yosys -V
 
 ENV RUSTUP_HOME=/usr/local/rustup \
