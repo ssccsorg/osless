@@ -107,8 +107,9 @@ the page can execute. `python3 -m http.server 4321 --directory www` serves it.
 
 ## Supporting infrastructure
 
-`www/` and `labs-space/` serve the record. They are auxiliary infrastructure and not the
-project's work, so they are not counted in any measure of the project's code volume.
+The project's source is `labs/` and `libs/`. Everything else is support: `www/` and `labs-space/`
+serve the record, `toolbox/` carries the environment, and `.github/` and the root script run the
+checks. None of it is counted in any measure of the project's code volume.
 
 ## Publishing
 
