@@ -1,0 +1,39 @@
+{
+  "cells": [
+    {
+      "id": "gate",
+      "runner": "ubuntu-latest",
+      "platform": "linux/amd64",
+      "image": "topic",
+      "target": "lint test",
+      "scope": "software"
+    },
+    {
+      "id": "synth",
+      "runner": "ubuntu-latest",
+      "platform": "linux/amd64",
+      "image": "cad",
+      "target": "synth",
+      "scope": "software"
+    },
+    {
+      "id": "bitstream",
+      "runner": "ubuntu-latest",
+      "platform": "linux/amd64",
+      "image": "cad",
+      "target": "bitstream",
+      "scope": "software",
+      "device": "--25k --package CABGA256 --speed 6"
+    },
+    {
+      "id": "jtag",
+      "runner": "ubuntu-latest",
+      "platform": "linux/amd64",
+      "image": "cad",
+      "target": "jtag",
+      "scope": "hardware",
+      "device": "--25k --package CABGA256 --speed 6",
+      "transport": "jtag"
+    }
+  ]
+}

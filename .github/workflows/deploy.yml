@@ -42,7 +42,7 @@ jobs:
             if printf '%s\n' "$changed" | grep -qE '^(labs-space|labs)/'; then space=1; else space=0; fi
             if printf '%s\n' "$changed" | grep -q '^labs-space/app/'; then app=1; else app=0; fi
             labs=$(printf '%s\n' "$changed" | grep '^labs/' | cut -d/ -f1-3 | sort -u \
-                   | while read -r d; do if [ -f "$d/Makefile" ]; then printf '%s ' "$d"; fi; done || true)
+                   | while read -r d; do if [ -f "$d/Makefile" ] && [ ! -f "$d/ci.json" ]; then printf '%s ' "$d"; fi; done || true)
           fi
           printf 'site=%s\nlabs=%s\nspace=%s\napp=%s\n' "$site" "$labs" "$space" "$app" >> "$GITHUB_OUTPUT"
 
