@@ -76,6 +76,11 @@ image reaches every lab at once.
 A unit is picked by what the experiment needs, not by what the tree holds. Each unit states what it
 needs, what it takes and gives, and what it leaves out, so two units join without a shared build.
 
+A scenario is a manifest, not a script. It names the roles, the part each role runs on, and the
+units each role needs; `libs/compose` checks the shelf against it and lists what is missing. The
+dimensions are the capability, the part, and the transport the part flashes over, so one unit
+serves every part that shares the capability and a new part adds a row rather than a copy.
+
 A cold-start console read is `power` plus `console`. A UF2 image is `flash` plus whatever copies it
 onto the drive. An Xtensa build is `toolchain/esp32-s3` plus the image that installed the compiler.
 
