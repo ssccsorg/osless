@@ -1,0 +1,90 @@
+name: Verify a lab from its cells
+
+# A topic states its cells in ci.json. This workflow turns that file into one
+# matrix job per cell and runs each cell in docker. A cell that needs a board
+# stays in the file as scope: hardware and is left to a bench.
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.cells.outputs.matrix }}
+      any: ${{ steps.cells.outputs.any }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Select the cells
+        id: cells
+        run: |
+          set -eu
+          changed=$(mktemp)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            : > "$changed"
+          elif [ "${{ github.event_name }}" = "pull_request" ]; then
+            git diff --name-only '${{ github.event.pull_request.base.sha }}'...HEAD > "$changed"
+          else
+            base='${{ github.event.before }}'
+            case "$base" in
+              ""|*0000000000000000000000000000000000000000) base=HEAD~1 ;;
+            esac
+            git diff --name-only "$base" HEAD > "$changed"
+          fi
+          python3 .github/tools/matrix.py --changed "$changed" >> "$GITHUB_OUTPUT"
+
+  verify:
+    needs: plan
+    if: needs.plan.outputs.any == 'true'
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Topic container
+        if: matrix.image == 'topic'
+        run: |
+          set -eu
+          docker compose -f "${{ matrix.topic }}/container/compose.yaml" \
+            run --rm gate make ${{ matrix.target }}
+
+      - uses: docker/setup-buildx-action@v3
+        if: matrix.image != 'topic'
+
+      - name: Shelf image
+        if: matrix.image != 'topic'
+        uses: docker/build-push-action@v6
+        with:
+          context: toolbox
+          target: ${{ matrix.image }}
+          platforms: ${{ matrix.platform }}
+          load: true
+          tags: osless/toolbox:${{ matrix.image }}
+          cache-from: type=gha,scope=toolbox-${{ matrix.image }}
+          cache-to: type=gha,mode=max,scope=toolbox-${{ matrix.image }}
+
+      - name: Shelf cell
+        if: matrix.image != 'topic'
+        run: |
+          set -eu
+          args=(make -C "${{ matrix.topic }}")
+          read -r -a targets <<< "${{ matrix.target }}"
+          args+=("${targets[@]}")
+          [ -z "${{ matrix.device }}" ] || args+=("DEVICE=${{ matrix.device }}")
+          docker run --rm -v "$PWD:/work" -w /work \
+            "osless/toolbox:${{ matrix.image }}" "${args[@]}"
