@@ -19,6 +19,14 @@ The stages are `core`, `cad`, `riscv`, `rust`, and `toolbox` (the default). A `c
 names an image other than `topic` names one of them, so a cell builds only the layers its bench
 reads.
 
+## Probe
+
+    docker run --rm -v ../libs:/libs:ro osless/toolbox sh -c \
+        '. /libs/toolchain/esp32-s3/resolve.sh; esp_toolchain; espflash --version'
+
+The first line is the Xtensa linker, resolved by the shelf unit from a shell that did not source
+`export-esp.sh`.
+
 ## Run against a work directory
 
     ./run.sh ../../labs/metasmile/hello
@@ -76,9 +84,12 @@ unit says so rather than implying a digest it does not have.
 
 ## Known limits
 
-- The apt and Rust layers were checked in a container; the `cargo install` and `espup install`
-  layers were not. `libudev-dev`, `libusb-1.0-0-dev`, and `libssl-dev` are present because the
-  flashers link against them on Linux.
+- Every stage was built on linux/arm64 and probed inside the container: the apt layer, OSS CAD
+  Suite, the newlib RISC-V bench, the bare-metal Rust targets, `espflash 4.7.0`, `probe-rs 0.32.0`,
+  and the Xtensa GCC that `libs/toolchain/esp32-s3` finds from a shell that never sourced
+  `export-esp.sh`. The image has not been built for linux/amd64 here.
+- `libudev-dev`, `libusb-1.0-0-dev`, and `libssl-dev` are present because the flashers link
+  against them on Linux.
 - The first build downloads the Rust toolchain, the Xtensa toolchain, and the crates, so it is slow
   once and cached after.
 - `uhubctl` switches a hub port, which needs `sudo -n` inside the container and a hub that can
