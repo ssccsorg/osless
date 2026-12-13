@@ -159,4 +159,4 @@ program: bitstream
 	@echo "copied to $(ICELINK); the iCELink programs on write"
 
 clean:
-	rm -rf $(BUILD)
+	rm -rf $(BUILD)/*

@@ -10,8 +10,10 @@ __pycache__/
 *.pyc
 .cache/
 
-# lab build products
-labs/metasmile/execution-witness/build/
+# lab build products. The gate mounts a volume at build/, and a mountpoint has to exist in the
+# mounted tree, so the directory itself stays.
+labs/metasmile/execution-witness/build/*
+!labs/metasmile/execution-witness/build/.gitkeep
 labs/metasmile/execution-witness/*.log
 labs/metasmile/execution-witness/firmware/esp32/build/
 labs/metasmile/execution-witness/firmware/esp32/sdkconfig
