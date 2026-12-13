@@ -13,6 +13,11 @@ digest, and the digest is the lockfile.
 ## Build
 
     docker build -t osless/toolbox .
+    docker build -t osless/toolbox:cad --target cad .
+
+The stages are `core`, `cad`, `riscv`, `rust`, and `toolbox` (the default). A `ci.json` cell that
+names an image other than `topic` names one of them, so a cell builds only the layers its bench
+reads.
 
 ## Run against a work directory
 
@@ -51,6 +56,12 @@ unit says so rather than implying a digest it does not have.
 
 - Rust with `thumbv7em-none-eabihf` and `riscv32imac-unknown-none-elf`, `rust-src`, and
   `llvm-tools-preview`.
+- `riscv64-unknown-elf-gcc`, `spike`, and `pk` for the RISC-V bench. The compiler is the xpack
+  newlib build, pinned by version and archive digest, wrapped so the bare-metal name passes
+  `-march=rv64gc -mabi=lp64d`. Spike and pk build from pinned revisions; pk's build links with the
+  Debian Linux-ABI compiler because its revision predates the current CSR names.
+- `binutils-riscv64-linux-gnu`, `libc6-dev-riscv64-cross`, `device-tree-compiler`, `cmake`,
+  `clang`, and `file`, which those two builds read.
 - The Xtensa toolchain from `espup`, with `/root/export-esp.sh` present for
   `libs/toolchain/esp32-s3`.
 - `espflash`, `probe-rs`, `openocd`.
@@ -59,8 +70,9 @@ unit says so rather than implying a digest it does not have.
   programmer's flash and pins.
 - OSS CAD Suite also carries `verilator`, `iverilog`, and `dfu-util`, so a simulator and a
   USB DFU writer are on the same path.
-- `qemu-system-arm` and `qemu-system-misc` for RISC-V and Xtensa, plus `mtools`, `picocom`,
-  `socat`, `uhubctl`, `jq`, `perl`, and `python3`.
+- `qemu-system-arm` and `qemu-system-misc` for RISC-V and Xtensa, with `qemu-system-riscv32` and
+  `qemu-system-riscv64` in the latter, plus `mtools`, `picocom`, `socat`, `uhubctl`, `jq`, `perl`,
+  and `python3`.
 
 ## Known limits
 
