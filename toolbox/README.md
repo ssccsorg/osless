@@ -29,8 +29,8 @@ The first line is the Xtensa linker, resolved by the shelf unit from a shell tha
 
 ## Run against a work directory
 
-    ./run.sh ../../labs/metasmile/hello
-    ./run.sh ../../labs/metasmile/hello cargo test
+    ./run.sh ../labs/metasmile/execution-witness
+    ./run.sh ../labs/metasmile/execution-witness make synth
 
 The directory is mounted at `/work`, and the container starts there.
 
@@ -92,6 +92,10 @@ unit says so rather than implying a digest it does not have.
   against them on Linux.
 - The first build downloads the Rust toolchain, the Xtensa toolchain, and the crates, so it is slow
   once and cached after.
+- The image carries OSS CAD Suite's Verilator, which reads IEEE 1800-2023 declaration order. A lab
+  written against an older Verilator stops on `USEBEFOREDECL`: `make sim` in
+  `labs/metasmile/execution-witness` fails here and passes in that topic's own image, while
+  `make synth` runs here.
 - `uhubctl` switches a hub port, which needs `sudo -n` inside the container and a hub that can
   switch. A hub the host cannot switch stays unswitchable here.
 - A device path, a port, or a disk number is still forbidden inside the container. The utilities
