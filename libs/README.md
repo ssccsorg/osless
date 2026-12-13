@@ -32,6 +32,15 @@ is a fork, not a conflict, and nobody has to agree on a version.
 A fix belongs in the copy that needed it. If the shelf should follow, replace it
 in its own pull request.
 
+## What a run reads
+
+A recorded run reads its own tree and a pinned image by digest. A sibling checkout is neither: its
+contents change with whoever last pulled it, so a run that needs one cannot be rebuilt from what it
+recorded.
+
+When a lab needs a step the shelf carries, it copies the unit and cites the commit, or it runs the
+image at its digest. A relative path into another repository is the case this rule retires.
+
 ## Gates are not utilities
 
 A utility is copied and owned. A verifier is not. A lab that edits its own copy
