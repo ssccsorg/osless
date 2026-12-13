@@ -1,0 +1,2 @@
+The gate mounts a volume here, and a mountpoint must exist in the mounted tree, so this directory
+is tracked.
