@@ -32,7 +32,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 REQUIRED = ("id", "runner", "image", "target", "scope")
-IMAGES = {"topic", "core", "cad", "rust", "toolbox"}
+IMAGES = {"topic", "core", "cad", "riscv", "rust", "toolbox"}
 SCOPES = {"software", "hardware"}
 SHARED = ("toolbox/", "libs/", ".github/")
 KEEP = ("id", "runner", "image", "target", "scope", "platform", "device", "transport")
