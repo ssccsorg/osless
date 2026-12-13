@@ -72,7 +72,7 @@ unit says so rather than implying a digest it does not have.
   `clang`, and `file`, which those two builds read.
 - The Xtensa toolchain from `espup`, with `/root/export-esp.sh` present for
   `libs/toolchain/esp32-s3`.
-- `espflash`, `probe-rs`, `openocd`.
+- `espflash`, `probe-rs`, `openocd`, and `adafruit-nrfutil` for a Nordic bootloader's serial DFU.
 - OSS CAD Suite: `yosys`, `nextpnr-ecp5`, `nextpnr-ice40`, `ecppack`, `ecppll`, `icetime`,
   and `icepack`, for building an ECP5 or iCE40 bitstream, and `icesprog` for the iCESugar
   programmer's flash and pins.
@@ -86,8 +86,8 @@ unit says so rather than implying a digest it does not have.
 
 - Every stage was built on linux/arm64 and probed inside the container: the apt layer, OSS CAD
   Suite, the newlib RISC-V bench, the bare-metal Rust targets, `espflash 4.7.0`, `probe-rs 0.32.0`,
-  and the Xtensa GCC that `libs/toolchain/esp32-s3` finds from a shell that never sourced
-  `export-esp.sh`. The image has not been built for linux/amd64 here.
+  `adafruit-nrfutil 0.5.3.post16`, and the Xtensa GCC that `libs/toolchain/esp32-s3` finds from a
+  shell that never sourced `export-esp.sh`. The image has not been built for linux/amd64 here.
 - `libudev-dev`, `libusb-1.0-0-dev`, and `libssl-dev` are present because the flashers link
   against them on Linux.
 - The first build downloads the Rust toolchain, the Xtensa toolchain, and the crates, so it is slow

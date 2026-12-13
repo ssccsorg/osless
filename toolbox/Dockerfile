@@ -162,5 +162,12 @@ RUN cargo install --locked espup espflash probe-rs-tools \
     && espup install \
     && test -f /root/export-esp.sh
 
+# The Nordic DFU transport. A port is on the host; the tool is not.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python3-pip \
+    && pip3 install --no-cache-dir --break-system-packages adafruit-nrfutil \
+    && rm -rf /var/lib/apt/lists/* \
+    && adafruit-nrfutil version
+
 WORKDIR /work
 CMD ["bash"]
