@@ -100,6 +100,15 @@ def main():
             held.append(cell)
 
     matrix = {"include": held}
+    # One cell per image writes the build cache. Two cells building the same target would export
+    # the same layers twice, and the second export cannot improve on the first.
+    written = set()
+    for cell in held:
+        if cell["image"] == "topic" or cell["image"] in written:
+            continue
+        written.add(cell["image"])
+        cell["cache_to"] = "true"
+
     if args.json:
         json.dump(matrix, sys.stdout, separators=(",", ":"))
         sys.stdout.write("\n")
