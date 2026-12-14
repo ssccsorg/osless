@@ -328,6 +328,57 @@
                 margin-top: 8px;
             }
 
+            /* Fellows Accordion Styles */
+            .fellows-accordion {
+                margin: 26px 0 0;
+            }
+            .fellows-toggle {
+                cursor: pointer;
+                font-family: var(--mono);
+                font-size: 0.92em;
+                font-weight: 600;
+                color: var(--fg);
+                list-style: none;
+                padding: 10px 14px;
+                background: var(--surface);
+                border: 1px solid var(--line);
+                border-radius: 2px;
+                display: block;
+                text-align: left;
+                user-select: none;
+            }
+            .fellows-toggle::-webkit-details-marker {
+                display: none;
+            }
+            .fellows-toggle::before {
+                content: '▸';
+                display: inline-block;
+                margin-right: 10px;
+                transition: transform 0.2s ease;
+            }
+            .fellows-accordion[open] .fellows-toggle::before {
+                transform: rotate(90deg);
+            }
+            .fellows-toggle:hover {
+                border-color: var(--muted);
+            }
+            .fellows-accordion[open] .fellows-toggle {
+                border-bottom-left-radius: 0;
+                border-bottom-right-radius: 0;
+                border-bottom: none;
+            }
+            .fellows-accordion[open] .fellows {
+                margin-top: 0;
+                padding-top: 20px;
+                border-top: 1px dashed var(--line);
+                background: var(--surface);
+                border-left: 1px solid var(--line);
+                border-right: 1px solid var(--line);
+                border-bottom: 1px solid var(--line);
+                border-bottom-left-radius: 2px;
+                border-bottom-right-radius: 2px;
+            }
+
             @media (max-width: 560px) {
                 body {
                     font-size: 16px;
@@ -673,48 +724,98 @@
                         concept that does not exist yet. The working result
                         comes from their code, ours, or both.
                     </p>
-                    <ul class="fellows">
-                        <li>
-                            <a href="https://github.com/alesha-pro/llm.asm"
-                                >llm.asm</a
-                            >: LLM inference and a bare-metal OS in pure x86-64
-                            assembly, zero libc.
-                        </li>
-                        <li>
-                            <a href="https://github.com/coreboot/coreboot"
-                                >coreboot</a
-                            >: firmware initialization and payload handoff.
-                        </li>
-                        <li>
-                            <a href="https://github.com/u-boot/u-boot">U-Boot</a
-                            >: bootloader for embedded and application
-                            processors.
-                        </li>
-                        <li>
-                            <a href="https://github.com/mcu-tools/mcuboot"
-                                >MCUboot</a
-                            >: secure bootloader and recovery for
-                            microcontrollers.
-                        </li>
-                        <li>
-                            <a href="https://github.com/embassy-rs/embassy"
-                                >Embassy</a
-                            >: async framework for embedded bare-metal targets.
-                        </li>
-                        <li>
-                            <a
-                                href="https://github.com/memtest86plus/memtest86plus"
-                                >Memtest86+</a
-                            >: bare-metal memory diagnostics.
-                        </li>
-                        <li>
-                            <a
-                                href="https://github.com/rust-embedded/rust-raspberrypi-OS-tutorials"
-                                >rust-raspberrypi-OS-tutorials</a
-                            >: bare-metal Raspberry Pi tutorials in Rust.
-                        </li>
-                    </ul>
-                    <p class="lead">
+                    
+                    <details class="fellows-accordion">
+                        <summary class="fellows-toggle">View all fellows</summary>
+                        <ul class="fellows">
+                            <!-- 기존 Fellows -->
+                            <li>
+                                <a href="https://github.com/alesha-pro/llm.asm">llm.asm</a>: LLM inference and a bare-metal OS in pure x86-64 assembly, zero libc.
+                            </li>
+                            <li>
+                                <a href="https://github.com/coreboot/coreboot">coreboot</a>: firmware initialization and payload handoff.
+                            </li>
+                            <li>
+                                <a href="https://github.com/u-boot/u-boot">U-Boot</a>: bootloader for embedded and application processors.
+                            </li>
+                            <li>
+                                <a href="https://github.com/mcu-tools/mcuboot">MCUboot</a>: secure bootloader and recovery for microcontrollers.
+                            </li>
+                            <li>
+                                <a href="https://github.com/embassy-rs/embassy">Embassy</a>: async framework for embedded bare-metal targets.
+                            </li>
+                            <li>
+                                <a href="https://github.com/memtest86plus/memtest86plus">Memtest86+</a>: bare-metal memory diagnostics.
+                            </li>
+                            <li>
+                                <a href="https://github.com/rust-embedded/rust-raspberrypi-OS-tutorials">rust-raspberrypi-OS-tutorials</a>: bare-metal Raspberry Pi tutorials in Rust.
+                            </li>
+                            
+                            <!-- 신규 추가 Fellows (AI 하드웨어 스택) -->
+                            <li>
+                                <a href="https://github.com/KiCad/kicad-source-mirror">KiCad</a>: design professional circuit boards, schematics and multilayer PCBs.
+                            </li>
+                            <li>
+                                <a href="https://github.com/FreeCAD/FreeCAD">FreeCAD</a>: create 3D hardware models, enclosures and cooling assemblies.
+                            </li>
+                            <li>
+                                <a href="https://github.com/PySpice-org/PySpice">PySpice</a>: simulate electronic circuits and power delivery using Python.
+                            </li>
+                            <li>
+                                <a href="https://github.com/thliebig/openEMS">openEMS</a>: simulate electromagnetic fields and high-frequency electronics.
+                            </li>
+                            <li>
+                                <a href="https://github.com/OpenFOAM/OpenFOAM-dev">OpenFOAM</a>: simulate airflow, heat transfer and hardware cooling.
+                            </li>
+                            <li>
+                                <a href="https://github.com/YosysHQ/yosys">Yosys</a>: turn Verilog code into digital circuit designs.
+                            </li>
+                            <li>
+                                <a href="https://github.com/verilator/verilator">Verilator</a>: simulate and validate digital hardware before manufacturing.
+                            </li>
+                            <li>
+                                <a href="https://github.com/cocotb/cocotb">cocotb</a>: test hardware designs using Python.
+                            </li>
+                            <li>
+                                <a href="https://github.com/enjoy-digital/litex">LiteX</a>: build custom FPGA-based systems and hardware architectures.
+                            </li>
+                            <li>
+                                <a href="https://github.com/lowRISC/opentitan">OpenTitan</a>: explore an open-source silicon root of trust.
+                            </li>
+                            <li>
+                                <a href="https://github.com/ucb-bar/chipyard">Chipyard</a>: design and simulate custom RISC-V systems.
+                            </li>
+                            <li>
+                                <a href="https://github.com/ucb-bar/gemmini">Gemmini</a>: build customizable hardware accelerators for neural networks.
+                            </li>
+                            <li>
+                                <a href="https://github.com/The-OpenROAD-Project/OpenROAD">OpenROAD</a>: automate physical chip design from RTL to layout.
+                            </li>
+                            <li>
+                                <a href="https://github.com/librelane/librelane">LibreLane</a>: explore an open-source ASIC implementation workflow.
+                            </li>
+                            <li>
+                                <a href="https://github.com/CMU-SAFARI/ramulator2">Ramulator 2.0</a>: simulate modern DRAM memory systems.
+                            </li>
+                            <li>
+                                <a href="https://github.com/apache/tvm">Apache TVM</a>: compile and optimize neural networks for different hardware.
+                            </li>
+                            <li>
+                                <a href="https://github.com/microsoft/onnxruntime">ONNX Runtime</a>: run optimized AI inference across supported CPUs, GPUs and accelerators.
+                            </li>
+                            <li>
+                                <a href="https://github.com/tinygrad/tinygrad">tinygrad</a>: understand neural network execution closer to the hardware.
+                            </li>
+                            <li>
+                                <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a>: run large language models efficiently on local hardware.
+                            </li>
+                            <li>
+                                <a href="https://github.com/mlcommons/inference">MLPerf Inference</a>: benchmark AI inference performance using standardized workloads.
+                            </li>
+                        </ul>
+                    </details>
+
+                    <p class="lead" style="margin-top: 20px;">
                         Relying on a tool not listed here? Open a shared lab and
                         add it.
                     </p>
