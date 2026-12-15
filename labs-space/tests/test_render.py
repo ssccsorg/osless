@@ -435,10 +435,23 @@ class Board(unittest.TestCase):
         board, manifest = render.assemble(entries, "test")
         runs = {"scenario/{}.txt".format(run) for run in manifest["runs"]}
         render.validate(board, runs)
-        self.assertEqual(manifest["projects"], ["metasmile__execution-witness"])
+        self.assertEqual(
+            manifest["projects"],
+            ["metasmile__execution-witness", "metasmile__shrincs-ecp5"],
+        )
         self.assertEqual(
             manifest["runs"],
-            ["metasmile__execution-witness", "metasmile__execution-witness__2"],
+            [
+                "metasmile__execution-witness",
+                "metasmile__execution-witness__2",
+                "metasmile__shrincs-ecp5",
+                "metasmile__shrincs-ecp5__2",
+                "metasmile__shrincs-ecp5__3",
+                "metasmile__shrincs-ecp5__4",
+                "metasmile__shrincs-ecp5__5",
+                "metasmile__shrincs-ecp5__6",
+                "metasmile__shrincs-ecp5__7",
+            ],
         )
 
 
