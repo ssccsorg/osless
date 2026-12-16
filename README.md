@@ -110,8 +110,10 @@ the page can execute. `python3 -m http.server 4321 --directory www` serves it.
 
 The project's source is `labs/`. Everything else is support: `tools/` carries the shared tools, the
 bench gate, and the toolbox image, `libs/` carries the shared source libraries, `www/` and
-`labs-space/` serve the record, and `.github/` and the root script run the checks. None of it is
-counted in any measure of the project's code volume.
+`labs-space/` serve the record, and `.github/` and the root script run the checks. A copied
+upstream snapshot or reference implementation inside a lab is vendored and marked
+`linguist-vendored` in `.gitattributes`. None of the support paths or vendored copies is counted in
+any measure of the project's code volume.
 
 ## Publishing
 
