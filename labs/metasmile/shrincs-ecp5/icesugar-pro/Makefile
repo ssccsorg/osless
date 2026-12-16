@@ -13,7 +13,8 @@ BUILD     := $(ROOT)/build
 LOGS      := $(ROOT)/logs
 
 CORES     ?= 4
-NAME      := shrincs_icesugar_pro_c$(CORES)
+TEST      ?= 0
+NAME      := shrincs_icesugar_pro_c$(CORES)$(if $(filter-out 0,$(TEST)),_test,)
 DEVICE    ?= --25k --package CABGA256 --speed 6
 LPF       := $(RTL)/pins.lpf
 GATE      ?= ../../../../tools/gates/bench.py
@@ -64,7 +65,7 @@ JSON := $(BUILD)/$(NAME).json
 CFG  := $(BUILD)/$(NAME).config
 BIT  := $(BUILD)/$(NAME).bit
 
-.PHONY: all lint synth pnr bitstream program hw-check clean
+.PHONY: all lint synth pnr bitstream program hw-check seed-check clean
 
 all: bitstream
 
@@ -82,6 +83,7 @@ $(JSON): $(SOURCES) $(LPF) | $(BUILD) $(LOGS)
 	$(YOSYS) -l $(LOGS)/synth_cores$(CORES).log -p \
 		"read_verilog -I$(UPSTREAM)/rtl $(SOURCES); \
 		 chparam -set CORES $(CORES) shrincs_icesugar_pro; \
+		 chparam -set TEST $(TEST) shrincs_icesugar_pro; \
 		 synth_ecp5 -top shrincs_icesugar_pro -json $@; \
 		 stat -width" > /dev/null 2>&1; \
 	status=$$?; tail -n 30 $(LOGS)/synth_cores$(CORES).log; exit $$status
@@ -106,6 +108,9 @@ program: $(BIT)
 
 hw-check: program
 	python3 tools/hw_check.py
+
+seed-check:
+	python3 tools/seed_check.py --samples 64
 
 clean:
 	rm -rf $(BUILD)/* $(LOGS)/*

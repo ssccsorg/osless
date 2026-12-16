@@ -11,8 +11,9 @@ BIP 363 draft with no mainnet activation plan.
 
 Phase 1 is in `icesugar-pro/`. The port uses the upstream signer RTL and its own SHA-256 core,
 replaces the Efinix oscillator bank with an ECP5 LUT4 ring bank, and stores the key and counter in
-block RAM. The four-core build fits the LFE5U-25F and signs on the board; the key and counter are
-lost on reconfiguration. Details and the full build and resource record are in
+block RAM. One-, two-, and four-core builds fit the LFE5U-25F and sign on the board; the key and
+counter are lost on reconfiguration. A TEST image samples the ring-oscillator source for a
+64-seed statistical smoke test. Details and the full build and resource record are in
 `icesugar-pro/README.md`.
 
 Phase 2 is in `esp32-c6/`. The crate pins `shrincs` 0.2.0, keeps its own `Cargo.lock`, and builds a
@@ -69,14 +70,15 @@ The upstream signer reports these sizes with four SHA-256 cores:
 
 The iCEsugar-Pro LFE5U-25F-6BG256C has 24K LUT and 56 18Kb sysMEM blocks. The ECP5 port uses
 13,005 Yosys LUT4, 5,951 flip-flops, and 52 of 56 sysMEM blocks for the four-core build, and
-routes at 44.46 MHz against the 25 MHz target. The single-core build uses 8,866 LUT4, 4,185 FF,
-and 28 sysMEM blocks. The receive buffer fix in `rtl/regio_rtu_rx.v` maps 576 bytes to one
-DP16KD; before it the same buffer used 4,608 flip-flops and 4,595 LUT4s.
+routes at 44.46 MHz against the 25 MHz target. The two-core build uses 10,501 LUT4, 4,773 FF, and
+36 sysMEM blocks and routes at 61.77 MHz; the single-core build uses 8,866 LUT4, 4,185 FF, and
+28 sysMEM blocks and routes at 61.60 MHz. The receive buffer fix in `rtl/regio_rtu_rx.v` maps 576
+bytes to one DP16KD; before it the same buffer used 4,608 flip-flops and 4,595 LUT4s.
 
 ## Differences for the port
 
 - State counter: upstream keeps the counter in an I2C FRAM behind `nv_i2c.v`. The ECP5 port runs with `FRAM_BYTES=0` and `nv_ram`, so the key and counter live in block RAM and disappear on reconfiguration. Phase 2 on the ESP32-C6 implements a flash-backed counter store that survives reboot. The board SPI flash was not used for phase 1.
-- Seed source: upstream uses eight ring oscillators of different lengths, sampled by the clock and XORed; its limits note calls the source unqualified, with one liveness check and no entropy estimate. ECP5 has no TRNG primitive, so the Efinix `EFX_LUT4` bank is replaced with an ECP5 LUT4 bank in `rtl/ro_bank_ecp5.v`. It was exercised by making keys; entropy was not measured.
+- Seed source: upstream uses eight ring oscillators of different lengths, sampled by the clock and XORed; its limits note calls the source unqualified, with one liveness check and no entropy estimate. ECP5 has no TRNG primitive, so the Efinix `EFX_LUT4` bank is replaced with an ECP5 LUT4 bank in `rtl/ro_bank_ecp5.v`. It was exercised by making keys and by a 64-seed statistical smoke test recorded under runs; no entropy qualification was measured.
 - Host link: the on-board iCELink provides USB CDC. The ECP5 port uses the upstream `regio` UART protocol at 115200 8N1. `tools/hw_check.py` supplies a portable raw serial opener and calls the upstream host modules unmodified.
 - Toolchain: ECP5 uses Yosys, nextpnr-ecp5, ecppack, and Verilator. The proof uses SymbiYosys with yosys, bitwuzla, and yices. Phase 2 uses Cargo and espflash.
 
@@ -97,8 +99,8 @@ view:      ecp5-resource-fit
 target:    iCEsugar-Pro, LFE5U-25F-6BG256C
 toolchain: Yosys 0.71+230, nextpnr-ecp5 0.11.1-152
 command:   make -C labs/metasmile/shrincs-ecp5 synth bitstream
-expected:  synthesis and place-and-route report LUT, flip-flop, sysMEM and timing figures for the signer with four SHA-256 cores, and the design fits the 25F at the stated clock
-observed:  four-core build: 13,005 Yosys LUT4, 5,951 FF, 52 of 56 DP16KD; nextpnr 15,191 of 24,288 LUT4 (62%), 15,775 of 24,288 TRELLIS_COMB (64%), post-route Fmax 44.46 MHz at the 25 MHz target; single-core build: 8,866 LUT4, 4,185 FF, 28 of 56 DP16KD, Fmax 61.60 MHz
+expected:  synthesis and place-and-route report LUT, flip-flop, sysMEM and timing figures for the signer with one, two, and four SHA-256 cores, and the design fits the 25F at the stated clock
+observed:  four-core build: 13,005 Yosys LUT4, 5,951 FF, 52 of 56 DP16KD; nextpnr 15,191 of 24,288 LUT4 (62%), 15,775 of 24,288 TRELLIS_COMB (64%), post-route Fmax 44.46 MHz at the 25 MHz target; two-core build: 10,501 LUT4, 4,773 FF, 36 of 56 DP16KD, Fmax 61.77 MHz; single-core build: 8,866 LUT4, 4,185 FF, 28 of 56 DP16KD, Fmax 61.60 MHz
 verdict:   pass
 answers:   resource-fit
 
@@ -112,13 +114,21 @@ verdict:   pass
 answers:   host-protocol
 
 view:      ecp5-reference-vectors
-target:    iCEsugar-Pro four-core signer and BIP 363 reference
+target:    iCEsugar-Pro signer (one, two, four cores) and BIP 363 reference
 toolchain: Python 3, upstream shrincs-bip reference, Yosys 0.71+230, nextpnr-ecp5 0.11.1-152
-command:   make -C labs/metasmile/shrincs-ecp5 hw-check-ecp5
+command:   for c in 4 2 1; do make -C labs/metasmile/shrincs-ecp5 hw-check-ecp5 CORES=$c; done
 expected:  public keys, stateful signatures and stateless signatures match the reference byte for byte
-observed:  after exporting the 48-byte key seed in memory, the draft reference derived the same 48-byte public key, the same first stateful signature at counter 0 (548 bytes) and the same stateless signature (5,777 bytes) as the device; counter advanced to 1 and the stateless signature left it unchanged; hw_check PASS on the four-core and single-core builds
+observed:  after exporting the 48-byte key seed in memory, the draft reference derived the same 48-byte public key, the same first stateful signature at counter 0 (548 bytes) and the same stateless signature (5,777 bytes) as the device; counter advanced to 1 and the stateless signature left it unchanged; hw_check PASS on the four-core, two-core, and single-core builds
 verdict:   pass
 answers:   reference-vectors
+
+view:      ecp5-seed-statistics
+target:    iCEsugar-Pro TEST image ring-oscillator bank
+toolchain: Python 3, upstream shrincs host modules, Yosys 0.71+230, nextpnr-ecp5 0.11.1-152, icesprog 1.1b
+command:   make -C labs/metasmile/shrincs-ecp5 seed-check-ecp5
+expected:  the TEST image samples the ring-oscillator seed source, prints no seed, and meets the stated smoke-test thresholds
+observed:  64 seeds in 123 s: 64 distinct seeds and public keys; 49.764 % ones (z = -0.74); largest per-position |z| 3.00, none beyond 4 sigma; per-position chi-square 372 (384 +- 28); byte chi-square 248 (255 +- 23); adjacent-bit z = -0.75; consecutive seed distance mean 192.6 (standard error 1.23); pairwise distance 162 to 238; longest run 12; thirds 49.51 / 49.40 / 50.38 %
+verdict:   pass
 
 view:      ecp5-counter-store
 target:    iCEsugar-Pro block-RAM store
@@ -156,7 +166,7 @@ expected:  the upstream signer lints and synthesizes with Yosys and nextpnr-ecp5
 
 view:      resource-fit
 target:    LFE5U-25F-6BG256C
-expected:  synthesis and place-and-route report LUT, flip-flop, sysMEM and timing figures for the signer with four SHA-256 cores, and the design fits the 25F at the stated clock
+expected:  synthesis and place-and-route report LUT, flip-flop, sysMEM and timing figures for the signer with one, two, and four SHA-256 cores, and the design fits the 25F at the stated clock
 
 view:      counter-persistence
 target:    iCEsugar-Pro SPI flash and counter store
@@ -203,8 +213,9 @@ notices. The ECP5 port uses the upstream MIT SHA-256 core and does not use the e
 
 ## Position
 
-The ECP5 port runs on the board with one or four SHA-256 cores and reproduces the reference key
-and both signature forms byte for byte. Its block-RAM store does not persist, its oscillator
-entropy is unmeasured, and its SPI flash store is unimplemented, so the counter-persistence claim
-is recorded as failed. The counter store proof passes on the unchanged upstream RTL. The ESP32-C6
-firmware passes its host and board checks with a flash-backed counter that survives reboot.
+The ECP5 port runs on the board with one, two, or four SHA-256 cores and reproduces the reference
+key and both signature forms byte for byte. Its block-RAM store does not persist, its SPI flash
+store is unimplemented, and its oscillator source has only a 64-seed statistical smoke test, so
+the counter-persistence and trng-entropy claims remain open or failed. The counter store proof
+passes on the unchanged upstream RTL. The ESP32-C6 firmware passes its host and board checks with
+a flash-backed counter that survives reboot.

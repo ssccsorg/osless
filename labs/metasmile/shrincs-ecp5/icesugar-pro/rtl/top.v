@@ -6,6 +6,7 @@ module shrincs_icesugar_pro #(
     parameter CLK_HZ = 25000000,
     parameter BAUD   = 115200,
     parameter CORES  = 1,
+    parameter TEST   = 0,
     parameter [63:0] BUILD_HASH = 64'hecb5b47da8e49366
 ) (
     input  wire clk,
@@ -31,7 +32,7 @@ module shrincs_icesugar_pro #(
     wire        osc_en, osc_bit;
 
     signer_card #(
-        .CLK_HZ(CLK_HZ), .BAUD(BAUD), .CORES(CORES), .TEST(0),
+        .CLK_HZ(CLK_HZ), .BAUD(BAUD), .CORES(CORES), .TEST(TEST),
         .BUILD_HASH(BUILD_HASH), .DIRTY(0), .SUBSTRATE(8'd0), .FRAM_BYTES(0)
     ) u_signer (
         .clk(clk), .rst(rst), .uart_rxd(uart_rxd), .uart_txd(uart_txd),

@@ -4,10 +4,10 @@ The Node Labs SHRINCS signer circuit ported from its Efinix targets to the iCEsu
 (LFE5U-25F-6BG256C). The device is plain digital logic on the FPGA with no processor, firmware, or
 operating system. It is a research artifact for testnet and small-value demonstrations.
 
-The circuit runs on the board. A four-core build produces a 48-byte public key and both SHRINCS
-signature forms, and every byte matches the vendored draft reference when the device's exported
-seed is fed to the reference implementation. The block-RAM key and counter store is volatile by
-design in this phase: reconfiguring the FPGA erases them.
+The circuit runs on the board. One-, two-, and four-core builds produce a 48-byte public key and
+both SHRINCS signature forms, and every byte matches the vendored draft reference when the
+device's exported seed is fed to the reference implementation. The block-RAM key and counter
+store is volatile by design in this phase: reconfiguring the FPGA erases them.
 
 ## Sources and port changes
 
@@ -32,9 +32,11 @@ The port lives beside the copy:
 - `tools/hw_check.py` drives the upstream host protocol through a portable raw serial opener,
   exports the key seed in memory, compares the key and both signatures byte for byte with the
   draft reference, and checks the counter transition. It does not print or store the seed.
-- `Makefile` builds with Yosys, nextpnr-ecp5, and ecppack. `CORES` defaults to 4. The `program`
-  target calls `tools/gates/bench.py flash icesugar-pro`, which uses the flash unit and the
-  board's PB7 release pin.
+- `tools/seed_check.py` samples the ring-oscillator seed source from a TEST image, wipes the key
+  between samples, and prints bias and distance statistics without printing any seed.
+- `Makefile` builds with Yosys, nextpnr-ecp5, and ecppack. `CORES` defaults to 4 and `TEST`
+  defaults to 0. The `program` target calls `tools/gates/bench.py flash icesugar-pro`, which uses
+  the flash unit and the board's PB7 release pin.
 
 A `DCCA` buffer on the reset net was removed after the board did not answer with it; the direct
 reset build answers. The external ECP5 SHA-256 core listed in the topic notes was not used; the
@@ -53,9 +55,11 @@ make program
 python3 tools/hw_check.py
 ```
 
-`make bitstream CORES=1` builds the single-core variant. `make program` requires the gate and the
-attached board; `python3 tools/hw_check.py` resolves the serial port through the same gate. The
-equivalent gate commands are:
+`make bitstream CORES=1` builds the single-core variant and `make bitstream CORES=2` builds the
+two-core variant. `TEST=1` builds the bench image (`shrincs_icesugar_pro_c4_test.bit`) with the
+seed-in window and wipe enabled; it is for the seed statistics below. `make program` requires the
+gate and the attached board; `python3 tools/hw_check.py` resolves the serial port through the same
+gate. The equivalent gate commands are:
 
 ```sh
 python3 ../../../../tools/gates/bench.py check --need all --need cad --need icelink
@@ -72,10 +76,12 @@ programmed through OpenOCD 0.12 also loaded the same bitstream.
 | Build | Yosys LUT4 | FF | DP16KD | CCU2C | PFUMX | L6MUX21 | nextpnr LUT4 | TRELLIS_COMB | Post-route Fmax | Router1 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | CORES=1 | 8,866 | 4,185 | 28 | 687 | 1,201 | 144 | 10,384 / 24,288 (42%) | 10,828 / 24,288 (44%) | 61.60 MHz | 9.42 s |
+| CORES=2 | 10,501 | 4,773 | 36 | 799 | 1,579 | 177 | 12,243 / 24,288 (50%) | 12,735 / 24,288 (52%) | 61.77 MHz | 15.35 s |
 | CORES=4 | 13,005 | 5,951 | 52 | 1,021 | 2,012 | 204 | 15,191 / 24,288 (62%) | 15,775 / 24,288 (64%) | 44.46 MHz | 18.48 s |
 
-Both builds meet the 25 MHz constraint. The four-core build uses 52 of the 56 DP16KD blocks
-(92%); the single-core build uses 28 of 56 (50%). The four-core build is the default.
+All three builds meet the 25 MHz constraint. The four-core build uses 52 of the 56 DP16KD blocks
+(92%), the two-core build 36 (64%), and the single-core build 28 (50%). The four-core build is the
+default.
 
 ## Hardware check
 
@@ -112,7 +118,40 @@ Single-core build measurements:
 | Stateful sign, counter 0 | 40,665 | 1.6 ms | 71.7 ms | 548 |
 | Stateless sign | 118,089,317 | 4,723.6 ms | 5,310.8 ms | 5,777 |
 
-The single-core build also passed every reference and counter check.
+Two-core build measurements from the same check:
+
+| Operation | Device clocks | Device time | Host time | Bytes |
+|---|---:|---:|---:|---:|
+| Key generation, 256-leaf key | 75,592,333 | 3,023.7 ms | 3,286.8 ms | 48-byte seed |
+| Stateful sign, counter 0 | 24,987 | 1.0 ms | 71.8 ms | 548 |
+| Stateless sign | 60,595,535 | 2,423.8 ms | 3,018.0 ms | 5,777 |
+
+The single-core and two-core builds also passed every reference and counter check.
+
+## Seed statistics
+
+A `TEST=1` build exposes the host seed-in window and the wipe command. `tools/seed_check.py`
+samples the ring-oscillator source from that image, wipes the key between samples, exports each
+48-byte seed in memory only, and prints bias and distance statistics. It follows the statistics
+in `upstream/host/seed_check.py` and reuses the raw serial opener from `tools/hw_check.py`.
+
+```sh
+make CORES=4 TEST=1 program   # test image: wipe and seed-in enabled
+python3 tools/seed_check.py --samples 64
+make CORES=4 program          # restore the normal image
+```
+
+The run on 2026-12-16 produced 64 distinct seeds and 64 distinct public keys from 64 samples in
+123 s. Observed: 49.764 % ones over 24,576 bits (z = -0.74); per bit position least 31.2 % and
+most 67.2 %, largest |z| 3.00, positions beyond 4 sigma 0; sum of z^2 over positions 372 against
+384 ± 28; byte chi-square 248 against 255 ± 23; adjacent bits equal 49.759 % (z = -0.75); bits
+differing between consecutive seeds mean 192.6 (standard error 1.23); over all 2,016 pairs least
+162 and most 238; longest run of one value 12; ones in each third 49.51 %, 49.40 %, 50.38 %. The
+sample passes these smoke-test checks: distinct seeds and keys, global and adjacent |z| below 4,
+no bit position beyond 4 sigma, per-position and byte chi-square inside three sigma, and longest
+run below twice log2 of the bit count. The image was then replaced with the normal build.
+
+The threshold is a smoke test for obvious failure; it does not qualify the entropy of the source.
 
 ## Counter proof
 
@@ -137,8 +176,9 @@ serial opener and reuses the upstream `host` modules unmodified. A captured exch
 - The store is block RAM (`FRAM_BYTES=0`, `nv_ram`). Key and counter vanish on reconfiguration;
   no FRAM or SPI flash persistence driver is implemented in this phase. The topic README records
   the counter-persistence claim as failed for this board.
-- The oscillator bank was exercised by making keys, and no entropy estimate or qualification was
-  measured. The upstream limits call the seed source unqualified.
+- The oscillator bank was exercised by making keys and by the 64-seed statistical smoke test
+  above. No entropy estimator or qualification was run, and the upstream limits call the seed
+  source unqualified.
 - One key at a time, testnet scope, no secure boot or bitstream authentication, no side-channel
   hardening, and no stateful restore path. The upstream limits in `upstream/docs/limits.md` apply.
 - BIP39 seed-word derivation is not implemented. The exported 48-byte seed is the raw key seed.
