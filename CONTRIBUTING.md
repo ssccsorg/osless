@@ -8,7 +8,8 @@ The ethos behind these rules is in [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ```
 labs/<lab>/<topic>/   yours, one directory per topic
-libs/<function>/      a shelf you copy from and cite
+tools/<function>/     shared tools and the tool image, copied and cited
+libs/<library>/       shared source libraries, copied and cited
 ```
 
 A topic that needs a pre-built environment adds `container/` beside its code and
@@ -43,10 +44,9 @@ commit message.
 
 ## Shared material
 
-A lab copies what it needs from `libs/` and cites the commit it came from. A
-shelf entry or a shared directory changes through its own pull request. Reaching
-into shared material from another lab is the interference this layout exists to
-prevent.
+A lab copies what it needs from `tools/` or `libs/` and cites the commit it came from. A shared
+tool unit, library, or directory changes through its own pull request. Reaching into shared
+material from another lab is the interference this layout exists to prevent.
 
 ## Write access
 

@@ -23,14 +23,15 @@ Osless is a free-participation repository. A directory is yours once you create 
 
 ```
 labs/<lab>/<topic>/    one person or group, one directory per topic
-libs/<function>/       a shelf, one directory per function
+tools/<function>/      shared tools, gates, and the tool image
+libs/<library>/        shared source libraries
 ```
 
 - `labs/<lab>/` is yours. Open a topic whenever you want; starting one needs no approval. Nobody edits another person's directory.
 - The first topic you set becomes ours; once you set a boundary, you go to the end of it.
 - Changes inside your directory auto-merge through `check`, the only required reviewer. Peer review is on your request.
-- `libs/` is copied, not imported. Copy what you need into your directory, own that copy including its bugs, and cite the commit.
-- A shared topic or a shared shelf entry changes through its own pull request.
+- `tools/` and `libs/` are copied, not imported. Copy what you need into your directory, own that copy including its bugs, and cite the commit.
+- A shared topic, tool unit, or library changes through its own pull request.
 - `www/`, this file, and the root documents are shared: change them through their own pull request.
 - A lab's build reads only from its own directory. A gate is not copied; it runs at a pinned commit and a verdict cites both sides.
 - Make a result reproducible before it is impressive: one board or emulator, one observable behavior, one command, one output, and the exact point where it stopped.

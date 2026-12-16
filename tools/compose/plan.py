@@ -5,7 +5,7 @@
     plan.py example.json --lock
 
 A scenario names roles and the part each role runs on, plus the units every board shares. The
-planner resolves each unit against the shelf and reports what is ready and what is missing, so a
+planner resolves each unit against the tools tree and reports what is ready and what is missing, so a
 combination is assembled from packages instead of written as one script.
 
 The manifest is data:
@@ -22,7 +22,7 @@ The dimensions a role uses are its part, the transport that part flashes over, a
 each step asks for. A unit path names the capability, and the part stays in the manifest, so the
 same unit serves every part that shares the capability.
 
-`--lock` emits the same rows with the content behind each one: the tree oid of `libs/<unit>` at
+`--lock` emits the same rows with the content behind each one: the tree oid of `tools/<unit>` at
 HEAD, and the blob and mode of every file in it. A copy somewhere else compares against that tree,
 so the citation survives a rebase of this repository and does not depend on where the copy lives.
 A unit with no tree is a lock that cannot be checked, so the command fails rather than emit it.
@@ -33,8 +33,8 @@ import os
 import subprocess
 import sys
 
-SHELF = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ROOT = os.path.dirname(SHELF)
+TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(TOOLS)
 
 
 def rows(manifest: dict) -> list[tuple[str, str, str]]:
@@ -50,14 +50,14 @@ def rows(manifest: dict) -> list[tuple[str, str, str]]:
 def plan(manifest: dict) -> list[dict]:
     found = []
     for scope, part, unit in rows(manifest):
-        path = os.path.join(SHELF, unit)
+        path = os.path.join(TOOLS, unit)
         found.append(
             {
                 'scope': scope,
                 'part': part,
                 'unit': unit,
                 'ready': os.path.exists(path),
-                'path': os.path.relpath(path, SHELF) if os.path.exists(path) else '',
+                'path': os.path.relpath(path, TOOLS) if os.path.exists(path) else '',
             }
         )
     return found
@@ -93,7 +93,7 @@ def lock(manifest: dict) -> tuple[str, list[dict], list[str]]:
         row['gate'] = None
         if not row['ready']:
             continue
-        tree = git('rev-parse', f'{commit}:libs/{row["unit"]}') if commit else ''
+        tree = git('rev-parse', f'{commit}:tools/{row["unit"]}') if commit else ''
         if not tree:
             unresolved.append(row['unit'])
             continue
@@ -129,7 +129,7 @@ def main() -> int:
     if want_lock:
         commit, found, unresolved = lock(manifest)
         for unit in unresolved:
-            print(f'compose: no tree for {unit}; the shelf is not a git checkout here', file=sys.stderr)
+            print(f'compose: no tree for {unit}; the tools tree is not a git checkout here', file=sys.stderr)
         print(json.dumps({'commit': commit, 'units': found}, indent=2))
         return 0 if not unresolved and all(row['ready'] for row in found) else 1
 

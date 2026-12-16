@@ -33,7 +33,7 @@ The port lives beside the copy:
   exports the key seed in memory, compares the key and both signatures byte for byte with the
   draft reference, and checks the counter transition. It does not print or store the seed.
 - `Makefile` builds with Yosys, nextpnr-ecp5, and ecppack. `CORES` defaults to 4. The `program`
-  target calls `libs/gates/bench.py flash icesugar-pro`, which uses the shelf flash unit and the
+  target calls `tools/gates/bench.py flash icesugar-pro`, which uses the flash unit and the
   board's PB7 release pin.
 
 A `DCCA` buffer on the reset net was removed after the board did not answer with it; the direct
@@ -42,7 +42,7 @@ port maps the upstream `rtl/sha_core.v` onto ECP5 block RAM.
 
 ## Build and run
 
-Run from this directory with the CAD tools, `icesprog`, and Python on `PATH` (or in the toolbox
+Run from this directory with the CAD tools, `icesprog`, and Python on `PATH` (or in the tools
 `cad` image):
 
 ```sh
@@ -58,13 +58,13 @@ attached board; `python3 tools/hw_check.py` resolves the serial port through the
 equivalent gate commands are:
 
 ```sh
-python3 ../../../../libs/gates/bench.py check --need all --need cad --need icelink
-python3 ../../../../libs/gates/bench.py flash icesugar-pro --bitstream build/shrincs_icesugar_pro_c4.bit
+python3 ../../../../tools/gates/bench.py check --need all --need cad --need icelink
+python3 ../../../../tools/gates/bench.py flash icesugar-pro --bitstream build/shrincs_icesugar_pro_c4.bit
 python3 tools/hw_check.py --timeout 120
 ```
 
 `make lint` uses Verilator 5.055 on the host. The build uses Yosys 0.71+230 and nextpnr-ecp5
-0.11.1-152. The board was configured with `icesprog` 1.1b through the shelf flash unit; a SVF
+0.11.1-152. The board was configured with `icesprog` 1.1b through the flash unit; a SVF
 programmed through OpenOCD 0.12 also loaded the same bitstream.
 
 ## Measured resources

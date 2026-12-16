@@ -2,8 +2,8 @@
 
     python3 test_plan.py
 
-The gap manifest names one unit that is not on the shelf, so the missing path is exercised by a
-file rather than by a shelf missing something today.
+The gap manifest names one unit that is not in the tools tree, so the missing path is exercised by a
+file rather than by the tree missing something today.
 """
 
 import json
@@ -47,7 +47,7 @@ def main() -> int:
             print(f'plan: {row["unit"]} lists no files', file=sys.stderr)
             return 1
         expected = subprocess.run(
-            ['git', '-C', ROOT, 'rev-parse', f'{body["commit"]}:libs/{row["unit"]}'],
+            ['git', '-C', ROOT, 'rev-parse', f'{body["commit"]}:tools/{row["unit"]}'],
             capture_output=True, text=True).stdout.strip()
         if row['tree'] != expected:
             print(f'plan: {row["unit"]} names {row["tree"]} and git names {expected}',

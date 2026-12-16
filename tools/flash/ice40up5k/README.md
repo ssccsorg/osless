@@ -2,7 +2,7 @@
 
 Writes a bitstream into an iCE40 part through the programmer on the board.
 
-Needs `icesprog` and `perl`, both in the toolbox image: `icesprog` ships with OSS CAD Suite.
+Needs `icesprog` and `perl`, both in the tools image: `icesprog` ships with OSS CAD Suite.
 Outside the image, put it on `PATH`; the version checked on hardware is 1.1b. Takes a bitstream
 and, when the caller wants the
 part released into it, the pin the programmer holds the part in reset with, plus the settle the
