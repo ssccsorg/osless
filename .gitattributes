@@ -7,3 +7,7 @@ tools/** linguist-documentation
 libs/** linguist-documentation
 .github/** linguist-documentation
 run.sh linguist-documentation
+# A copied upstream snapshot or reference implementation is vendored, so the language breakdown
+# counts the code a lab owns.
+labs/metasmile/shrincs-ecp5/icesugar-pro/upstream/** linguist-vendored
+labs/metasmile/shrincs-ecp5/esp32-c6/ref/** linguist-vendored

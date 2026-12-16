@@ -79,10 +79,12 @@ capture's file name, so a topic with two views ingests each into its own block.
 ## Builds
 
 A lab's build reads only from its own directory. Nothing outside it is an input,
-so a change elsewhere cannot silently alter a result. What a lab needs from
-`tools/` or `libs/` it copies in and cites. What it runs from `tools/gates` it does
-not copy: a verdict cites the gate commit and the lab commit, so two labs compare
-without sharing a build.
+so a change elsewhere cannot silently alter a result. A copied upstream snapshot
+or reference implementation keeps its source note and is marked `linguist-vendored`
+in `.gitattributes`, so the language breakdown counts the lab's own code. What a
+lab needs from `tools/` or `libs/` it copies in and cites. What it runs from
+`tools/gates` it does not copy: a verdict cites the gate commit and the lab commit,
+so two labs compare without sharing a build.
 
 ## Containers
 
