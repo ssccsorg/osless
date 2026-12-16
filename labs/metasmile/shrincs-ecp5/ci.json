@@ -40,7 +40,7 @@
       "id": "c6-hw",
       "runner": "ubuntu-latest",
       "platform": "linux/amd64",
-      "image": "toolbox",
+      "image": "tools",
       "target": "hw-check-c6",
       "scope": "hardware",
       "device": "esp32-c6",

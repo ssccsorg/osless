@@ -5,7 +5,7 @@
 # USB bus, which a Linux host can pass through and other hosts cannot.
 #
 # A caller builds a stage with --target: core holds the apt tools, cad adds OSS CAD Suite, riscv adds
-# the newlib toolchain, spike, and pk, rust adds the bare-metal targets, and toolbox, the default,
+# the newlib toolchain, spike, and pk, rust adds the bare-metal targets, and tools, the default,
 # adds the Xtensa toolchain and the flashers.
 
 FROM debian:bookworm-slim AS core
@@ -154,10 +154,10 @@ RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
     && rustup target add thumbv7em-none-eabihf riscv32imac-unknown-none-elf \
     && rustup component add rust-src llvm-tools-preview
 
-FROM rust AS toolbox
+FROM rust AS tools
 
 # The Xtensa toolchain and the flashers. espup writes /root/export-esp.sh, which
-# libs/toolchain/esp32-s3 sources when the linker is not already on the path.
+# tools/toolchain/esp32-s3 sources when the linker is not already on the path.
 RUN cargo install --locked espup espflash probe-rs-tools \
     && espup install \
     && test -f /root/export-esp.sh

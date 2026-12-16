@@ -34,7 +34,7 @@ BAUDRATE = 115200
 def gate_path():
     here = HERE
     while True:
-        candidate = os.path.join(here, "libs", "gates", "bench.py")
+        candidate = os.path.join(here, "tools", "gates", "bench.py")
         if os.path.isfile(candidate):
             return candidate
         parent = os.path.dirname(here)
@@ -48,7 +48,7 @@ def resolve_port(port):
         return port
     gate = gate_path()
     if gate is None:
-        raise SystemExit("hw_check: pass --port or run from an osless checkout with libs/gates/bench.py")
+        raise SystemExit("hw_check: pass --port or run from an osless checkout with tools/gates/bench.py")
     import subprocess
 
     result = subprocess.run([sys.executable, gate, "port", BOARD], capture_output=True, text=True)

@@ -19,7 +19,7 @@ host tools used to flash, drive, and verify the board.
 - `tests/reference_vectors.rs`, `tests/signer.rs`, and `tests/store.rs` compare
   the core against the vendored BIP 363 vectors and exercise the persistent
   state machine on a simulated NOR flash.
-- `tools/hw_check.py` resolves the serial port through `libs/gates/bench.py`
+- `tools/hw_check.py` resolves the serial port through `tools/gates/bench.py`
   and drives the UART protocol. The gate also owns flashing and boot capture.
 - `ref/shrincs-bip/` is the unmodified vendored reference described in
   `ref/shrincs-bip/VENDORED.md`.
@@ -124,13 +124,13 @@ Build, resolve the port by USB identity, and flash through the central gate:
 
 ```sh
 cargo build --release --target riscv32imac-unknown-none-elf --bin shrincs-c6
-python3 ../../../../libs/gates/bench.py flash esp32-c6 \
+python3 ../../../../tools/gates/bench.py flash esp32-c6 \
   --elf target/riscv32imac-unknown-none-elf/release/shrincs-c6
 ```
 
-`libs/gates/bench.py` checks `10c4:ea60` (CP2102N USB-UART bridge) and
+`tools/gates/bench.py` checks `10c4:ea60` (CP2102N USB-UART bridge) and
 `303a:1001` (ESP32-C6 native USB serial/JTAG) against `boards.json` on every
-call. `python3 ../../../../libs/gates/bench.py port esp32-c6` prints the
+call. `python3 ../../../../tools/gates/bench.py port esp32-c6` prints the
 resolved port; `--port` overrides it.
 
 Run the hardware vector and protocol check:
@@ -143,9 +143,9 @@ Erase the owned flash region to exercise the TRNG first-boot path and capture
 the boot output through the gate:
 
 ```sh
-PORT=$(python3 ../../../../libs/gates/bench.py port esp32-c6)
+PORT=$(python3 ../../../../tools/gates/bench.py port esp32-c6)
 espflash erase-region --chip esp32c6 --port "$PORT" 0x400000 0x10000
-python3 ../../../../libs/gates/bench.py capture esp32-c6 --seconds 60 --until ready
+python3 ../../../../tools/gates/bench.py capture esp32-c6 --seconds 60 --until ready
 ```
 
 `hw_check.py` compares firmware public keys and signatures with the vendored

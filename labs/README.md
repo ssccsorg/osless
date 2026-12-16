@@ -9,7 +9,7 @@ labs/<lab>/<topic>/
 The topic directory is the unit of ownership. Whoever starts it introduces the
 work in its own `README.md`, in their own words, and answers for it.
 
-Shared material lives in `libs/`, one directory per function.
+Shared material lives in `tools/` and `libs/`, one directory per function.
 
 Names sort lexicographically, so there is no numbering to maintain and a new
 directory never collides with an old one. Recency is not encoded in the name; the
@@ -80,9 +80,9 @@ capture's file name, so a topic with two views ingests each into its own block.
 
 A lab's build reads only from its own directory. Nothing outside it is an input,
 so a change elsewhere cannot silently alter a result. What a lab needs from
-`libs/` it copies in and cites. What it runs from `libs/gates` it does not copy:
-a verdict cites the gate commit and the lab commit, so two labs compare without
-sharing a build.
+`tools/` or `libs/` it copies in and cites. What it runs from `tools/gates` it does
+not copy: a verdict cites the gate commit and the lab commit, so two labs compare
+without sharing a build.
 
 ## Containers
 
@@ -113,12 +113,12 @@ joins the cells from every topic and selects the ones a change touched.
 {"cells": [{"id": "gate", "runner": "ubuntu-latest", "image": "topic", "target": "lint test", "scope": "software"}]}
 ```
 
-`image` is `topic` for the topic's own container, or a stage of `toolbox`: `core`,
-`cad`, `rust`, or `toolbox`. `scope` is `software`, which CI runs, or `hardware`,
+`image` is `topic` for the topic's own container, or a stage of the tool image under `tools/`:
+`core`, `cad`, `riscv`, `rust`, or `tools`. `scope` is `software`, which CI runs, or `hardware`,
 which stays in the map for a bench. `platform` defaults to `linux/amd64`, and
 `device` and `transport` name the part a cell builds or drives.
 
-A change under a topic's directory selects that topic; a change under `toolbox/`,
+A change under a topic's directory selects that topic; a change under `tools/`,
 `libs/`, or `.github/` selects every topic. A topic with a `ci.json` leaves the
 legacy lab loop in `deploy.yml`.
 

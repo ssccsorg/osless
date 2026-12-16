@@ -16,7 +16,7 @@ CORES     ?= 4
 NAME      := shrincs_icesugar_pro_c$(CORES)
 DEVICE    ?= --25k --package CABGA256 --speed 6
 LPF       := $(RTL)/pins.lpf
-GATE      ?= ../../../../libs/gates/bench.py
+GATE      ?= ../../../../tools/gates/bench.py
 GATE_PATH := $(shell python3 $(GATE) path 2>/dev/null)
 ifneq ($(GATE_PATH),)
 export PATH := $(GATE_PATH)

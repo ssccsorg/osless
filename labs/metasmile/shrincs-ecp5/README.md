@@ -23,15 +23,15 @@ BIP reference, and the counter survives reboot. Details are in `esp32-c6/README.
 
 ## Shared bench gate
 
-The phases use the central gate `libs/gates/bench.py` for board work. The gate reads
-`libs/gates/boards.json` for USB identities and transports and `libs/gates/tools.tsv` for the tool
-ledger. It resolves serial ports through `libs/identity/device/resolve.py`, flashes through
-`libs/flash/icesprog` and `libs/flash/espflash`, and captures consoles through
-`libs/console/capture.py`. The topic Makefile takes its tool search path from the gate and calls
+The phases use the central gate `tools/gates/bench.py` for board work. The gate reads
+`tools/gates/boards.json` for USB identities and transports and `tools/gates/tools.tsv` for the tool
+ledger. It resolves serial ports through `tools/identity/device/resolve.py`, flashes through
+`tools/flash/icesprog` and `tools/flash/espflash`, and captures consoles through
+`tools/console/capture.py`. The topic Makefile takes its tool search path from the gate and calls
 the gate for hardware targets. The gate is not copied into the topic; a verdict cites the gate
-commit and the lab commit. Build tools come from the toolbox image stages selected by `ci.json`.
+commit and the lab commit. Build tools come from the tools image stages selected by `ci.json`.
 
-`libs/` is the source shelf the gate delegates to; `toolbox/` is the pinned container image that
+The `tools/` tree holds the units the gate delegates to and the pinned container image that
 carries compilers, OSS CAD Suite, and flashers. The gate is the single invocation and gating entry
 point for both phases.
 
@@ -186,7 +186,7 @@ expected:  12-word seed derivation matches BIP39 vectors
 
 The topic carries both phase trees with their RTL, constraints, test vectors, measurement records,
 and reproduction commands. Phase 1's artifact is `icesugar-pro/`; phase 2's artifact is
-`esp32-c6/`. The shared bench gate lives in `libs/gates/`. The signer output is checked against
+`esp32-c6/`. The shared bench gate lives in `tools/gates/`. The signer output is checked against
 the BIP 363 reference implementation; BIP39 seed-word derivation is not implemented.
 
 ## Boundaries

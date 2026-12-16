@@ -1,0 +1,17 @@
+# tool|kind|scope|where|why
+# The gate checks tools by scope. `all` is checked by `bench.py check`; a topic adds
+# the scopes its targets need, for example `--need cad --need rust --need icelink`.
+python3|path|all|system or tools image|runs the gate and topic host tools
+perl|path|all|system or tools image|bounds the programmer calls in the flash unit
+cargo|path|rust|rustup or tools image|builds and tests the ESP32-C6 crate
+rustc|path|rust|rustup or tools image|compiles the ESP32-C6 crate
+yosys|path|cad|OSS CAD Suite or tools image|synthesizes ECP5 logic
+nextpnr-ecp5|path|cad|OSS CAD Suite or tools image|places and routes an ECP5 image
+ecppack|path|cad|OSS CAD Suite or tools image|packs an ECP5 config into a bitstream or SVF
+verilator|path|cad|OSS CAD Suite or tools image|lints the ECP5 RTL
+icesprog|path|icelink|iCESugar programmer or tools image|writes a bitstream and drives the iCELink reset pin
+openocd|path|jtag|Homebrew or tools image|programs an ECP5 SVF over CMSIS-DAP
+espflash|path|usb-serial|cargo install or tools image|flashes an ESP32 image over serial
+sby|path|proof|OSS CAD Suite or tools image|runs the counter store proof
+bitwuzla|path|proof|OSS CAD Suite or tools image|solves the proof layers
+yices|path|proof|OSS CAD Suite or tools image|solves the cover and counterexample layers

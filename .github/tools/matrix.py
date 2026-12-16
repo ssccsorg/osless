@@ -12,7 +12,7 @@ A cell states:
 
     id         unique in the topic
     runner     the GitHub runner label
-    image      `topic` for the topic's container, or a toolbox stage
+    image      `topic` for the topic's container, or a tools stage
     target     the make targets the cell runs
     scope      `software`, or `hardware` for a cell that needs a board
     platform   the build platform, default linux/amd64
@@ -20,9 +20,9 @@ A cell states:
     transport  optional, how the cell talks to the part
 
 A change under `labs/<lab>/<topic>/` selects that topic. A change under
-`toolbox/`, `libs/`, or `.github/` selects every topic, because the shelf or the
-plan itself moved. No changed file selects every topic, which is what a manual
-run uses.
+`tools/`, `libs/`, or `.github/` selects every topic, because shared units,
+shared libraries, or the plan itself moved. No changed file selects every topic,
+which is what a manual run uses.
 """
 
 import argparse
@@ -32,9 +32,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 REQUIRED = ("id", "runner", "image", "target", "scope")
-IMAGES = {"topic", "core", "cad", "riscv", "rust", "toolbox"}
+IMAGES = {"topic", "core", "cad", "riscv", "rust", "tools"}
 SCOPES = {"software", "hardware"}
-SHARED = ("toolbox/", "libs/", ".github/")
+SHARED = ("tools/", "libs/", ".github/")
 KEEP = ("id", "runner", "image", "target", "scope", "platform", "device", "transport")
 
 

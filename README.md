@@ -9,8 +9,8 @@ The page is the summary for a visitor. This file is the working model.
 
 ```
 labs/<lab>/<topic>/    one person or group, one directory per topic
-libs/<capability>/     a shelf, shared implementations
-toolbox/               one image with the tools installed
+tools/<capability>/    shared tools, gates, and the tool image
+libs/<library>/        shared source libraries
 labs-space/            the projection of lab records, served at space.osless.net
 ```
 
@@ -27,11 +27,11 @@ What a contribution is judged by is in [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## Copy and cite
 
-A utility is copied. Take what you need into your directory, own that copy
+A unit or library is copied. Take what you need into your directory, own that copy
 including its bugs, and cite the commit it came from.
 
 ```
-source: libs/uart @ 9f2c1ab
+source: tools/console @ 9f2c1ab
 ```
 
 A gate is not copied. A lab that edits its own verifier can pass itself, so a gate
@@ -49,23 +49,23 @@ instrument.
 
 Three rules follow.
 
-- A shelf entry names a capability first. A shared file carries no part name;
-  an implementation for one part sits under the part's official name,
-  `libs/toolchain/esp32-s3`, not a vendor's product line.
+- A unit names a capability first. A shared file carries no part name; an
+  implementation for one part sits under the part's official name,
+  `tools/toolchain/esp32-s3`, not a vendor's product line.
 - A build reads only from its own directory. Nothing outside is an input.
 - Shared material changes through its own pull request.
 
-## Shelf and image
+## Tools and image
 
-A shelf entry is source a lab copies and owns. Put a file there when a lab would open it, edit it,
-and answer for the copy.
+A unit in `tools/` or a library in `libs/` is source a lab copies and owns. Put a file there when a
+lab would open it, edit it, and answer for the copy.
 
-The toolbox is an environment: one image with the compilers, emulators, and flashers installed.
+The tool image is an environment: one image with the compilers, emulators, and flashers installed.
 Put a program there when a lab would install it and never read it.
 
-The two are pinned differently. A shelf entry has no version, and the commit is the lockfile. The
-image has a digest, and the digest is the lockfile. A fix in a copy stays in the copy; a fix in the
-image reaches every lab at once.
+The two are pinned differently. A unit has no version, and the commit is the lockfile. The image
+has a digest, and the digest is the lockfile. A fix in a copy stays in the copy; a fix in the image
+reaches every lab at once.
 
 ## Why one repository
 
@@ -92,7 +92,8 @@ One required check, no approval. `check` reads the diff: the site rules under
 www/                                the site, one HTML file
 labs/metasmile/execution-witness/   external observer for timing and control flow
 labs/README.md                      record format and target contract
-libs/                               shared material, copied and cited
+tools/                              shared tools, gates, and the tool image
+libs/                               shared source libraries, copied and cited
 labs-space/                         the projection of lab records, and its tests
 CODE_OF_CONDUCT.md                  what a contribution is judged by
 CONTRIBUTING.md                     the gate and the paths
@@ -107,10 +108,10 @@ the page can execute. `python3 -m http.server 4321 --directory www` serves it.
 
 ## Supporting infrastructure
 
-The project's source is `labs/`. Everything else is support: `libs/` is the shelf a lab copies
-from, `www/` and `labs-space/` serve the record, `toolbox/` carries the environment, and `.github/`
-and the root script run the checks. None of it is counted in any measure of the project's code
-volume.
+The project's source is `labs/`. Everything else is support: `tools/` carries the shared tools, the
+bench gate, and the tool image, `libs/` carries the shared source libraries, `www/` and
+`labs-space/` serve the record, and `.github/` and the root script run the checks. None of it is
+counted in any measure of the project's code volume.
 
 ## Publishing
 

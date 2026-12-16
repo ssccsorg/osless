@@ -10,9 +10,9 @@
     bench.py capture BOARD --seconds N [--until TEXT] [--out FILE] [--port PATH]
 
 The board table is boards.json and the tool ledger is tools.tsv in this directory.
-Ports are enumerated by libs/identity/device/resolve.py; no device path, port, or disk
-number is stored. Flashing delegates to libs/flash/icesprog or libs/flash/espflash and
-capture delegates to libs/console/capture.py.
+Ports are enumerated by tools/identity/device/resolve.py; no device path, port, or disk
+number is stored. Flashing delegates to tools/flash/icesprog or tools/flash/espflash and
+capture delegates to tools/console/capture.py.
 """
 
 import argparse
@@ -26,11 +26,11 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-LIBS = HERE.parent
-RESOLVE = LIBS / "identity" / "device" / "resolve.py"
-CAPTURE = LIBS / "console" / "capture.py"
-FLASH_ICESPROG = LIBS / "flash" / "icesprog" / "flash.sh"
-FLASH_ESPFLASH = LIBS / "flash" / "espflash" / "flash.sh"
+ROOT = HERE.parent
+RESOLVE = ROOT / "identity" / "device" / "resolve.py"
+CAPTURE = ROOT / "console" / "capture.py"
+FLASH_ICESPROG = ROOT / "flash" / "icesprog" / "flash.sh"
+FLASH_ESPFLASH = ROOT / "flash" / "espflash" / "flash.sh"
 BOARDS = HERE / "boards.json"
 TOOLS = HERE / "tools.tsv"
 OSS_CAD_SUITE = Path(os.environ.get("OSS_CAD_SUITE", str(Path.home() / "oss-cad-suite")))
