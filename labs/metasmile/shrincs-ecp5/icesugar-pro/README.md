@@ -49,6 +49,9 @@ The port lives beside the copy:
   and counter, and checks the next stateful signature at counter 45. It never prints the seed.
 - `tools/seed_check.py` samples the ring-oscillator seed source from a TEST image, wipes the key
   between samples, and prints bias and distance statistics without printing any seed.
+- `tools/entropy_check.py` reads the test-only `SOURCE_RAW` register, which returns the 32 newest
+  samples of the seed-source bit, and prints bias, within-word lag equality, longest run, and IID,
+  lag, and Markov min-entropy estimates against stated thresholds. It does not change the key.
 - `Makefile` builds with Yosys, nextpnr-ecp5, and ecppack. `CORES` defaults to 4 and `TEST`
   defaults to 0. The `program` target calls `tools/gates/bench.py flash icesugar-pro`, which uses
   the flash unit and the board's PB7 release pin. The topic Makefile's `hw-check-ecp5` and
@@ -149,11 +152,14 @@ topic directory, the hardware checks are:
 ```sh
 make -C labs/metasmile/shrincs-ecp5 hw-check-ecp5
 make -C labs/metasmile/shrincs-ecp5 persist-check-ecp5
+make -C labs/metasmile/shrincs-ecp5 entropy-check-ecp5
 ```
 
-Both targets wipe the flash journal with the TEST image and program the normal image first.
-`hw-check-ecp5` runs `tools/hw_check.py`, which requires a blank store; `persist-check-ecp5` runs
-`tools/persist_check.py` with the normal bitstream for the reconfiguration step. To wipe the store
+The check and persistence targets wipe the flash journal with the TEST image and program the
+normal image first. `hw-check-ecp5` runs `tools/hw_check.py`, which requires a blank store;
+`persist-check-ecp5` runs `tools/persist_check.py` with the normal bitstream for the
+reconfiguration step. `entropy-check-ecp5` programs the TEST image, runs the raw-source
+measurement, and restores the normal image without touching the key or counter. To wipe the store
 manually, program a `TEST=1` image, run
 `python3 tools/persist_check.py --wipe-only`, then program the normal image again. The equivalent
 gate commands are:
@@ -283,6 +289,42 @@ ones in each third 48.84 %, 50.65 %, 49.58 %. The image was then replaced with t
 
 The threshold is a smoke test for obvious failure; it does not qualify the entropy of the source.
 
+## Entropy measurement
+
+`tools/entropy_check.py` reads the test-only `SOURCE_RAW` register while `SOURCE_RUN` keeps the
+ring oscillators running. Each read returns the 32 newest samples of the bit the seed source folds
+into a seed bit at 25 MHz, so each word is 32 consecutive samples and the words are separated by
+UART round trips. The check runs on the TEST image and does not change the key.
+
+Acceptance criteria: bit balance and adjacent-sample equality within 1 percentage point of 50 %;
+within-word lag equality, lags 1 to 31, within 2 points of 50 %; per-position share within 5 sigma;
+longest run of one value at most log2(total bits) + 20; IID, lag, and Markov min-entropy estimates
+at least 0.9 bits per raw sample.
+
+```sh
+make -C labs/metasmile/shrincs-ecp5 entropy-check-ecp5 CORES=4
+```
+
+Run on 2026-12-16 with the four-core TEST image:
+
+```text
+port: /dev/cu.usbmodem321302 raw words: 32768 (1048576 bits) in 108 s
+ones: 50.076 % (deviation +0.076 points, z = +1.55; limit 1 point)
+per bit position in a word: least 49.50 %, most 50.53 %, largest |z| 1.93 (limit 5)
+adjacent samples equal: 50.108 % (deviation +0.108 points, z = +2.18; limit 1 point)
+within-word lag equality, lags 1 to 31: largest deviation 0.797 points at lag 7 (z = -14.42; limit 2 points)
+longest run of one value: 19 (limit 40)
+min-entropy estimates: iid 0.998, lag 0.977, Markov 0.995 bits per raw sample (limit 0.9)
+entropy_check: PASS
+```
+
+The within-word lag test detects a small periodic structure: equal pairs at lag 7 are 0.797 points
+below 50 %, a 14.4-sigma effect at this sample size. The deviation stays below the 2-point limit
+and the entropy estimates stay above 0.9 bits per raw sample, but the structure is a property of
+the ring bank at the 25 MHz sampling clock rather than sampling noise. The measurement covers the
+sampled raw bit; it does not prove entropy quality, cover temperature, voltage, or aging, or test
+the 1,024-sample fold. The 64-seed test covers the fold and key path at smoke-test strength.
+
 ## Counter proof
 
 `upstream/formal/run.sh proof` checks `rtl/store.v` unchanged with SymbiYosys (`sby`
@@ -306,9 +348,11 @@ serial opener and reuses the upstream `host` modules unmodified. A captured exch
 - The store is a journal in the on-board W25Q256JV flash at 4 MiB. The key and counter survive
   reconfiguration and bitstream rewrites at offset 0. Chip erase, journal erasure, flash faults,
   and rollback by a host with flash access are the failure modes described under Flash store.
-- The oscillator bank was exercised by making keys and by the 64-seed statistical smoke test
-  above. No entropy estimator or qualification was run, and the upstream limits call the seed
-  source unqualified.
+- The oscillator bank passes the bias and min-entropy thresholds under Entropy measurement on one
+  board at room conditions, with a measured 0.797-point lag 7 deviation below the 2-point limit.
+  The 1,024-sample fold is covered only by the 64-seed smoke test, the upstream limits call the seed
+  source unqualified, and temperature, voltage, aging, and physical characterisation were not
+  tested.
 - One key at a time, testnet scope, no secure boot or bitstream authentication, no side-channel
   hardening, and no stateful restore path. The upstream limits in `upstream/docs/limits.md` apply.
 - BIP39 seed-word derivation is not implemented. The exported 48-byte seed is the raw key seed.
