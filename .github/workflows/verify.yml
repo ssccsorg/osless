@@ -4,16 +4,19 @@ name: Verify a lab from its cells
 # matrix job per cell and runs each cell in docker. A cell that needs a board
 # stays in the file as scope: hardware and is left to a bench.
 #
-# Docker build cache lives in the Actions cache, one scope per toolbox image, and a single cell per
-# image exports it. The scope holds the stage layers, and a second cell of the same image imports
-# them instead of building them again.
+# Docker build cache lives in a container registry at ghcr.io/ssccsorg/osless-cache, one tag
+# per toolbox image stage, and a single cell per image exports it. The Actions cache was the first
+# choice and it did not serve these builds: each cell imported its scope and still ran every
+# stage, while the repository filled to the cap with layer generations nobody read. A registry
+# holds the layers without a size cap and deduplicates by digest, so a stage is stored once
+# however many runs wrote it.
+#
+# Only the cell that owns an image exports, and only a run with a write token does. A pull
+# request reads the published cache and never writes it.
 #
 # The topic container is built without a cache. Its apt layer is not served back even when the
 # cache manifest imports, which was measured twice: the layer ran for half a minute with the same
 # base digest and the same instruction. Caching it only added an import and an export.
-#
-# The Actions cache is capped per repository and evicted least-recently-used, so a stage that
-# outgrows the budget moves to a registry cache (type=registry) rather than competing with the rest.
 
 on:
   push:
@@ -24,6 +27,7 @@ on:
 
 permissions:
   contents: read
+  packages: write
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -77,6 +81,13 @@ jobs:
       - uses: docker/setup-buildx-action@v3
         if: matrix.image != 'topic'
 
+      - uses: docker/login-action@v3
+        if: matrix.image != 'topic'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Toolbox image
         if: matrix.image != 'topic'
         uses: docker/build-push-action@v6
@@ -86,8 +97,8 @@ jobs:
           platforms: ${{ matrix.platform }}
           load: true
           tags: osless/toolbox:${{ matrix.image }}
-          cache-from: type=gha,scope=toolbox-${{ matrix.image }}
-          cache-to: ${{ matrix.cache_to == 'true' && format('type=gha,mode=max,scope=toolbox-{0}', matrix.image) || '' }}
+          cache-from: type=registry,ref=ghcr.io/ssccsorg/osless-cache:${{ matrix.image }}
+          cache-to: ${{ matrix.cache_to == 'true' && github.event_name != 'pull_request' && format('type=registry,ref=ghcr.io/ssccsorg/osless-cache:{0},mode=max', matrix.image) || '' }}
 
       - name: Toolbox cell
         if: matrix.image != 'topic'
