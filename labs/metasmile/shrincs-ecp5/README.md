@@ -13,8 +13,9 @@ Phase 1 is in `icesugar-pro/`. The port uses the upstream signer RTL and its own
 replaces the Efinix oscillator bank with an ECP5 LUT4 ring bank, and keeps the key and counter in
 a journal in the board's W25Q256JV SPI flash. One-, two-, and four-core builds fit the LFE5U-25F
 and sign on the board; the key and counter survive reconfiguration and sector compaction. A TEST
-image wipes the store and samples the ring-oscillator source for a 64-seed statistical smoke
-test. Details, flash layout, timing, and limits are in `icesugar-pro/README.md`.
+image wipes the store, samples the ring-oscillator source for a 64-seed statistical smoke test,
+and exposes the raw source bit for a 1,048,576-sample entropy measurement. Details, flash layout,
+timing, and limits are in `icesugar-pro/README.md`.
 
 Phase 2 is in `esp32-c6/`. The crate pins `shrincs` 0.2.0, keeps its own `Cargo.lock`, and builds a
 `riscv32imac-unknown-none-elf` firmware with `esp-hal` and `esp-storage`. Its raw flash region at
@@ -85,7 +86,7 @@ bytes to one DP16KD; before it the same buffer used 4,608 flip-flops and 4,595 L
   driven through `USRMCLK` with `MASTER_SPI_PORT` and `SLAVE_SPI_PORT` disabled; the board still
   boots from the same flash. The key and counter survive reconfiguration; a TEST image wipes
   them. Phase 2 on the ESP32-C6 keeps its own flash-backed counter store.
-- Seed source: upstream uses eight ring oscillators of different lengths, sampled by the clock and XORed; its limits note calls the source unqualified, with one liveness check and no entropy estimate. ECP5 has no TRNG primitive, so the Efinix `EFX_LUT4` bank is replaced with an ECP5 LUT4 bank in `rtl/ro_bank_ecp5.v`. It was exercised by making keys and by a 64-seed statistical smoke test recorded under runs; no entropy qualification was measured.
+- Seed source: upstream uses eight ring oscillators of different lengths, sampled by the clock and XORed; its limits note calls the source unqualified, with one liveness check and no entropy estimate. ECP5 has no TRNG primitive, so the Efinix `EFX_LUT4` bank is replaced with an ECP5 LUT4 bank in `rtl/ro_bank_ecp5.v`. It was exercised by making keys, by a 64-seed statistical smoke test, and by a 1,048,576-sample bias and min-entropy measurement recorded under runs; the measurement passes its stated threshold and shows a small within-word lag structure at lag 7.
 - Host link: the on-board iCELink provides USB CDC. The ECP5 port uses the upstream `regio` UART protocol at 115200 8N1. `tools/hw_check.py` supplies a portable raw serial opener and calls the upstream host modules unmodified.
 - Toolchain: ECP5 uses Yosys, nextpnr-ecp5, ecppack, and Verilator. The proof uses SymbiYosys with yosys, bitwuzla, and yices. Phase 2 uses Cargo and espflash.
 
@@ -136,6 +137,15 @@ command:   make -C labs/metasmile/shrincs-ecp5 seed-check-ecp5
 expected:  the TEST image samples the ring-oscillator seed source, prints no seed, and meets the stated smoke-test thresholds
 observed:  64 seeds in 124 s on the flash-store TEST image: 64 distinct seeds and public keys; 49.691 % ones (z = -0.97); largest per-position |z| 3.50, none beyond 4 sigma; sum of z^2 over positions 428 (384 +- 28); byte chi-square 212 (255 +- 23); adjacent-bit z = +0.68; consecutive seed distance mean 193.3 (standard error 1.23); pairwise distance 156 to 226; longest run 13; thirds 48.84 / 50.65 / 49.58 %
 verdict:   pass
+
+view:      ecp5-trng-entropy
+target:    iCEsugar-Pro TEST image ring-oscillator bank
+toolchain: Python 3, upstream shrincs host modules, Yosys 0.71+230, nextpnr-ecp5 0.11.1-152, icesprog 1.1b
+command:   make -C labs/metasmile/shrincs-ecp5 entropy-check-ecp5 CORES=4
+expected:  oscillator output is sampled and its entropy and bias are measured against a stated acceptance threshold
+observed:  32,768 SOURCE_RAW words (1,048,576 samples at 25 MHz) in 108 s on the four-core TEST image: 50.076 % ones (deviation +0.076 points, z = +1.55); per-position largest |z| 1.93; adjacent samples equal 50.108 % (deviation +0.108 points, z = +2.18); within-word lag equality over lags 1 to 31 deviates by at most 0.797 points from 50 % (lag 7, z = -14.42); longest run 19; IID, lag, and Markov min-entropy estimates 0.998, 0.977, and 0.995 bits per raw sample; limits are 1 point on bit balance and adjacent equality, 2 points on lag equality, 5 sigma on per-position bias, log2(bits) + 20 on the longest run, and 0.9 bits per raw sample on each estimate; entropy_check PASS
+verdict:   pass
+answers:   trng-entropy
 
 view:      ecp5-counter-store
 target:    iCEsugar-Pro W25Q256JV SPI flash journal
@@ -225,7 +235,8 @@ the upstream MIT SHA-256 core and does not use the external GPL core.
 The ECP5 port runs on the board with one, two, or four SHA-256 cores and reproduces the reference
 key and both signature forms byte for byte. Its flash journal keeps the key and counter across
 reconfiguration and sector compaction, so the counter-persistence claim passes; the oscillator
-source has only a 64-seed statistical smoke test and the trng-entropy claim remains open. The
-counter store proof passes on the unchanged upstream RTL; the flash adapter is covered by the
+source passes a 64-seed statistical smoke test and a 1,048,576-sample bias and min-entropy
+measurement against a stated threshold, with a small within-word lag structure still recorded.
+The counter store proof passes on the unchanged upstream RTL; the flash adapter is covered by the
 hardware persistence check and journal readback rather than a formal proof. The ESP32-C6
 firmware passes its host and board checks with a flash-backed counter that survives reboot.

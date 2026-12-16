@@ -64,7 +64,7 @@ JSON := $(BUILD)/$(NAME).json
 CFG  := $(BUILD)/$(NAME).config
 BIT  := $(BUILD)/$(NAME).bit
 
-.PHONY: all lint synth pnr bitstream program hw-check seed-check clean
+.PHONY: all lint synth pnr bitstream program hw-check seed-check entropy-check clean
 
 all: bitstream
 
@@ -110,6 +110,9 @@ hw-check: program
 
 seed-check:
 	python3 tools/seed_check.py --samples 64
+
+entropy-check:
+	python3 tools/entropy_check.py --words 32768
 
 clean:
 	rm -rf $(BUILD)/* $(LOGS)/*
