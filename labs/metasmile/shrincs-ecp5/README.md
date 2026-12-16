@@ -134,7 +134,7 @@ target:    iCEsugar-Pro TEST image ring-oscillator bank
 toolchain: Python 3, upstream shrincs host modules, Yosys 0.71+230, nextpnr-ecp5 0.11.1-152, icesprog 1.1b
 command:   make -C labs/metasmile/shrincs-ecp5 seed-check-ecp5
 expected:  the TEST image samples the ring-oscillator seed source, prints no seed, and meets the stated smoke-test thresholds
-observed:  64 seeds in 124 s on the flash-store TEST image: 64 distinct seeds and public keys; 49.691 % ones (z = -0.97); largest per-position |z| 3.50, none beyond 4 sigma; per-position chi-square 428 (384 +- 28); byte chi-square 212 (255 +- 23); adjacent-bit z = +0.68; consecutive seed distance mean 193.3 (standard error 1.23); pairwise distance 156 to 226; longest run 13; thirds 48.84 / 50.65 / 49.58 %
+observed:  64 seeds in 124 s on the flash-store TEST image: 64 distinct seeds and public keys; 49.691 % ones (z = -0.97); largest per-position |z| 3.50, none beyond 4 sigma; sum of z^2 over positions 428 (384 +- 28); byte chi-square 212 (255 +- 23); adjacent-bit z = +0.68; consecutive seed distance mean 193.3 (standard error 1.23); pairwise distance 156 to 226; longest run 13; thirds 48.84 / 50.65 / 49.58 %
 verdict:   pass
 
 view:      ecp5-counter-store
