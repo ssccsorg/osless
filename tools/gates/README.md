@@ -36,6 +36,6 @@ explicit override for a bench whose identity is ambiguous.
 from `boards.json`. `capture` delegates to `tools/console/capture.py`; `--until` stops when the
 marker appears.
 
-The build tools stay with the topic or the tools image. The gate checks that they exist, publishes
+The build tools stay with the topic or the toolbox image. The gate checks that they exist, publishes
 the search path with `path` so a topic Makefile uses the same suite, and runs hardware operations.
 It does not build a bitstream or compile a crate.

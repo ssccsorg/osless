@@ -23,7 +23,7 @@ Osless is a free-participation repository. A directory is yours once you create 
 
 ```
 labs/<lab>/<topic>/    one person or group, one directory per topic
-tools/<function>/      shared tools, gates, and the tool image
+tools/<function>/      shared tools, gates, and the toolbox image
 libs/<library>/        shared source libraries
 ```
 

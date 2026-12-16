@@ -42,7 +42,7 @@ port maps the upstream `rtl/sha_core.v` onto ECP5 block RAM.
 
 ## Build and run
 
-Run from this directory with the CAD tools, `icesprog`, and Python on `PATH` (or in the tools
+Run from this directory with the CAD tools, `icesprog`, and Python on `PATH` (or in the toolbox
 `cad` image):
 
 ```sh

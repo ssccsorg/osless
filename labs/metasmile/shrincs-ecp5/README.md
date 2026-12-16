@@ -29,7 +29,7 @@ ledger. It resolves serial ports through `tools/identity/device/resolve.py`, fla
 `tools/flash/icesprog` and `tools/flash/espflash`, and captures consoles through
 `tools/console/capture.py`. The topic Makefile takes its tool search path from the gate and calls
 the gate for hardware targets. The gate is not copied into the topic; a verdict cites the gate
-commit and the lab commit. Build tools come from the tools image stages selected by `ci.json`.
+commit and the lab commit. Build tools come from the toolbox image stages selected by `ci.json`.
 
 The `tools/` tree holds the units the gate delegates to and the pinned container image that
 carries compilers, OSS CAD Suite, and flashers. The gate is the single invocation and gating entry

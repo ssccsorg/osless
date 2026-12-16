@@ -2,7 +2,7 @@
 
 Resolves the RISC-V compiler, the ISA simulator, and the proxy kernel.
 
-Needs `riscv64-unknown-elf-gcc`, `spike`, and `pk`, all in the tools image. Spike and pk are built from pinned revisions; the compiler comes from Debian.
+Needs `riscv64-unknown-elf-gcc`, `spike`, and `pk`, all in the toolbox image. Spike and pk are built from pinned revisions; the compiler comes from Debian.
 
 ```
 RISCV_GCC=/opt/x/bin/riscv64-unknown-elf-gcc resolve.sh gcc

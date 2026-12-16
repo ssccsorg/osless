@@ -8,7 +8,7 @@ One directory per library.
 libs/<library>/
 ```
 
-Tools, bench gates, flash and synthesis wrappers, and the tool image live in
+Tools, bench gates, flash and synthesis wrappers, and the toolbox image live in
 [tools](../tools/README.md).
 
 ## Libraries

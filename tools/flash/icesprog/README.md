@@ -2,7 +2,7 @@
 
 Writes a bitstream through an iCESugar programmer, releases the part, and reads one pin as its answer.
 
-Needs `icesprog` and `perl`, both in the tools image: `icesprog` ships with OSS CAD Suite. The reset and verdict pins are the caller's, so this file names no board and no part.
+Needs `icesprog` and `perl`, both in the toolbox image: `icesprog` ships with OSS CAD Suite. The reset and verdict pins are the caller's, so this file names no board and no part.
 
 ```
 flash.sh --bitstream design.bit --reset PB7 --settle 6 --verdict PA13

@@ -4,7 +4,7 @@ name: Verify a lab from its cells
 # matrix job per cell and runs each cell in docker. A cell that needs a board
 # stays in the file as scope: hardware and is left to a bench.
 #
-# Docker build cache lives in the Actions cache, one scope per tool image, and a single cell per
+# Docker build cache lives in the Actions cache, one scope per toolbox image, and a single cell per
 # image exports it. The scope holds the stage layers, and a second cell of the same image imports
 # them instead of building them again.
 #
@@ -77,7 +77,7 @@ jobs:
       - uses: docker/setup-buildx-action@v3
         if: matrix.image != 'topic'
 
-      - name: Tool image
+      - name: Toolbox image
         if: matrix.image != 'topic'
         uses: docker/build-push-action@v6
         with:
@@ -85,11 +85,11 @@ jobs:
           target: ${{ matrix.image }}
           platforms: ${{ matrix.platform }}
           load: true
-          tags: osless/tools:${{ matrix.image }}
-          cache-from: type=gha,scope=tools-${{ matrix.image }}
-          cache-to: ${{ matrix.cache_to == 'true' && format('type=gha,mode=max,scope=tools-{0}', matrix.image) || '' }}
+          tags: osless/toolbox:${{ matrix.image }}
+          cache-from: type=gha,scope=toolbox-${{ matrix.image }}
+          cache-to: ${{ matrix.cache_to == 'true' && format('type=gha,mode=max,scope=toolbox-{0}', matrix.image) || '' }}
 
-      - name: Tool cell
+      - name: Toolbox cell
         if: matrix.image != 'topic'
         run: |
           set -eu
@@ -98,4 +98,4 @@ jobs:
           args+=("${targets[@]}")
           [ -z "${{ matrix.device }}" ] || args+=("DEVICE=${{ matrix.device }}")
           docker run --rm -v "$PWD:/work" -w /work \
-            "osless/tools:${{ matrix.image }}" "${args[@]}"
+            "osless/toolbox:${{ matrix.image }}" "${args[@]}"

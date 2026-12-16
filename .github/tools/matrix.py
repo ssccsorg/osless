@@ -12,7 +12,7 @@ A cell states:
 
     id         unique in the topic
     runner     the GitHub runner label
-    image      `topic` for the topic's container, or a tools stage
+    image      `topic` for the topic's container, or a toolbox stage
     target     the make targets the cell runs
     scope      `software`, or `hardware` for a cell that needs a board
     platform   the build platform, default linux/amd64
@@ -32,7 +32,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 REQUIRED = ("id", "runner", "image", "target", "scope")
-IMAGES = {"topic", "core", "cad", "riscv", "rust", "tools"}
+IMAGES = {"topic", "core", "cad", "riscv", "rust", "toolbox"}
 SCOPES = {"software", "hardware"}
 SHARED = ("tools/", "libs/", ".github/")
 KEEP = ("id", "runner", "image", "target", "scope", "platform", "device", "transport")
