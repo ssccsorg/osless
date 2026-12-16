@@ -113,8 +113,8 @@ joins the cells from every topic and selects the ones a change touched.
 {"cells": [{"id": "gate", "runner": "ubuntu-latest", "image": "topic", "target": "lint test", "scope": "software"}]}
 ```
 
-`image` is `topic` for the topic's own container, or a stage of the tool image under `tools/`:
-`core`, `cad`, `riscv`, `rust`, or `tools`. `scope` is `software`, which CI runs, or `hardware`,
+`image` is `topic` for the topic's own container, or a stage of the toolbox image:
+`core`, `cad`, `riscv`, `rust`, or `toolbox`. `scope` is `software`, which CI runs, or `hardware`,
 which stays in the map for a bench. `platform` defaults to `linux/amd64`, and
 `device` and `transport` name the part a cell builds or drives.
 

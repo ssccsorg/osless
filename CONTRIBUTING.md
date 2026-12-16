@@ -8,7 +8,7 @@ The ethos behind these rules is in [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ```
 labs/<lab>/<topic>/   yours, one directory per topic
-tools/<function>/     shared tools and the tool image, copied and cited
+tools/<function>/     shared tools and the toolbox image, copied and cited
 libs/<library>/       shared source libraries, copied and cited
 ```
 

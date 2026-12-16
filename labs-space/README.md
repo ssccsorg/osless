@@ -48,7 +48,7 @@ that keeps a volume and verifies it.
 
 ```
 labs/<lab>/<topic>/   one person or group, one directory per topic
-tools/<function>/     shared tools, gates, and the tool image
+tools/<function>/     shared tools, gates, and the toolbox image
 libs/<library>/       shared source libraries
 labs-space/           the projection, this standard, and the tests
 www/                  the site, one file

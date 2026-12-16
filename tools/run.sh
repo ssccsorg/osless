@@ -1,5 +1,5 @@
 #!/bin/sh
-# Run the tools image against a work directory.
+# Run the toolbox image against a work directory.
 #
 #   ./run.sh <work-directory> [command ...]
 #
@@ -7,7 +7,7 @@
 # out and run the flasher themselves.
 set -eu
 
-image=${OSLESS_IMAGE:-osless/tools}
+image=${OSLESS_IMAGE:-osless/toolbox}
 
 if [ "$#" -eq 0 ]; then
     echo "usage: run.sh <work-directory> [command ...]" >&2

@@ -27,7 +27,7 @@ tools/<capability>/<part>/
 | [toolchain/riscv](toolchain/riscv/README.md) | resolves the RISC-V compiler, Spike, and pk |
 | [openroad/orfs](openroad/orfs/README.md) | runs the ORFS standard cell flow |
 | [compose](compose/README.md) | plans a scenario against the unit tree |
-| [Dockerfile](Dockerfile), [run.sh](run.sh) | builds and runs the tool image |
+| [Dockerfile](Dockerfile), [run.sh](run.sh) | builds and runs the toolbox image |
 
 ## Copy and cite
 
@@ -103,7 +103,7 @@ The two are pinned differently. A unit has no version, and the commit is the loc
 has a digest, and the digest is the lockfile. A fix in a copy stays in the copy; a fix in the image
 reaches every lab at once.
 
-## Image
+## Toolbox image
 
 One image with the toolset a bare-metal experiment needs: the compilers, the emulators, the
 flashers, and the host utilities. A developer starts a container and the bench is already
@@ -111,16 +111,16 @@ provisioned.
 
 Build:
 
-    docker build -t osless/tools .
-    docker build -t osless/tools:cad --target cad .
+    docker build -t osless/toolbox .
+    docker build -t osless/toolbox:cad --target cad .
 
-The stages are `core`, `cad`, `riscv`, `rust`, and `tools` (the default). A `ci.json` cell that
+The stages are `core`, `cad`, `riscv`, `rust`, and `toolbox` (the default). A `ci.json` cell that
 names an image other than `topic` names one of them, so a cell builds only the layers its bench
 reads.
 
 Probe:
 
-    docker run --rm -v ../tools:/tools:ro osless/tools sh -c \
+    docker run --rm -v ../tools:/tools:ro osless/toolbox sh -c \
         '. /tools/toolchain/esp32-s3/resolve.sh; esp_toolchain; espflash --version'
 
 The first line is the Xtensa linker, resolved by the unit from a shell that did not source
@@ -239,7 +239,7 @@ flowchart TD
     readerB --> shared
     witness --> shared
 
-    subgraph image [tools image]
+    subgraph image [toolbox image]
         binaries[espflash, probe-rs, Xtensa GCC, openocd, perl, icesprog]
         host[python3, mtools, uhubctl, qemu]
     end

@@ -2,7 +2,7 @@
 
 Drives and reads the pins of an iCESugar programmer.
 
-Needs `icesprog` and `perl`, both in the tools image: `icesprog` ships with OSS CAD Suite.
+Needs `icesprog` and `perl`, both in the toolbox image: `icesprog` ships with OSS CAD Suite.
 Outside the image, put it on `PATH`; the version checked on hardware is 1.1b. Takes one pin and a level to drive, or
 one pin to
 read, and prints the level it read on stdout with the programmer's own line on stderr:

@@ -9,7 +9,7 @@ The page is the summary for a visitor. This file is the working model.
 
 ```
 labs/<lab>/<topic>/    one person or group, one directory per topic
-tools/<capability>/    shared tools, gates, and the tool image
+tools/<capability>/    shared tools, gates, and the toolbox image
 libs/<library>/        shared source libraries
 labs-space/            the projection of lab records, served at space.osless.net
 ```
@@ -60,7 +60,7 @@ Three rules follow.
 A unit in `tools/` or a library in `libs/` is source a lab copies and owns. Put a file there when a
 lab would open it, edit it, and answer for the copy.
 
-The tool image is an environment: one image with the compilers, emulators, and flashers installed.
+The toolbox image is an environment: one image with the compilers, emulators, and flashers installed.
 Put a program there when a lab would install it and never read it.
 
 The two are pinned differently. A unit has no version, and the commit is the lockfile. The image
@@ -92,7 +92,7 @@ One required check, no approval. `check` reads the diff: the site rules under
 www/                                the site, one HTML file
 labs/metasmile/execution-witness/   external observer for timing and control flow
 labs/README.md                      record format and target contract
-tools/                              shared tools, gates, and the tool image
+tools/                              shared tools, gates, and the toolbox image
 libs/                               shared source libraries, copied and cited
 labs-space/                         the projection of lab records, and its tests
 CODE_OF_CONDUCT.md                  what a contribution is judged by
@@ -109,7 +109,7 @@ the page can execute. `python3 -m http.server 4321 --directory www` serves it.
 ## Supporting infrastructure
 
 The project's source is `labs/`. Everything else is support: `tools/` carries the shared tools, the
-bench gate, and the tool image, `libs/` carries the shared source libraries, `www/` and
+bench gate, and the toolbox image, `libs/` carries the shared source libraries, `www/` and
 `labs-space/` serve the record, and `.github/` and the root script run the checks. None of it is
 counted in any measure of the project's code volume.
 

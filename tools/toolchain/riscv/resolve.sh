@@ -3,7 +3,7 @@
 #
 #   resolve.sh gcc|spike|pk
 #
-# RISCV_GCC, SPIKE, and PK override the name or the path. The tools image puts
+# RISCV_GCC, SPIKE, and PK override the name or the path. The toolbox image puts
 # all three on PATH; a host that carries them elsewhere sets the override.
 set -eu
 
