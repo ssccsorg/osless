@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Drive the ECP5 SHRINCS signer over the iCELink UART and check the reference vectors.
 
-The board is expected to be freshly configured, so the block-RAM store holds no key.
-The script makes a key, checks the exported seed against the draft reference, signs a
-32-byte digest in both modes, and compares both signatures byte for byte.
+The board is expected to have a blank store. The key and counter now live in
+the board SPI flash and survive reconfiguration, so wipe them with a TEST image
+first (persist_check.py --wipe-only) and program the normal image again. The
+script makes a key, checks the exported seed against the draft reference, signs
+a 32-byte digest in both modes, and compares both signatures byte for byte.
 
     python3 tools/hw_check.py --port /dev/cu.usbmodem...
 """
@@ -104,7 +106,7 @@ def main():
         print(f"initial: state={info.state} public_key={'yes' if info.public_key else 'no'} "
               f"test={info.test} memory_bad={info.memory_bad}")
         if info.public_key is not None:
-            raise SystemExit("hw_check: the device already holds a key; reconfigure the FPGA to clear the store")
+            raise SystemExit("hw_check: the device already holds a key; wipe the flash store with the TEST image first")
 
         started = time.monotonic()
         info, seed = device.make_key(args.signatures, export=True)

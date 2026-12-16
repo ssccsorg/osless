@@ -54,11 +54,10 @@ UPSTREAM_RTL := \
 	$(UPSTREAM)/rtl/sha_core.v \
 	$(wildcard $(UPSTREAM)/rtl/axi/axis_*.v) \
 	$(UPSTREAM)/rtl/byte_ram.v \
-	$(UPSTREAM)/rtl/node_ram.v \
-	$(UPSTREAM)/rtl/nv_ram.v
+	$(UPSTREAM)/rtl/node_ram.v
 
 RO_BANK  ?= $(RTL)/ro_bank_ecp5.v
-PORT_RTL := $(RTL)/top.v $(RO_BANK) $(RTL)/regio_rtu_rx.v
+PORT_RTL := $(RTL)/top.v $(RO_BANK) $(RTL)/regio_rtu_rx.v $(RTL)/flash_spi.v $(RTL)/flash_store.v
 SOURCES  := $(PORT_RTL) $(UPSTREAM_RTL)
 
 JSON := $(BUILD)/$(NAME).json

@@ -1,5 +1,11 @@
 # iCESugar-Pro v1.3, LFE5U-25F-6BG256C.
 # Clock P6 25 MHz, iCELink UART B9/A9, RGB LED blue channel A12 (bank 1, 3.3 V).
+# The board flash (W25Q256JV) shares the configuration pins; both SPI ports
+# are disabled in user mode so their pins can be driven by the flash store.
+# The flash clock N9 is driven through USRMCLK.
+SYSCONFIG MASTER_SPI_PORT=DISABLE;
+SYSCONFIG SLAVE_SPI_PORT=DISABLE;
+
 LOCATE COMP "clk" SITE "P6";
 IOBUF PORT "clk" IO_TYPE=LVCMOS33;
 FREQUENCY PORT "clk" 25 MHZ;
@@ -11,3 +17,14 @@ IOBUF PORT "uart_rxd" IO_TYPE=LVCMOS33 PULLMODE=UP;
 
 LOCATE COMP "led" SITE "A12";
 IOBUF PORT "led" IO_TYPE=LVCMOS33;
+
+LOCATE COMP "flash_cs_n" SITE "N8";
+IOBUF PORT "flash_cs_n" IO_TYPE=LVCMOS33;
+LOCATE COMP "flash_mosi" SITE "T8";
+IOBUF PORT "flash_mosi" IO_TYPE=LVCMOS33;
+LOCATE COMP "flash_miso" SITE "T7";
+IOBUF PORT "flash_miso" IO_TYPE=LVCMOS33;
+LOCATE COMP "flash_io2" SITE "M7";
+IOBUF PORT "flash_io2" IO_TYPE=LVCMOS33;
+LOCATE COMP "flash_io3" SITE "N7";
+IOBUF PORT "flash_io3" IO_TYPE=LVCMOS33;
