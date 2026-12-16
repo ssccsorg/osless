@@ -451,6 +451,14 @@ class Board(unittest.TestCase):
                 "metasmile__shrincs-ecp5__5",
                 "metasmile__shrincs-ecp5__6",
                 "metasmile__shrincs-ecp5__7",
+                "metasmile__shrincs-ecp5__8",
+                "metasmile__shrincs-ecp5__9",
+                "metasmile__shrincs-ecp5__10",
+                "metasmile__shrincs-ecp5__11",
+                "metasmile__shrincs-ecp5__12",
+                "metasmile__shrincs-ecp5__13",
+                "metasmile__shrincs-ecp5__14",
+                "metasmile__shrincs-ecp5__15",
             ],
         )
 

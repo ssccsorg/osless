@@ -1,0 +1,229 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1110 428" width="1110" height="428">
+<rect width="1110" height="428" fill="#ffffff"/>
+<text x="40" y="24" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="start" fill="#1b1f24" font-weight="bold">A one-time key signing 16 bytes: one chain for each of their 32 digits</text>
+<text x="535.0" y="46" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#6b7280">each value is the hash of the one before (and of an address: which key, which chain, which step)</text>
+<text x="250" y="66" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#8a1f3c">secret</text>
+<text x="820" y="66" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24">top</text>
+<text x="288" y="66" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#6b7280">1</text>
+<text x="440" y="66" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#6b7280">5</text>
+<text x="630" y="66" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#6b7280">10</text>
+<text x="782" y="66" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#6b7280">14</text>
+<text x="40" y="96" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#1b1f24" font-weight="bold">chain 0</text>
+<text x="110" y="96" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#1b1f24">its digit is 3</text>
+<defs><marker id="a10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a1f3c"/></marker></defs>
+<polyline points="260,92 278,92" fill="none" stroke="#8a1f3c" stroke-width="1.2" marker-end="url(#a10)"/>
+<circle cx="250" cy="92" r="8" fill="#fbe9ee" stroke="#8a1f3c" stroke-width="1.5"/>
+<defs><marker id="a13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a1f3c"/></marker></defs>
+<polyline points="298,92 316,92" fill="none" stroke="#8a1f3c" stroke-width="1.2" marker-end="url(#a13)"/>
+<circle cx="288" cy="92" r="8" fill="#fbe9ee" stroke="#8a1f3c" stroke-width="1.5"/>
+<defs><marker id="a16" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a1f3c"/></marker></defs>
+<polyline points="336,92 354,92" fill="none" stroke="#8a1f3c" stroke-width="1.2" marker-end="url(#a16)"/>
+<circle cx="326" cy="92" r="8" fill="#fbe9ee" stroke="#8a1f3c" stroke-width="1.5"/>
+<defs><marker id="a19" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="374,92 392,92" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a19)"/>
+<circle cx="364" cy="92" r="9" fill="#1e8a4c" stroke="#1e8a4c" stroke-width="1.5"/>
+<defs><marker id="a22" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="412,92 430,92" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a22)"/>
+<circle cx="402" cy="92" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<defs><marker id="a25" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="450,92 468,92" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a25)"/>
+<circle cx="440" cy="92" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<defs><marker id="a28" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="488,92 506,92" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a28)"/>
+<circle cx="478" cy="92" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<defs><marker id="a31" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="526,92 544,92" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a31)"/>
+<circle cx="516" cy="92" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<defs><marker id="a34" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="564,92 582,92" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a34)"/>
+<circle cx="554" cy="92" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<defs><marker id="a37" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="602,92 620,92" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a37)"/>
+<circle cx="592" cy="92" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<defs><marker id="a40" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="640,92 658,92" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a40)"/>
+<circle cx="630" cy="92" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<defs><marker id="a43" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="678,92 696,92" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a43)"/>
+<circle cx="668" cy="92" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<defs><marker id="a46" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="716,92 734,92" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a46)"/>
+<circle cx="706" cy="92" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<defs><marker id="a49" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="754,92 772,92" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a49)"/>
+<circle cx="744" cy="92" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<defs><marker id="a52" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="792,92 810,92" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a52)"/>
+<circle cx="782" cy="92" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<circle cx="820" cy="92" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<defs><marker id="a56" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="830,92 905,92" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a56)"/>
+<text x="40" y="140" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#1b1f24" font-weight="bold">chain 1</text>
+<text x="110" y="140" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#1b1f24">its digit is 15</text>
+<defs><marker id="a60" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a1f3c"/></marker></defs>
+<polyline points="260,136 278,136" fill="none" stroke="#8a1f3c" stroke-width="1.2" marker-end="url(#a60)"/>
+<circle cx="250" cy="136" r="8" fill="#fbe9ee" stroke="#8a1f3c" stroke-width="1.5"/>
+<defs><marker id="a63" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a1f3c"/></marker></defs>
+<polyline points="298,136 316,136" fill="none" stroke="#8a1f3c" stroke-width="1.2" marker-end="url(#a63)"/>
+<circle cx="288" cy="136" r="8" fill="#fbe9ee" stroke="#8a1f3c" stroke-width="1.5"/>
+<defs><marker id="a66" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a1f3c"/></marker></defs>
+<polyline points="336,136 354,136" fill="none" stroke="#8a1f3c" stroke-width="1.2" marker-end="url(#a66)"/>
+<circle cx="326" cy="136" r="8" fill="#fbe9ee" stroke="#8a1f3c" stroke-width="1.5"/>
+<defs><marker id="a69" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a1f3c"/></marker></defs>
+<polyline points="374,136 392,136" fill="none" stroke="#8a1f3c" stroke-width="1.2" marker-end="url(#a69)"/>
+<circle cx="364" cy="136" r="8" fill="#fbe9ee" stroke="#8a1f3c" stroke-width="1.5"/>
+<defs><marker id="a72" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a1f3c"/></marker></defs>
+<polyline points="412,136 430,136" fill="none" stroke="#8a1f3c" stroke-width="1.2" marker-end="url(#a72)"/>
+<circle cx="402" cy="136" r="8" fill="#fbe9ee" stroke="#8a1f3c" stroke-width="1.5"/>
+<defs><marker id="a75" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a1f3c"/></marker></defs>
+<polyline points="450,136 468,136" fill="none" stroke="#8a1f3c" stroke-width="1.2" marker-end="url(#a75)"/>
+<circle cx="440" cy="136" r="8" fill="#fbe9ee" stroke="#8a1f3c" stroke-width="1.5"/>
+<defs><marker id="a78" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a1f3c"/></marker></defs>
+<polyline points="488,136 506,136" fill="none" stroke="#8a1f3c" stroke-width="1.2" marker-end="url(#a78)"/>
+<circle cx="478" cy="136" r="8" fill="#fbe9ee" stroke="#8a1f3c" stroke-width="1.5"/>
+<defs><marker id="a81" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a1f3c"/></marker></defs>
+<polyline points="526,136 544,136" fill="none" stroke="#8a1f3c" stroke-width="1.2" marker-end="url(#a81)"/>
+<circle cx="516" cy="136" r="8" fill="#fbe9ee" stroke="#8a1f3c" stroke-width="1.5"/>
+<defs><marker id="a84" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a1f3c"/></marker></defs>
+<polyline points="564,136 582,136" fill="none" stroke="#8a1f3c" stroke-width="1.2" marker-end="url(#a84)"/>
+<circle cx="554" cy="136" r="8" fill="#fbe9ee" stroke="#8a1f3c" stroke-width="1.5"/>
+<defs><marker id="a87" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a1f3c"/></marker></defs>
+<polyline points="602,136 620,136" fill="none" stroke="#8a1f3c" stroke-width="1.2" marker-end="url(#a87)"/>
+<circle cx="592" cy="136" r="8" fill="#fbe9ee" stroke="#8a1f3c" stroke-width="1.5"/>
+<defs><marker id="a90" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a1f3c"/></marker></defs>
+<polyline points="640,136 658,136" fill="none" stroke="#8a1f3c" stroke-width="1.2" marker-end="url(#a90)"/>
+<circle cx="630" cy="136" r="8" fill="#fbe9ee" stroke="#8a1f3c" stroke-width="1.5"/>
+<defs><marker id="a93" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a1f3c"/></marker></defs>
+<polyline points="678,136 696,136" fill="none" stroke="#8a1f3c" stroke-width="1.2" marker-end="url(#a93)"/>
+<circle cx="668" cy="136" r="8" fill="#fbe9ee" stroke="#8a1f3c" stroke-width="1.5"/>
+<defs><marker id="a96" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a1f3c"/></marker></defs>
+<polyline points="716,136 734,136" fill="none" stroke="#8a1f3c" stroke-width="1.2" marker-end="url(#a96)"/>
+<circle cx="706" cy="136" r="8" fill="#fbe9ee" stroke="#8a1f3c" stroke-width="1.5"/>
+<defs><marker id="a99" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a1f3c"/></marker></defs>
+<polyline points="754,136 772,136" fill="none" stroke="#8a1f3c" stroke-width="1.2" marker-end="url(#a99)"/>
+<circle cx="744" cy="136" r="8" fill="#fbe9ee" stroke="#8a1f3c" stroke-width="1.5"/>
+<defs><marker id="a102" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a1f3c"/></marker></defs>
+<polyline points="792,136 810,136" fill="none" stroke="#8a1f3c" stroke-width="1.2" marker-end="url(#a102)"/>
+<circle cx="782" cy="136" r="8" fill="#fbe9ee" stroke="#8a1f3c" stroke-width="1.5"/>
+<circle cx="820" cy="136" r="9" fill="#1e8a4c" stroke="#1e8a4c" stroke-width="1.5"/>
+<defs><marker id="a106" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="830,136 905,136" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a106)"/>
+<text x="40" y="184" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#1b1f24" font-weight="bold">chain 2</text>
+<text x="110" y="184" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#1b1f24">its digit is 0</text>
+<defs><marker id="a110" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="260,180 278,180" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a110)"/>
+<circle cx="250" cy="180" r="9" fill="#1e8a4c" stroke="#1e8a4c" stroke-width="1.5"/>
+<defs><marker id="a113" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="298,180 316,180" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a113)"/>
+<circle cx="288" cy="180" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<defs><marker id="a116" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="336,180 354,180" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a116)"/>
+<circle cx="326" cy="180" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<defs><marker id="a119" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="374,180 392,180" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a119)"/>
+<circle cx="364" cy="180" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<defs><marker id="a122" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="412,180 430,180" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a122)"/>
+<circle cx="402" cy="180" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<defs><marker id="a125" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="450,180 468,180" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a125)"/>
+<circle cx="440" cy="180" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<defs><marker id="a128" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="488,180 506,180" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a128)"/>
+<circle cx="478" cy="180" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<defs><marker id="a131" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="526,180 544,180" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a131)"/>
+<circle cx="516" cy="180" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<defs><marker id="a134" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="564,180 582,180" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a134)"/>
+<circle cx="554" cy="180" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<defs><marker id="a137" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="602,180 620,180" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a137)"/>
+<circle cx="592" cy="180" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<defs><marker id="a140" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="640,180 658,180" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a140)"/>
+<circle cx="630" cy="180" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<defs><marker id="a143" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="678,180 696,180" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a143)"/>
+<circle cx="668" cy="180" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<defs><marker id="a146" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="716,180 734,180" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a146)"/>
+<circle cx="706" cy="180" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<defs><marker id="a149" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="754,180 772,180" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a149)"/>
+<circle cx="744" cy="180" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<defs><marker id="a152" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="792,180 810,180" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a152)"/>
+<circle cx="782" cy="180" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<circle cx="820" cy="180" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<defs><marker id="a156" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="830,180 905,180" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a156)"/>
+<text x="535.0" y="228" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#6b7280">. . .   28 more chains   . . .</text>
+<text x="40" y="262" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#1b1f24" font-weight="bold">chain 31</text>
+<text x="110" y="262" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#1b1f24">its digit is 9</text>
+<defs><marker id="a161" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a1f3c"/></marker></defs>
+<polyline points="260,258 278,258" fill="none" stroke="#8a1f3c" stroke-width="1.2" marker-end="url(#a161)"/>
+<circle cx="250" cy="258" r="8" fill="#fbe9ee" stroke="#8a1f3c" stroke-width="1.5"/>
+<defs><marker id="a164" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a1f3c"/></marker></defs>
+<polyline points="298,258 316,258" fill="none" stroke="#8a1f3c" stroke-width="1.2" marker-end="url(#a164)"/>
+<circle cx="288" cy="258" r="8" fill="#fbe9ee" stroke="#8a1f3c" stroke-width="1.5"/>
+<defs><marker id="a167" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a1f3c"/></marker></defs>
+<polyline points="336,258 354,258" fill="none" stroke="#8a1f3c" stroke-width="1.2" marker-end="url(#a167)"/>
+<circle cx="326" cy="258" r="8" fill="#fbe9ee" stroke="#8a1f3c" stroke-width="1.5"/>
+<defs><marker id="a170" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a1f3c"/></marker></defs>
+<polyline points="374,258 392,258" fill="none" stroke="#8a1f3c" stroke-width="1.2" marker-end="url(#a170)"/>
+<circle cx="364" cy="258" r="8" fill="#fbe9ee" stroke="#8a1f3c" stroke-width="1.5"/>
+<defs><marker id="a173" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a1f3c"/></marker></defs>
+<polyline points="412,258 430,258" fill="none" stroke="#8a1f3c" stroke-width="1.2" marker-end="url(#a173)"/>
+<circle cx="402" cy="258" r="8" fill="#fbe9ee" stroke="#8a1f3c" stroke-width="1.5"/>
+<defs><marker id="a176" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a1f3c"/></marker></defs>
+<polyline points="450,258 468,258" fill="none" stroke="#8a1f3c" stroke-width="1.2" marker-end="url(#a176)"/>
+<circle cx="440" cy="258" r="8" fill="#fbe9ee" stroke="#8a1f3c" stroke-width="1.5"/>
+<defs><marker id="a179" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a1f3c"/></marker></defs>
+<polyline points="488,258 506,258" fill="none" stroke="#8a1f3c" stroke-width="1.2" marker-end="url(#a179)"/>
+<circle cx="478" cy="258" r="8" fill="#fbe9ee" stroke="#8a1f3c" stroke-width="1.5"/>
+<defs><marker id="a182" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a1f3c"/></marker></defs>
+<polyline points="526,258 544,258" fill="none" stroke="#8a1f3c" stroke-width="1.2" marker-end="url(#a182)"/>
+<circle cx="516" cy="258" r="8" fill="#fbe9ee" stroke="#8a1f3c" stroke-width="1.5"/>
+<defs><marker id="a185" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a1f3c"/></marker></defs>
+<polyline points="564,258 582,258" fill="none" stroke="#8a1f3c" stroke-width="1.2" marker-end="url(#a185)"/>
+<circle cx="554" cy="258" r="8" fill="#fbe9ee" stroke="#8a1f3c" stroke-width="1.5"/>
+<defs><marker id="a188" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="602,258 620,258" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a188)"/>
+<circle cx="592" cy="258" r="9" fill="#1e8a4c" stroke="#1e8a4c" stroke-width="1.5"/>
+<defs><marker id="a191" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="640,258 658,258" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a191)"/>
+<circle cx="630" cy="258" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<defs><marker id="a194" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="678,258 696,258" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a194)"/>
+<circle cx="668" cy="258" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<defs><marker id="a197" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="716,258 734,258" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a197)"/>
+<circle cx="706" cy="258" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<defs><marker id="a200" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="754,258 772,258" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a200)"/>
+<circle cx="744" cy="258" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<defs><marker id="a203" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="792,258 810,258" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a203)"/>
+<circle cx="782" cy="258" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<circle cx="820" cy="258" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<defs><marker id="a207" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="830,258 905,258" fill="none" stroke="#6b7280" stroke-width="1.2" marker-end="url(#a207)"/>
+<rect x="905" y="76" width="165" height="190" rx="6" fill="#e6eefb" stroke="#1b1f24" stroke-width="1.5"/>
+<text x="987.5" y="96" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#1b1f24" font-weight="bold">one hash</text>
+<text x="987.5" y="114" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24">of all the tops,</text>
+<text x="987.5" y="129" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24">side by side</text>
+<text x="987.5" y="144" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24"></text>
+<text x="987.5" y="159" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24">= the LEAF</text>
+<text x="987.5" y="174" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24"></text>
+<text x="987.5" y="189" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24">16 bytes: the public</text>
+<text x="987.5" y="204" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24">half of this key</text>
+<circle cx="52" cy="306" r="8" fill="#fbe9ee" stroke="#8a1f3c" stroke-width="1.5"/>
+<text x="70" y="310" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#1b1f24">never leaves the signer: a value before the digit's would let someone sign a smaller digit</text>
+<circle cx="52" cy="332" r="9" fill="#1e8a4c" stroke="#1e8a4c" stroke-width="1.5"/>
+<text x="70" y="336" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#1b1f24">in the signature: the chain's value after as many steps as its digit says</text>
+<circle cx="52" cy="358" r="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="70" y="362" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#1b1f24">anyone can compute these: the verifier hashes each signature value the rest of the way, hashes the tops, and must arrive at the leaf</text>
+<text x="40" y="392" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#1b1f24">The 16 bytes are never the message: stateful, they are ground until the digits add up to 240; stateless, three more chains carry 480 minus the sum (so 35 chains).</text>
+<text x="40" y="410" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#1b1f24">To make the leaf every chain is run to its top: 32 secrets, 480 steps, 9 compressions for the tops, 521. This circuit does that when it signs too, so that it can check its own signature.</text>
+</svg>

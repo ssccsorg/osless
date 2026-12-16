@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1110 426" width="1110" height="426">
+<rect width="1110" height="426" fill="#ffffff"/>
+<text x="40" y="22" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="start" fill="#1b1f24" font-weight="bold">Inside the HASH ENGINE</text>
+<rect x="40" y="50" width="130" height="38" rx="6" fill="#f4f6f8" stroke="#1b1f24" stroke-width="1.5"/>
+<text x="105.0" y="70" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#1b1f24" font-weight="bold">message hash</text>
+<defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="170,63 250,63" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#a3)"/>
+<defs><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="250,77 170,77" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#a5)"/>
+<rect x="40" y="112" width="130" height="38" rx="6" fill="#f4f6f8" stroke="#1b1f24" stroke-width="1.5"/>
+<text x="105.0" y="132" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#1b1f24" font-weight="bold">chains</text>
+<defs><marker id="a9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="170,125 250,125" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#a9)"/>
+<defs><marker id="a11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="250,139 170,139" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#a11)"/>
+<rect x="40" y="174" width="130" height="38" rx="6" fill="#f4f6f8" stroke="#1b1f24" stroke-width="1.5"/>
+<text x="105.0" y="194" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#1b1f24" font-weight="bold">tree</text>
+<defs><marker id="a15" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="170,187 250,187" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#a15)"/>
+<defs><marker id="a17" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="250,201 170,201" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#a17)"/>
+<rect x="40" y="236" width="130" height="38" rx="6" fill="#f4f6f8" stroke="#1b1f24" stroke-width="1.5"/>
+<text x="105.0" y="256" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#1b1f24" font-weight="bold">spine</text>
+<defs><marker id="a21" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="170,249 250,249" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#a21)"/>
+<defs><marker id="a23" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="250,263 170,263" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#a23)"/>
+<rect x="40" y="298" width="130" height="38" rx="6" fill="#f4f6f8" stroke="#1b1f24" stroke-width="1.5"/>
+<text x="105.0" y="318" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#1b1f24" font-weight="bold">key port</text>
+<defs><marker id="a27" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="170,311 250,311" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#a27)"/>
+<defs><marker id="a29" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="250,325 170,325" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#a29)"/>
+<rect x="250" y="50" width="130" height="298" rx="6" fill="#eef0f3" stroke="#1b1f24" stroke-width="1.5"/>
+<text x="315.0" y="70" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#1b1f24" font-weight="bold">SHARE</text>
+<text x="315.0" y="88" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24">requests: one</text>
+<text x="315.0" y="103" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24">whole frame at a</text>
+<text x="315.0" y="118" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24">time, from</text>
+<text x="315.0" y="133" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24">whoever has one;</text>
+<text x="315.0" y="148" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24">each is numbered</text>
+<text x="315.0" y="163" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24"></text>
+<text x="315.0" y="178" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24">answers: must</text>
+<text x="315.0" y="193" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24">come back in</text>
+<text x="315.0" y="208" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24">that order; each</text>
+<text x="315.0" y="223" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24">to the client its</text>
+<text x="315.0" y="238" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24">header names</text>
+<text x="40" y="414" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#6b7280">The answers pass through one register on their way from the pool to SHARE (not drawn).</text>
+<defs><marker id="a45" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="380,110 440,110" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#a45)"/>
+<text x="384" y="103" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#6b7280">requests</text>
+<rect x="440" y="60" width="170" height="110" rx="6" fill="#eef0f3" stroke="#1b1f24" stroke-width="1.5"/>
+<text x="525.0" y="80" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#1b1f24" font-weight="bold">MESSAGE FORMER</text>
+<text x="525.0" y="98" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24">an address and</text>
+<text x="525.0" y="113" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24">some values</text>
+<text x="525.0" y="128" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24">(for a secret: the</text>
+<text x="525.0" y="143" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24">key's seed, kept here)</text>
+<text x="525.0" y="158" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24">-&gt; SHA-256 blocks</text>
+<defs><marker id="a55" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="610,110 660,110" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#a55)"/>
+<text x="614" y="103" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#6b7280">blocks</text>
+<rect x="660" y="50" width="410" height="246" rx="6" fill="#eef0f3" stroke="#1b1f24" stroke-width="1.5"/>
+<text x="865.0" y="70" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#1b1f24" font-weight="bold">POOL</text>
+<rect x="680" y="85" width="90" height="190" rx="6" fill="#ffffff" stroke="#1b1f24" stroke-width="1.5"/>
+<text x="725.0" y="105" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#1b1f24" font-weight="bold">deal</text>
+<text x="725.0" y="123" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24">a frame</text>
+<text x="725.0" y="138" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24">to each</text>
+<text x="725.0" y="153" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24">core in</text>
+<text x="725.0" y="168" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24">turn</text>
+<rect x="800" y="85" width="130" height="40" rx="6" fill="#f4f6f8" stroke="#1b1f24" stroke-width="1.5"/>
+<text x="865.0" y="105" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#1b1f24" font-weight="bold">core 0</text>
+<defs><marker id="a68" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="770,105 800,105" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#a68)"/>
+<defs><marker id="a70" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="930,105 960,105" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#a70)"/>
+<rect x="800" y="134" width="130" height="40" rx="6" fill="#f4f6f8" stroke="#1b1f24" stroke-width="1.5"/>
+<text x="865.0" y="154" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#1b1f24" font-weight="bold">core 1</text>
+<defs><marker id="a74" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="770,154 800,154" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#a74)"/>
+<defs><marker id="a76" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="930,154 960,154" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#a76)"/>
+<rect x="800" y="183" width="130" height="40" rx="6" fill="#f4f6f8" stroke="#1b1f24" stroke-width="1.5"/>
+<text x="865.0" y="203" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#1b1f24" font-weight="bold">core 2</text>
+<defs><marker id="a80" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="770,203 800,203" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#a80)"/>
+<defs><marker id="a82" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="930,203 960,203" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#a82)"/>
+<rect x="800" y="232" width="130" height="40" rx="6" fill="#f4f6f8" stroke="#1b1f24" stroke-width="1.5"/>
+<text x="865.0" y="252" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#1b1f24" font-weight="bold">core 3</text>
+<defs><marker id="a86" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="770,252 800,252" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#a86)"/>
+<defs><marker id="a88" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="930,252 960,252" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#a88)"/>
+<rect x="960" y="85" width="90" height="190" rx="6" fill="#ffffff" stroke="#1b1f24" stroke-width="1.5"/>
+<text x="1005.0" y="105" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#1b1f24" font-weight="bold">collect</text>
+<text x="1005.0" y="123" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24">answers</text>
+<text x="1005.0" y="138" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24">in the</text>
+<text x="1005.0" y="153" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24">same</text>
+<text x="1005.0" y="168" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1b1f24">turn</text>
+<defs><marker id="a96" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<polyline points="1005,275 1005,322 380,322" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#a96)"/>
+<text x="560" y="316" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#6b7280">answers, in the order asked</text>
+<defs><marker id="a99" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a15c00"/></marker></defs>
+<polyline points="105,336 105,396 865,396 865,276" fill="none" stroke="#a15c00" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a99)"/>
+<text x="560" y="390" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#a15c00">the key's start state, written into every core</text>
+<defs><marker id="a102" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a15c00"/></marker></defs>
+<polyline points="525,396 525,170" fill="none" stroke="#a15c00" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a102)"/>
+<text x="440" y="390" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#a15c00">the key's seed</text>
+<circle cx="525" cy="396" r="3.5" fill="#a15c00"/>
+</svg>

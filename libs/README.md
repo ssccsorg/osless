@@ -57,6 +57,11 @@ result: pass
 Nothing links to a gate and no lab vendors one. Running the same pinned gate is
 what makes two labs comparable, on one machine or across many.
 
+The bench gate lives in `libs/gates/`. It reads the board table and the tool
+ledger in that directory and delegates port resolution, flashing, and console
+capture to the units in this tree. A topic calls it at a pinned commit; its
+verdict cites the gate commit and the lab commit.
+
 ## Naming
 
 A shelf entry names a capability first. An implementation that one part needs goes under that

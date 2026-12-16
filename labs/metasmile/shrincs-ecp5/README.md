@@ -1,37 +1,57 @@
-# SHRINCS signer on ECP5
+# SHRINCS experimental signer on ECP5 and ESP32-C6
 
-An OSless research topic on moving the SHRINCS signer circuit from Efinix
-FPGA targets to the iCEsugar-Pro board with an ECP5-25F. The artifact is a
-hardware signing and presentation token: plain digital logic with no
-processor, firmware, or operating system; a one-time-key counter in
-non-volatile storage; a ring-oscillator seed source; and a host link for
-signing requests, responses, and verification vectors. The scope is testnet
-and small-value demonstration. A later step may apply the scheme and a
-presentation record to Kleis, with address, signature, and presentation time
-recorded in Ktema and the same bytes recomputed on another chip.
+Two hardware paths for the SHRINCS signer share this topic. Phase 1 ports the Node Labs SHRINCS
+signer circuit to the iCEsugar-Pro (ECP5 LFE5U-25F) as plain digital logic with no processor,
+firmware, or operating system. Phase 2 runs a standalone Rust `no_std` SHRINCS signer on the
+ESP32-C6 with a flash-backed counter store. Both are research artifacts for testnet and small-value
+demonstrations. They make no product, audit, certification, or custody claim, and SHRINCS is a
+BIP 363 draft with no mainnet activation plan.
 
-The topic has no runs yet. The blocks under Open questions are claims: each
-states an expectation with no observation and closes when a run names it with
-`answers:`.
+## Phases
+
+Phase 1 is in `icesugar-pro/`. The port uses the upstream signer RTL and its own SHA-256 core,
+replaces the Efinix oscillator bank with an ECP5 LUT4 ring bank, and stores the key and counter in
+block RAM. The four-core build fits the LFE5U-25F and signs on the board; the key and counter are
+lost on reconfiguration. Details and the full build and resource record are in
+`icesugar-pro/README.md`.
+
+Phase 2 is in `esp32-c6/`. The crate pins `shrincs` 0.2.0, keeps its own `Cargo.lock`, and builds a
+`riscv32imac-unknown-none-elf` firmware with `esp-hal` and `esp-storage`. Its raw flash region at
+`0x00400000` holds a key record and two alternating counter slots with CRC32 and read-back before
+signing. Host tests and the board check compare keys and signatures byte for byte with the vendored
+BIP reference, and the counter survives reboot. Details are in `esp32-c6/README.md`.
+
+## Shared bench gate
+
+The phases use the central gate `libs/gates/bench.py` for board work. The gate reads
+`libs/gates/boards.json` for USB identities and transports and `libs/gates/tools.tsv` for the tool
+ledger. It resolves serial ports through `libs/identity/device/resolve.py`, flashes through
+`libs/flash/icesprog` and `libs/flash/espflash`, and captures consoles through
+`libs/console/capture.py`. The topic Makefile takes its tool search path from the gate and calls
+the gate for hardware targets. The gate is not copied into the topic; a verdict cites the gate
+commit and the lab commit. Build tools come from the toolbox image stages selected by `ci.json`.
+
+`libs/` is the source shelf the gate delegates to; `toolbox/` is the pinned container image that
+carries compilers, OSS CAD Suite, and flashers. The gate is the single invocation and gating entry
+point for both phases.
 
 ## Upstream sources
 
-Source inspection on 2026-12-16 covers the default branch of each
-repository.
+Source inspection on 2026-12-16 covers the default branch of each repository.
 
 - Signer circuit: https://git.nodelabs.ca/experimental/shrincs-signer at `ecb5b47da8e49366135ceb3217bfe13d5fa0c108`, MIT License, Node Labs. `rtl/` is plain Verilog-2001; `model/` is its Python model; `ref/shrincs-bip/` is the vendored BIP reference implementation; `formal/` holds the SymbiYosys proof; `fpga/` holds the Efinix builds.
 - Counter store: https://git.nodelabs.ca/experimental/shrincs-counter at `015ace533b09f0ce16cae8cfd9a8ae954d5635b5`, MIT License, Node Labs. `rtl/counter_store.v` and its proof are here.
 - Verifier: https://git.nodelabs.ca/experimental/shrincs-fpga at `7f36f345b6af4ae0dfa0335f1e9e6ff4d0a2a76c`, MIT License, Node Labs.
-- SHRINCS specification: BIP 363 draft at https://github.com/bitcoin/bips/pull/2407, text at https://raw.githubusercontent.com/SHRINCS/shrincs-bip/main/SHRINCS.md, license CC0-1.0 OR MIT. Reference implementation: https://github.com/SHRINCS/shrincs-bip.
+- SHRINCS specification: BIP 363 draft at https://github.com/bitcoin/bips/pull/2407, text at https://raw.githubusercontent.com/SHRINCS/shrincs-bip/main/SHRINCS.md, license CC0-1.0 OR MIT. Reference implementation: https://github.com/SHRINCS/shrincs-bip at `49474ed4784ce7652a8ffb58fc521755aa753aab` for the vendored copies.
+- Rust crate: `shrincs` 0.2.0, MIT, used by phase 2 with `Cargo.lock`.
 - iCEsugar-Pro: https://github.com/wuxx/icesugar-pro. LFE5U-25F-6BG256C, 24K LUT, 56 18Kb sysMEM blocks, 28 18x18 multipliers, 32 MB SDRAM, 32 MB SPI flash, 25 MHz clock on P6, on-board iCELink with USB CDC and JTAG.
-- ECP5 SHA-256 core: https://github.com/ayoub-ac/sha256-fpga-core. GPL-3.0-or-later or commercial; its README marks the core unverified and reports 1,829 LUT4 and 1,067 FF on LFE5UM-25 before place and route.
+- ECP5 SHA-256 core: https://github.com/ayoub-ac/sha256-fpga-core. GPL-3.0-or-later or commercial; its README marks the core unverified and reports 1,829 LUT4 and 1,067 FF on LFE5UM-25 before place and route. The ECP5 port does not use this core; it uses the upstream `rtl/sha_core.v`.
 - Background on the upstream design: X posts from Peter Rizun at https://x.com/PeterRizun/status/2131189321806094567, https://x.com/PeterRizun/status/2132537457782776080, and https://x.com/PeterRizun/status/2129416842615906388; Blockstream SHRINCS+ challenge at https://blog.blockstream.com/shrincspl-us-challenge; Gate analysis at https://web.gate.it/zh-tw/learn/articles/bitcoin-shrincs-post-quantum-signature.
 
 ## Upstream layout
 
-The signer repository notes state that plain Verilog-2001 lives in `rtl/`
-and code for one FPGA family lives only under `fpga/`. The tree matches that
-boundary.
+The signer repository notes state that plain Verilog-2001 lives in `rtl/` and code for one FPGA
+family lives only under `fpga/`. The tree matches that boundary.
 
 - Portable RTL: `rtl/` holds the signer, the SHA-256 core (`sha_core.v`), the seed source (`seed_source.v`), the counter store (`store.v`), and the I2C FRAM port (`nv_i2c.v`). No Efinix primitive is used there.
 - Efinix-specific: `fpga/build.sh` generates an Efinity project and calls `efx_run`; `fpga/<board>/interface.py` defines pins and clocks for the Blitz Ti375 card, the Ti375 development kit, and the Trion T20; `fpga/common/ro_bank.v` builds the eight ring oscillators from `EFX_LUT4` cells.
@@ -47,28 +67,88 @@ The upstream signer reports these sizes with four SHA-256 cores:
 | Efinix Titanium Ti375, Blitz card, measured | 200 MHz | 4,569 FF, 10,190 to 10,314 LUT, 110 block RAMs |
 | Efinix Trion T20, build with no board | 75 MHz | 14,106 to 14,544 of 19,728 logic elements (72 to 74 percent), 138 of 204 memory blocks |
 
-The iCEsugar-Pro LFE5U-25F-6BG256C has 24K LUT and 56 18Kb sysMEM blocks.
-The reported LUT counts fit inside 24K LUT. The reported memory counts are
-above 56 blocks, and memory block sizes differ between the two families, so
-the memory mapping stays the resource-fit claim.
-
-The signer's own `rtl/sha_core.v` takes 69 clocks per block and keeps its
-state in block RAM. The external ECP5 SHA-256 core reports 1,829 LUT4 and
-1,067 FF on LFE5UM-25 post-synthesis and pre-place-and-route; its README
-marks the core and its numbers unverified, and its license is
-GPL-3.0-or-later or commercial.
+The iCEsugar-Pro LFE5U-25F-6BG256C has 24K LUT and 56 18Kb sysMEM blocks. The ECP5 port uses
+13,005 Yosys LUT4, 5,951 flip-flops, and 52 of 56 sysMEM blocks for the four-core build, and
+routes at 44.46 MHz against the 25 MHz target. The single-core build uses 8,866 LUT4, 4,185 FF,
+and 28 sysMEM blocks. The receive buffer fix in `rtl/regio_rtu_rx.v` maps 576 bytes to one
+DP16KD; before it the same buffer used 4,608 flip-flops and 4,595 LUT4s.
 
 ## Differences for the port
 
-- State counter: upstream keeps the counter in an I2C FRAM behind `nv_i2c.v`. The board carries 32 MB SPI flash (W25Q256JV); the counter repository's SPI FRAM port `nv_spi.v` is marked simulated only. Counter integrity across power loss on the board flash is unmeasured.
-- Seed source: upstream uses eight ring oscillators of different lengths, sampled by the clock and XORed; its limits note calls the source unqualified, with one liveness check and no entropy estimate. ECP5 has no TRNG primitive, so the Efinix `EFX_LUT4` bank has to be replaced with an ECP5 oscillator bank and measured.
-- Host link: the on-board iCELink provides USB CDC, and the upstream device exposes a UART command interface. Upstream `host/` and `docs/regmap.md` define the command and register interface; a minimal protocol for this topic is the host-protocol claim.
-- Toolchain: ECP5 uses Yosys and nextpnr-ecp5. The proof uses SymbiYosys with yosys, bitwuzla, and yices; upstream documents the signer proof at about 3.5 to 4 minutes for 13 runs, and the counter proof at seven seconds.
+- State counter: upstream keeps the counter in an I2C FRAM behind `nv_i2c.v`. The ECP5 port runs with `FRAM_BYTES=0` and `nv_ram`, so the key and counter live in block RAM and disappear on reconfiguration. Phase 2 on the ESP32-C6 implements a flash-backed counter store that survives reboot. The board SPI flash was not used for phase 1.
+- Seed source: upstream uses eight ring oscillators of different lengths, sampled by the clock and XORed; its limits note calls the source unqualified, with one liveness check and no entropy estimate. ECP5 has no TRNG primitive, so the Efinix `EFX_LUT4` bank is replaced with an ECP5 LUT4 bank in `rtl/ro_bank_ecp5.v`. It was exercised by making keys; entropy was not measured.
+- Host link: the on-board iCELink provides USB CDC. The ECP5 port uses the upstream `regio` UART protocol at 115200 8N1. `tools/hw_check.py` supplies a portable raw serial opener and calls the upstream host modules unmodified.
+- Toolchain: ECP5 uses Yosys, nextpnr-ecp5, ecppack, and Verilator. The proof uses SymbiYosys with yosys, bitwuzla, and yices. Phase 2 uses Cargo and espflash.
+
+## Runs
+
+Each block below is a run. A claim below the runs closes when a run names it with `answers:`.
+
+view:      ecp5-hardware
+target:    iCEsugar-Pro, LFE5U-25F-6BG256C
+toolchain: Yosys 0.71+230, nextpnr-ecp5 0.11.1-152, ecppack, Verilator 5.055, icesprog 1.1b
+command:   make -C labs/metasmile/shrincs-ecp5 lint synth bitstream; make -C labs/metasmile/shrincs-ecp5 hw-check-ecp5
+expected:  the upstream signer lints, synthesizes and routes with Yosys and nextpnr-ecp5 after the Efinix oscillator bank is replaced, without the Efinix build flow
+observed:  Verilator 5.055 lint clean; Yosys 0.71+230 synthesizes 13,005 LUT4, 5,951 FF and 52 DP16KD; nextpnr-ecp5 routes at 44.46 MHz against 25 MHz; the bitstream loads over icesprog with the PB7 release; hw_check PASS
+verdict:   pass
+answers:   ecp5-build
+
+view:      ecp5-resource-fit
+target:    iCEsugar-Pro, LFE5U-25F-6BG256C
+toolchain: Yosys 0.71+230, nextpnr-ecp5 0.11.1-152
+command:   make -C labs/metasmile/shrincs-ecp5 synth bitstream
+expected:  synthesis and place-and-route report LUT, flip-flop, sysMEM and timing figures for the signer with four SHA-256 cores, and the design fits the 25F at the stated clock
+observed:  four-core build: 13,005 Yosys LUT4, 5,951 FF, 52 of 56 DP16KD; nextpnr 15,191 of 24,288 LUT4 (62%), 15,775 of 24,288 TRELLIS_COMB (64%), post-route Fmax 44.46 MHz at the 25 MHz target; single-core build: 8,866 LUT4, 4,185 FF, 28 of 56 DP16KD, Fmax 61.60 MHz
+verdict:   pass
+answers:   resource-fit
+
+view:      ecp5-host-protocol
+target:    iCEsugar-Pro iCELink USB CDC
+toolchain: Python 3, upstream shrincs-bip host modules
+command:   python3 labs/metasmile/shrincs-ecp5/icesugar-pro/tools/hw_check.py --timeout 120
+expected:  a minimal protocol carries signing requests, responses and verification vectors, with byte layout and one captured exchange
+observed:  upstream regio UART protocol at 115200 8N1 carries 40-byte signing requests and signature responses; hw_check completed key generation, one stateful signature (548 bytes), one stateless signature (5,777 bytes) and device verify; the byte layout is in upstream/docs/regmap.md and the exchange is in icesugar-pro/README.md
+verdict:   pass
+answers:   host-protocol
+
+view:      ecp5-reference-vectors
+target:    iCEsugar-Pro four-core signer and BIP 363 reference
+toolchain: Python 3, upstream shrincs-bip reference, Yosys 0.71+230, nextpnr-ecp5 0.11.1-152
+command:   make -C labs/metasmile/shrincs-ecp5 hw-check-ecp5
+expected:  public keys, stateful signatures and stateless signatures match the reference byte for byte
+observed:  after exporting the 48-byte key seed in memory, the draft reference derived the same 48-byte public key, the same first stateful signature at counter 0 (548 bytes) and the same stateless signature (5,777 bytes) as the device; counter advanced to 1 and the stateless signature left it unchanged; hw_check PASS on the four-core and single-core builds
+verdict:   pass
+answers:   reference-vectors
+
+view:      ecp5-counter-store
+target:    iCEsugar-Pro block-RAM store
+toolchain: Yosys 0.71+230, nextpnr-ecp5 0.11.1-152, icesprog 1.1b
+command:   make -C labs/metasmile/shrincs-ecp5 hw-check-ecp5; reconfigure the FPGA; read the device state
+expected:  the one-time-key counter survives power loss without reuse, with the storage choice, write timing and failure modes recorded
+observed:  the port uses block RAM (FRAM_BYTES=0, nv_ram); reconfiguring the FPGA returns state=no key and loses the counter; no persistent store on the board flash is implemented in this phase
+verdict:   fail
+answers:   counter-persistence
+
+view:      ecp5-counter-proof
+target:    upstream rtl/store.v on the ECP5 port
+toolchain: SymbiYosys sby v0.71-7-gb21f778, bitwuzla, yices
+command:   cd upstream && formal/run.sh proof
+expected:  SymbiYosys proves that no counter is handed out twice, and the proof script and run time are recorded
+observed:  all 13 proof layers PASS in 255 s total (pf_srel 128 s, pf_load 51 s, pf_readback 27 s, pf_rgrel 18 s, remaining layers under 9 s each); the proof covers rtl/store.v alone under the assumptions in upstream/formal/README.md
+verdict:   pass
+answers:   counter-invariant
+
+view:      esp32-c6-hardware
+target:    ESP32-C6, 8 MB flash, CP2102N bridge
+toolchain: Rust 1.99.1, shrincs 0.2.0, esp-hal 1.2.3, esp-storage 0.10.0, espflash 4.7.0
+command:   make -C labs/metasmile/shrincs-ecp5 flash-c6; python3 labs/metasmile/shrincs-ecp5/esp32-c6/tools/hw_check.py --timeout 180
+expected:  the ESP32-C6 firmware matches the vendored vectors, keeps the counter across reboot in flash, signs statelessly, and passes the host check
+observed:  21 host tests pass; hw_check PASS: keygen and stateful and stateless signatures match the vendored vectors byte for byte, counter 1 survives reboot with next=1, device verify accepts every signature, and the balanced depth 8 keygen vector matches; the earlier TRNG first-boot run reported seed=trng
+verdict:   pass
 
 ## Open questions
 
-Each block below is a claim. A run that answers a claim names it with
-`answers:`.
+Each block below is a claim. A run above answers one by naming it with `answers:`.
 
 view:      ecp5-build
 target:    iCEsugar-Pro, LFE5U-25F-6BG256C
@@ -96,36 +176,35 @@ expected:  a minimal protocol carries signing requests, responses and verificati
 
 view:      reference-vectors
 target:    ECP5 signer and BIP 363 reference implementation
-expected:  public keys, stateful signatures and stateless signatures match the reference byte for byte, and 12-word seed derivation matches BIP39 vectors
+expected:  public keys, stateful signatures and stateless signatures match the reference byte for byte
+
+view:      bip39-seed-words
+target:    SHRINCS seed backup
+expected:  12-word seed derivation matches BIP39 vectors
 
 ## Artifact
 
-When the topic has runs, it carries the RTL and constraints, BOM, test
-vectors, measurement logs, formal verification logs, and a byte-level
-protocol description with reproduction commands. The signer output is checked
-against the BIP 363 reference implementation, and 12-word seed derivation
-against BIP39 vectors.
+The topic carries both phase trees with their RTL, constraints, test vectors, measurement records,
+and reproduction commands. Phase 1's artifact is `icesugar-pro/`; phase 2's artifact is
+`esp32-c6/`. The shared bench gate lives in `libs/gates/`. The signer output is checked against
+the BIP 363 reference implementation; BIP39 seed-word derivation is not implemented.
 
 ## Boundaries
 
-This topic is a research artifact for testnet and small-value demonstrations.
-It makes no commercial product, audit, certification, or custody claim. It
-reports what the SHRINCS scheme does on this board and makes no security proof
-claim for the scheme. SHRINCS is a BIP 363 draft with no mainnet activation
-plan.
+This topic is a research artifact for testnet and small-value demonstrations. It makes no
+commercial product, audit, certification, or custody claim. It reports what the SHRINCS scheme
+does on these boards and makes no security proof claim for the scheme. SHRINCS is a BIP 363 draft
+with no mainnet activation plan.
 
-Supply-chain trust stays a limit: the chip, the bitstream, and its source are
-trusted inputs here. The later Kleis step adds a Ktema record and attestation
-demo for the bitstream digest and presentation history.
-
-Upstream signer, counter, and verifier are MIT (Node Labs). The BIP text and
-reference implementation are CC0-1.0 OR MIT. The external ECP5 SHA-256 core is
-GPL-3.0-or-later or commercial and marked unverified by its author. Copies
-keep the notices.
+Supply-chain trust stays a limit: the chip, the bitstream, and its source are trusted inputs here.
+The key seed is never written to a log or commit. The upstream signer, counter, and verifier are
+MIT (Node Labs). The BIP text and reference implementation are CC0-1.0 OR MIT. Copies keep the
+notices. The ECP5 port uses the upstream MIT SHA-256 core and does not use the external GPL core.
 
 ## Position
 
-The reported LUT count is inside the 25F's 24K LUT, and the upstream RTL
-already separates the portable logic from the Efinix flow. The memory fit, the
-counter over board flash, the oscillator source, the proof run on the port,
-and the host link remain claims until a run answers them.
+The ECP5 port runs on the board with one or four SHA-256 cores and reproduces the reference key
+and both signature forms byte for byte. Its block-RAM store does not persist, its oscillator
+entropy is unmeasured, and its SPI flash store is unimplemented, so the counter-persistence claim
+is recorded as failed. The counter store proof passes on the unchanged upstream RTL. The ESP32-C6
+firmware passes its host and board checks with a flash-backed counter that survives reboot.

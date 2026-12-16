@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1110 380" width="1110" height="380">
+<rect width="1110" height="380" fill="#ffffff"/>
+<text x="40" y="24" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="start" fill="#1b1f24" font-weight="bold">A tree: many leaves, one root; and what proves that one leaf belongs to it</text>
+<line x1="90" y1="286.0" x2="135.0" y2="234.0" stroke="#b8bec6" stroke-width="1.2"/>
+<line x1="180" y1="286.0" x2="135.0" y2="234.0" stroke="#b8bec6" stroke-width="1.2"/>
+<line x1="270" y1="286.0" x2="315.0" y2="234.0" stroke="#b8bec6" stroke-width="1.2"/>
+<line x1="360" y1="286.0" x2="315.0" y2="234.0" stroke="#b8bec6" stroke-width="1.2"/>
+<line x1="450" y1="286.0" x2="495.0" y2="234.0" stroke="#1f5fbf" stroke-width="2"/>
+<line x1="540" y1="286.0" x2="495.0" y2="234.0" stroke="#1f5fbf" stroke-width="2"/>
+<line x1="630" y1="286.0" x2="675.0" y2="234.0" stroke="#b8bec6" stroke-width="1.2"/>
+<line x1="720" y1="286.0" x2="675.0" y2="234.0" stroke="#b8bec6" stroke-width="1.2"/>
+<line x1="135.0" y1="206.0" x2="225.0" y2="154.0" stroke="#b8bec6" stroke-width="1.2"/>
+<line x1="315.0" y1="206.0" x2="225.0" y2="154.0" stroke="#b8bec6" stroke-width="1.2"/>
+<line x1="495.0" y1="206.0" x2="585.0" y2="154.0" stroke="#1f5fbf" stroke-width="2"/>
+<line x1="675.0" y1="206.0" x2="585.0" y2="154.0" stroke="#1f5fbf" stroke-width="2"/>
+<line x1="225.0" y1="126.0" x2="405.0" y2="74.0" stroke="#1f5fbf" stroke-width="2"/>
+<line x1="585.0" y1="126.0" x2="405.0" y2="74.0" stroke="#1f5fbf" stroke-width="2"/>
+<rect x="58.0" y="286.0" width="64" height="28" rx="4" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="90" y="304" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#6b7280">leaf 0</text>
+<rect x="148.0" y="286.0" width="64" height="28" rx="4" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="180" y="304" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#6b7280">leaf 1</text>
+<rect x="238.0" y="286.0" width="64" height="28" rx="4" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="270" y="304" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#6b7280">leaf 2</text>
+<rect x="328.0" y="286.0" width="64" height="28" rx="4" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="360" y="304" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#6b7280">leaf 3</text>
+<rect x="418.0" y="286.0" width="64" height="28" rx="4" fill="#1e8a4c" stroke="#1e8a4c" stroke-width="1.5"/>
+<text x="450" y="304" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="bold">leaf 4</text>
+<rect x="508.0" y="286.0" width="64" height="28" rx="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="540" y="304" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="bold">leaf 5</text>
+<rect x="598.0" y="286.0" width="64" height="28" rx="4" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="630" y="304" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#6b7280">leaf 6</text>
+<rect x="688.0" y="286.0" width="64" height="28" rx="4" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="720" y="304" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#6b7280">leaf 7</text>
+<rect x="103.0" y="206.0" width="64" height="28" rx="4" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="135.0" y="224" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#6b7280">node 0</text>
+<rect x="283.0" y="206.0" width="64" height="28" rx="4" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="315.0" y="224" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#6b7280">node 1</text>
+<rect x="463.0" y="206.0" width="64" height="28" rx="4" fill="#e6eefb" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="495.0" y="224" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1f5fbf" font-weight="bold">join</text>
+<rect x="643.0" y="206.0" width="64" height="28" rx="4" fill="#1e8a4c" stroke="#1e8a4c" stroke-width="1.5"/>
+<text x="675.0" y="224" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="bold">node 3</text>
+<rect x="193.0" y="126.0" width="64" height="28" rx="4" fill="#1e8a4c" stroke="#1e8a4c" stroke-width="1.5"/>
+<text x="225.0" y="144" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="bold">node 0</text>
+<rect x="553.0" y="126.0" width="64" height="28" rx="4" fill="#e6eefb" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="585.0" y="144" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1f5fbf" font-weight="bold">join</text>
+<rect x="373.0" y="46.0" width="64" height="28" rx="4" fill="#1b1f24" stroke="#1b1f24" stroke-width="1.5"/>
+<text x="405.0" y="64" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="bold">root</text>
+<text x="790" y="304" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#6b7280">level 0: the leaves</text>
+<text x="790" y="224" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#6b7280">level 1</text>
+<text x="790" y="144" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#6b7280">level 2</text>
+<text x="790" y="64" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#6b7280">level 3</text>
+<rect x="920" y="96" width="20" height="16" rx="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="948" y="108" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#1b1f24">the leaf in question</text>
+<rect x="920" y="124" width="20" height="16" rx="4" fill="#1e8a4c" stroke="#1e8a4c" stroke-width="1.5"/>
+<text x="948" y="136" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#1b1f24">in the signature: the node</text>
+<text x="948" y="150" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#1b1f24">beside the path, at each level</text>
+<rect x="920" y="166" width="20" height="16" rx="4" fill="#e6eefb" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="948" y="178" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#1b1f24">what the verifier computes:</text>
+<text x="948" y="192" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#1b1f24">the two below it, joined</text>
+<rect x="920" y="208" width="20" height="16" rx="4" fill="#1b1f24" stroke="#1b1f24" stroke-width="1.5"/>
+<text x="948" y="220" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#1b1f24">must come out as the root</text>
+<text x="40" y="352" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#1b1f24">A join is one hash of two neighbouring nodes (and of an address: which tree, which level, which number there). A tree of 2^h leaves costs 2^h - 1 joins,</text>
+<text x="40" y="366" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#1b1f24">and a leaf's proof is h nodes of 16 bytes.</text>
+</svg>

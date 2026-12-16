@@ -82,6 +82,13 @@ unit says so rather than implying a digest it does not have.
   `qemu-system-riscv64` in the latter, plus `mtools`, `picocom`, `socat`, `uhubctl`, `jq`, `perl`,
   and `python3`.
 
+## Gate
+
+The image pools the build tools. Host-side bench operations use the central gate at
+`libs/gates/bench.py`: it checks the tool ledger, resolves a board's serial port by USB
+identity, and calls the shelf flashers and console capture. A topic Makefile takes its tool
+search path from the gate, and `ci.json` selects the image stage for each build cell.
+
 ## Known limits
 
 - Every stage was built on linux/arm64 and probed inside the container: the apt layer, OSS CAD

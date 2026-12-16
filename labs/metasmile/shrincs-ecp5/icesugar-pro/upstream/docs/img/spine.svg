@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1110 410" width="1110" height="410">
+<rect width="1110" height="410" fill="#ffffff"/>
+<text x="40" y="24" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="start" fill="#1b1f24" font-weight="bold">The stateful tree is a spine: one one-time key hangs off at every depth</text>
+<line x1="470" y1="74.0" x2="400" y2="106.0" stroke="#1f5fbf" stroke-width="2"/>
+<line x1="400" y1="134.0" x2="330" y2="166.0" stroke="#1f5fbf" stroke-width="2"/>
+<line x1="330" y1="194.0" x2="260" y2="226.0" stroke="#1f5fbf" stroke-width="2"/>
+<line x1="260" y1="254.0" x2="190" y2="336.0" stroke="#b8bec6" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="470" y1="74.0" x2="610" y2="106.0" stroke="#1f5fbf" stroke-width="2"/>
+<rect x="571.0" y="106.0" width="78" height="28" rx="4" fill="#1e8a4c" stroke="#1e8a4c" stroke-width="1.5"/>
+<text x="610" y="124" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="bold">leaf 1</text>
+<text x="662" y="124" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#6b7280">signs signature 0</text>
+<line x1="400" y1="134.0" x2="540" y2="166.0" stroke="#1f5fbf" stroke-width="2"/>
+<rect x="501.0" y="166.0" width="78" height="28" rx="4" fill="#1e8a4c" stroke="#1e8a4c" stroke-width="1.5"/>
+<text x="540" y="184" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="bold">leaf 2</text>
+<text x="592" y="184" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#6b7280">signature 1</text>
+<line x1="330" y1="194.0" x2="470" y2="226.0" stroke="#1f5fbf" stroke-width="2"/>
+<rect x="431.0" y="226.0" width="78" height="28" rx="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="470" y="244" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="bold">leaf 3</text>
+<text x="522" y="244" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#6b7280">signature 2  (the example)</text>
+<line x1="260" y1="254.0" x2="400" y2="336.0" stroke="#b8bec6" stroke-width="1.2" stroke-dasharray="5 4"/>
+<rect x="361.0" y="336.0" width="78" height="28" rx="4" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="400" y="354" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#6b7280">leaf D</text>
+<text x="452" y="354" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#6b7280">signature D - 1.  Signature D, the last, uses the bottom leaf.</text>
+<rect x="431.0" y="46.0" width="78" height="28" rx="4" fill="#1b1f24" stroke="#1b1f24" stroke-width="1.5"/>
+<text x="470" y="64" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="bold">root</text>
+<rect x="361.0" y="106.0" width="78" height="28" rx="4" fill="#e6eefb" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="400" y="124" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1f5fbf" font-weight="bold">spine 1</text>
+<rect x="291.0" y="166.0" width="78" height="28" rx="4" fill="#e6eefb" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="330" y="184" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1f5fbf" font-weight="bold">spine 2</text>
+<rect x="221.0" y="226.0" width="78" height="28" rx="4" fill="#1e8a4c" stroke="#1e8a4c" stroke-width="1.5"/>
+<text x="260" y="244" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="bold">spine 3</text>
+<rect x="151.0" y="336.0" width="78" height="28" rx="4" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="190" y="354" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#6b7280">bottom leaf</text>
+<text x="180" y="300" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#6b7280">. . .</text>
+<text x="40" y="124" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#6b7280">depth 1</text>
+<text x="40" y="184" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#6b7280">depth 2</text>
+<text x="40" y="244" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#6b7280">depth 3</text>
+<text x="40" y="354" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#6b7280">depth D</text>
+<rect x="810" y="96" width="20" height="16" rx="4" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="838" y="108" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#1b1f24">signature 2's one-time key (its leaf)</text>
+<rect x="810" y="124" width="20" height="16" rx="4" fill="#1e8a4c" stroke="#1e8a4c" stroke-width="1.5"/>
+<text x="838" y="136" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#1b1f24">in the signature: the spine node beside it,</text>
+<text x="838" y="150" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#1b1f24">then the leaves above, going up</text>
+<rect x="810" y="166" width="20" height="16" rx="4" fill="#e6eefb" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="838" y="178" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#1b1f24">what is computed from them</text>
+<text x="838" y="206" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#1b1f24">The first signatures hang near the root,</text>
+<text x="838" y="220" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#1b1f24">so their proofs are short: signature q</text>
+<text x="838" y="234" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#1b1f24">carries q + 1 nodes of 16 bytes</text>
+<text x="838" y="248" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#1b1f24">(the very last, like the one before it, D).</text>
+<text x="40" y="392" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#1b1f24">Every node here depends on the key alone, so all of them are computed once (`prepare`) and kept in a memory; signing only reads them.</text>
+</svg>

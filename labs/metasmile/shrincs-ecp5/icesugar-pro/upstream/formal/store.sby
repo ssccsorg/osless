@@ -1,0 +1,134 @@
+# The counter store: the proof, the cover statements, and the broken
+# stores that must each give a counterexample. See formal/README.md and
+# formal/run.sh; run from the repository's root.
+[tasks]
+pf_srel pf
+pf_rgrel pf
+pf_seq pf
+pf_kid pf
+pf_load pf
+pf_best_small pf
+pf_rec pf
+pf_build pf
+pf_sh pf
+pf_other_holds pf
+pf_readback pf
+pf_first_written pf
+pf_top pf
+cover_two cover
+cover_cut cover
+cover_cut0 cover
+cover_fail cover
+cover_dmg cover
+red_oneslot red m_oneslot
+red_aheadfirst red m_aheadfirst
+red_noreadback red m_noreadback
+red_smaller red m_smaller
+red_noadvance red m_noadvance
+red_offbyone red m_offbyone
+red_neither red m_neither
+red_early red m_early
+
+[options]
+pf: mode prove
+pf: depth 1
+cover: mode cover
+# With the guides the length of the trace wanted is known within a few
+# clocks. The solver is asked one question, at the last clock: has it
+# happened by now (the harness remembers).
+cover_two: depth 636
+cover_two: skip 635
+cover_cut: depth 906
+cover_cut: skip 905
+cover_fail: depth 20
+cover_cut0: depth 685
+cover_cut0: skip 684
+cover_dmg: depth 640
+cover_dmg: skip 639
+red: mode bmc
+red_noadvance: depth 636
+red_noadvance: skip 635
+red_offbyone: depth 636
+red_offbyone: skip 635
+red_noreadback: depth 636
+red_noreadback: skip 635
+red_oneslot: depth 500
+red_oneslot: skip 499
+red_smaller: depth 640
+red_smaller: skip 639
+red_aheadfirst: depth 910
+red_aheadfirst: skip 909
+red_neither: depth 640
+red_neither: skip 639
+red_early: depth 640
+red_early: skip 639
+
+[engines]
+pf: smtbmc bitwuzla
+cover: smtbmc yices
+red_oneslot: smtbmc yices
+red_aheadfirst: smtbmc yices
+red_noreadback: smtbmc yices
+red_smaller: smtbmc yices
+red_noadvance: smtbmc yices
+red_offbyone: smtbmc yices
+red_neither: smtbmc yices
+red_early: smtbmc yices
+
+[script]
+~red: read -formal store.v
+m_oneslot: read -formal store_oneslot.v
+m_aheadfirst: read -formal store_aheadfirst.v
+m_noreadback: read -formal store_noreadback.v
+m_smaller: read -formal store_smaller.v
+m_noadvance: read -formal store_noadvance.v
+m_offbyone: read -formal store_offbyone.v
+m_neither: read -formal store_neither.v
+m_early: read -formal store_early.v
+# The invariants of the proof are about the store's own registers. This
+# makes output ports of them on the module as read (nothing else changes),
+# so that the harness can see them; rtl/store.v itself is not touched.
+pf: hierarchy -top store
+pf: expose store/w:st store/w:cmd store/w:again store/w:i store/w:which store/w:second store/w:crc_k store/w:crc_r store/w:rec store/w:sh store/w:v0 store/w:v1 store/w:c0 store/w:c1 store/w:best
+pf: read -define PROVE
+pf_srel: read -define P_srel
+pf_rgrel: read -define P_rgrel
+pf_seq: read -define P_seq
+pf_kid: read -define P_kid -define A_seq -define A_krel
+pf_load: read -define P_load -define A_seq -define A_kid -define A_srel
+pf_best_small: read -define P_best_small -define A_seq
+pf_rec: read -define P_rec -define A_seq -define A_kid
+pf_build: read -define P_build -define A_seq -define A_rgrel
+pf_sh: read -define P_sh -define A_seq -define A_build -define A_rgrel
+pf_other_holds: read -define P_other_holds -define A_seq -define A_load
+pf_readback: read -define P_readback -define A_seq -define A_sh -define A_srel -define A_rgrel
+pf_first_written: read -define P_first_written -define A_seq -define A_readback -define A_sh
+pf_top: read -define P_top -define A_seq -define A_load -define A_rec -define A_best_small -define A_other_holds -define A_first_written -define A_readback -define A_sh -define A_rgrel
+cover: read -define COVER
+cover_two: read -define COVER_TWO -define G_ACK -define G_RES -define G_NORST -define G_HONEST -define G_NODMG
+cover_cut: read -define COVER_CUT -define G_ACK -define G_RES -define G_HONEST -define G_NODMG -define G_CUT
+cover_fail: read -define COVER_FAIL
+cover_cut0: read -define COVER_CUT0 -define G_ACK -define G_RES -define G_HONEST -define G_NODMG -define G_CUT0
+cover_dmg: read -define COVER_DMG -define G_ACK -define G_ONCE -define G_NORST -define G_HONEST -define G_DMG0
+m_noadvance: read -define G_ACK -define G_RES -define G_NORST -define G_HONEST -define G_NODMG
+m_offbyone: read -define G_ACK -define G_RES -define G_NORST -define G_HONEST -define G_NODMG
+m_noreadback: read -define G_ACK -define G_RES -define G_NORST -define G_NODMG
+m_oneslot: read -define G_ACK -define G_ONCE -define G_NORST -define G_HONEST -define G_DMG0
+m_smaller: read -define G_ACK -define G_ONCE -define G_NORST -define G_HONEST
+m_aheadfirst: read -define COVER -define G_ACK -define G_ONCE -define G_CUT -define G_HONEST_BUT_CUT
+m_neither: read -define G_ACK
+m_early: read -define G_ACK
+read -formal store_fv.sv
+prep -top store_fv
+
+[files]
+formal/store_fv.sv
+~red: rtl/store.v
+m_oneslot: build/formal/mutants/store_oneslot.v
+m_aheadfirst: build/formal/mutants/store_aheadfirst.v
+m_noreadback: build/formal/mutants/store_noreadback.v
+m_smaller: build/formal/mutants/store_smaller.v
+m_noadvance: build/formal/mutants/store_noadvance.v
+m_offbyone: build/formal/mutants/store_offbyone.v
+m_neither: build/formal/mutants/store_neither.v
+m_early: build/formal/mutants/store_early.v
