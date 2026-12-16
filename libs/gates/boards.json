@@ -1,0 +1,47 @@
+{
+  "_comment": "Boards the bench knows. A port is matched by USB identity, never by the name the host gives it. A board with program names the flasher the gate may invoke.",
+  "boards": [
+    {
+      "key": "icesugar-pro",
+      "label": "iCESugar-Pro, ECP5 LFE5U-25F",
+      "transport": "icelink",
+      "identities": ["1d50:602b"],
+      "program": "icesprog",
+      "reset_pin": "PB7",
+      "settle": 2,
+      "capability": "ECP5 bitstream configuration and USB CDC UART"
+    },
+    {
+      "key": "esp32-c6",
+      "label": "ESP32-C6, CP2102N bridge or native USB",
+      "transport": "usb-serial",
+      "identities": ["10c4:ea60", "303a:1001"],
+      "program": "espflash",
+      "chip": "esp32c6",
+      "capability": "ESP32-C6 UART console and flash"
+    },
+    {
+      "key": "esp32-s3",
+      "label": "LiteWing, ESP32-S3",
+      "transport": "usb-serial",
+      "identities": ["1a86:7522"],
+      "program": "espflash",
+      "chip": "esp32s3",
+      "capability": "ESP32-S3 UART console and flash over the CH340 bridge"
+    },
+    {
+      "key": "nucleo",
+      "label": "STM32 Nucleo",
+      "transport": "swd",
+      "identities": ["0483:374b"],
+      "capability": "SWD probe and serial console"
+    },
+    {
+      "key": "xiao",
+      "label": "XIAO nRF52",
+      "transport": "usb",
+      "identities": ["2886:0045", "1209:0001"],
+      "capability": "UF2 drive or serial DFU bootloader"
+    }
+  ]
+}

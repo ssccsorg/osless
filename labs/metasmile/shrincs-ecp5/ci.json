@@ -1,0 +1,50 @@
+{
+  "cells": [
+    {
+      "id": "host",
+      "runner": "ubuntu-latest",
+      "platform": "linux/amd64",
+      "image": "rust",
+      "target": "test",
+      "scope": "software"
+    },
+    {
+      "id": "firmware",
+      "runner": "ubuntu-latest",
+      "platform": "linux/amd64",
+      "image": "rust",
+      "target": "build-c6",
+      "scope": "software",
+      "device": "esp32-c6"
+    },
+    {
+      "id": "ecp5",
+      "runner": "ubuntu-latest",
+      "platform": "linux/amd64",
+      "image": "cad",
+      "target": "lint synth bitstream",
+      "scope": "software",
+      "device": "--25k --package CABGA256 --speed 6"
+    },
+    {
+      "id": "ecp5-hw",
+      "runner": "ubuntu-latest",
+      "platform": "linux/amd64",
+      "image": "cad",
+      "target": "hw-check-ecp5",
+      "scope": "hardware",
+      "device": "--25k --package CABGA256 --speed 6",
+      "transport": "icelink"
+    },
+    {
+      "id": "c6-hw",
+      "runner": "ubuntu-latest",
+      "platform": "linux/amd64",
+      "image": "toolbox",
+      "target": "hw-check-c6",
+      "scope": "hardware",
+      "device": "esp32-c6",
+      "transport": "usb-serial"
+    }
+  ]
+}

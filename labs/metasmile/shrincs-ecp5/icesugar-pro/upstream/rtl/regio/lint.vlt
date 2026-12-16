@@ -1,0 +1,6 @@
+// regio is brought in as it is in the Blitz card's project, where it is linted with these
+// allowances; everything else in rtl/ is clean under -Wall with none.
+`verilator_config
+lint_off -rule WIDTHEXPAND -file "*regio/regio_*.v"
+lint_off -rule WIDTHTRUNC -file "*regio/regio_*.v"
+lint_off -rule UNUSEDSIGNAL -file "*regio/regio_*.v"

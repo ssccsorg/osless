@@ -1,0 +1,11 @@
+`verilator_config
+lint_off -rule UNOPTFLAT
+lint_off -rule DECLFILENAME
+lint_off -rule PROCASSINIT -file "*rtl/top.v"
+lint_off -rule SYNCASYNCNET -file "*rtl/top.v"
+lint_off -rule WIDTHEXPAND -file "*regio/regio_*.v"
+lint_off -rule WIDTHTRUNC -file "*regio/regio_*.v"
+lint_off -rule UNUSEDSIGNAL -file "*regio/regio_*.v"
+lint_off -rule WIDTHEXPAND -file "*regio_rtu_rx.v"
+lint_off -rule WIDTHTRUNC -file "*regio_rtu_rx.v"
+lint_off -rule UNUSEDSIGNAL -file "*regio_rtu_rx.v"
