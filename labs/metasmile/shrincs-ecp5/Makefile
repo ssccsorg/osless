@@ -10,7 +10,7 @@ CORES  ?= 4
 TEST   ?= 0
 DEVICE ?= --25k --package CABGA256 --speed 6
 
-.PHONY: check test build-c6 lint synth pnr bitstream program-ecp5 hw-check-ecp5 seed-check-ecp5 flash-c6 hw-check-c6 clean
+.PHONY: check test build-c6 lint synth pnr bitstream program-ecp5 reset-ecp5 hw-check-ecp5 persist-check-ecp5 seed-check-ecp5 flash-c6 hw-check-c6 clean
 
 check:
 	python3 $(GATE) check --need all --need cad --need rust --need icelink --need usb-serial
@@ -36,8 +36,17 @@ bitstream:
 program-ecp5:
 	$(MAKE) -C icesugar-pro program CORES=$(CORES) TEST=$(TEST) DEVICE="$(DEVICE)"
 
-hw-check-ecp5:
-	$(MAKE) -C icesugar-pro hw-check CORES=$(CORES) TEST=$(TEST) DEVICE="$(DEVICE)"
+# Wipe the flash journal with the TEST image, then return to the normal image.
+reset-ecp5:
+	$(MAKE) -C icesugar-pro program CORES=$(CORES) TEST=1 DEVICE="$(DEVICE)"
+	python3 icesugar-pro/tools/persist_check.py --wipe-only --timeout 120
+	$(MAKE) -C icesugar-pro program CORES=$(CORES) TEST=0 DEVICE="$(DEVICE)"
+
+hw-check-ecp5: reset-ecp5
+	python3 icesugar-pro/tools/hw_check.py --timeout 120
+
+persist-check-ecp5: reset-ecp5
+	python3 icesugar-pro/tools/persist_check.py --bitstream icesugar-pro/build/shrincs_icesugar_pro_c$(CORES).bit --timeout 240
 
 seed-check-ecp5:
 	$(MAKE) -C icesugar-pro program CORES=$(CORES) TEST=1 DEVICE="$(DEVICE)"

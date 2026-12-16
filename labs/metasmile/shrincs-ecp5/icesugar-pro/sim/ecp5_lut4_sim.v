@@ -7,3 +7,12 @@ module LUT4 #(
 );
     assign Z = INIT[{D, C, B, A}];
 endmodule
+
+// ECP5 user configuration clock primitive: user logic drives the flash clock
+// pin with USRMCLKI while USRMCLKTS is low.
+module USRMCLK (
+    input wire USRMCLKI,
+    input wire USRMCLKTS
+);
+    wire unused = &{1'b0, USRMCLKI, USRMCLKTS};
+endmodule

@@ -1,6 +1,6 @@
 // Top for the iCESugar-Pro (ECP5 LFE5U-25F-6BG256C).
-// 25 MHz clock, internal power-on reset, UART link, block-RAM store
-// (key and counter lost when the FPGA is reconfigured), and the ECP5
+// 25 MHz clock, internal power-on reset, UART link, key and counter in the
+// board SPI flash (W25Q256JV, journal region at 4 MiB), and the ECP5
 // ring oscillator bank for the seed source.
 module shrincs_icesugar_pro #(
     parameter CLK_HZ = 25000000,
@@ -12,7 +12,12 @@ module shrincs_icesugar_pro #(
     input  wire clk,
     input  wire uart_rxd,
     output wire uart_txd,
-    output wire led
+    output wire led,
+    input  wire flash_miso,
+    output wire flash_cs_n,
+    output wire flash_mosi,
+    output wire flash_io2,
+    output wire flash_io3
 );
     // Reset: held for 2**16 clocks after configuration.
     reg [15:0] por = 16'd0;
@@ -42,10 +47,15 @@ module shrincs_icesugar_pro #(
         .osc_en(osc_en), .osc_bit(osc_bit)
     );
 
-    nv_ram u_nv (
+    flash_store u_nv (
         .clk(clk), .rst(rst), .nv_req(nv_req), .nv_we(nv_we), .nv_addr(nv_addr),
-        .nv_wdata(nv_wdata), .nv_ack(nv_ack), .nv_rdata(nv_rdata), .nv_fail(nv_fail)
+        .nv_wdata(nv_wdata), .nv_ack(nv_ack), .nv_rdata(nv_rdata), .nv_fail(nv_fail),
+        .flash_miso(flash_miso), .flash_cs_n(flash_cs_n), .flash_mosi(flash_mosi)
     );
+
+    // /WP and /HOLD are kept high for standard SPI mode.
+    assign flash_io2 = 1'b1;
+    assign flash_io3 = 1'b1;
 
     ro_bank u_osc (.clk(clk), .en(osc_en), .bit_o(osc_bit));
 
