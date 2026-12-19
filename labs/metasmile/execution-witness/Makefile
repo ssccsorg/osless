@@ -45,7 +45,7 @@ OCD_ARGS := -f interface/cmsis-dap.cfg \
 
 LINT_FLAGS := -Wall -Wno-fatal -Wno-PINMISSING -Wno-UNUSEDSIGNAL -Wno-DECLFILENAME
 
-.PHONY: all lint sim test synth clean pins place bitstream svf jtag program clock-probe jtag-clock-probe selftest jtag-selftest container-check container-build container-test
+.PHONY: all lint sim test synth clean pins place bitstream svf jtag program clock-probe jtag-clock-probe selftest jtag-selftest container-check container-test
 
 all: lint sim test
 
@@ -89,10 +89,7 @@ pins:
 container-check:
 	python3 tools/check_container.py $(CONTAINER)/compose.yaml metasmile execution-witness
 
-container-build: container-check
-	$(COMPOSE) build
-
-container-test: container-build
+container-test: container-check
 	$(COMPOSE) run --rm gate
 
 $(BUILD)/witness.config: $(BUILD)/witness.json $(LPF)
