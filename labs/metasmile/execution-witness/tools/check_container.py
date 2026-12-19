@@ -1,20 +1,33 @@
 #!/usr/bin/env python3
-"""Check a topic container against the isolation rules.
+# source: tools/container/check.py
+"""Check a topic's container against the isolation rules.
 
-Usage: check_container.py <compose.yaml> <lab> <topic>
+Usage: check.py <compose.yaml> <lab> <topic>
 
-The rules: the project is named <lab>-<topic>, images carry that prefix, the
-network is none, and no host path outside the topic is mounted. A port, if a
-topic publishes one, binds to loopback.
+The rules: the project is named <lab>-<topic>, every service runs a stage of
+the toolbox image, the network is none, and no host path outside the topic is
+mounted. A port, if a topic publishes one, binds to loopback.
 """
 import os
 import re
 import sys
 
+STAGES = ("core", "cad", "riscv", "rust", "toolbox")
+IMAGE = re.compile(
+    r"^(?:ghcr\.io/ssccsorg/osless/|osless/)?toolbox(?::(?:%s)|@sha256:[0-9a-f]{64})$" % "|".join(STAGES)
+)
+DEFAULT = re.compile(r"^\$\{OSLESS_IMAGE:-(.+)\}$")
+
 
 def fail(msg):
     print("FAIL: " + msg)
     sys.exit(1)
+
+
+def image_of(value):
+    """The image a variable substitution falls back to."""
+    match = DEFAULT.match(value)
+    return match.group(1) if match else value
 
 
 def main():
@@ -28,19 +41,19 @@ def main():
     lines = open(path, encoding="utf-8").read().splitlines()
 
     name = None
-    network = None
     for line in lines:
         s = line.strip()
         if not s or s.startswith("#"):
             continue
         if not line[0].isspace() and s.startswith("name:"):
             name = s.split(":", 1)[1].strip()
-        if s.startswith("network_mode:"):
-            network = s.split(":", 1)[1].strip()
 
     if name != want:
         fail("project name must be %s, found %s" % (want, name))
-    if network != "none":
+
+    networks = [line.strip().split(":", 1)[1].strip() for line in lines
+                if line.strip().startswith("network_mode:")]
+    if not networks or any(value != "none" for value in networks):
         fail("network_mode must be none")
 
     section = None
@@ -57,9 +70,9 @@ def main():
         if "docker.sock" in s:
             fail("the docker socket is not allowed")
         if s.startswith("image:"):
-            image = s.split(":", 1)[1].strip().strip("'\"")
-            if not image.startswith(want + ":"):
-                fail("image must start with %s:, found %s" % (want, image))
+            image = image_of(s.split(":", 1)[1].strip().strip("'\""))
+            if not IMAGE.match(image):
+                fail("image must be a toolbox stage, found %s" % image)
         if section and s.startswith("- "):
             entry = s[2:].strip().strip("'\"")
             if section == "volumes":
@@ -76,7 +89,7 @@ def main():
         if indent <= 2:
             section = None
 
-    print("container %s: name, network, mounts, ports ok" % want)
+    print("container %s: name, network, images, mounts, ports ok" % want)
     return 0
 
 

@@ -193,6 +193,8 @@ module w_top #(
         end
     endfunction
 
+    reg [15:0] d_count, d_j;
+
     function [7:0] dhdr_byte(input [1:0] n);
         begin
             case (n)
@@ -238,7 +240,6 @@ module w_top #(
     reg [31:0] d_crc;
     reg [3:0]  arg_n;
     reg [31:0] arg;
-    reg [15:0] d_count, d_j;
     reg [3:0]  d_byte;
     reg [1:0]  d_wait, d_hdr;
     reg        d_loaded;

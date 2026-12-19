@@ -88,22 +88,24 @@ so two labs compare without sharing a build.
 
 ## Containers
 
-A topic that needs a pre-built environment keeps it in its own `container/`
+A topic that needs an isolated local environment keeps it in its own `container/`
 directory, one compose project per topic.
 
 ```
 labs/<lab>/<topic>/container/compose.yaml
 ```
 
-The project name is `<lab>-<topic>` and every image carries the same prefix. The
-network is `none`, the topic directory is mounted read only, and build output
-lives in a named volume. A container does not mount another topic, the docker
-socket, or a host path outside its own directory. A port, when a topic needs
-one, binds to `127.0.0.1` on a port that topic owns.
+Every service runs a stage of the toolbox image, `ghcr.io/ssccsorg/osless/toolbox:<stage>`,
+so there is no image per topic. `OSLESS_IMAGE` names a locally built stage when
+the toolbox itself changes. The project name is `<lab>-<topic>`. The network is
+`none`, the topic directory is mounted read only, and build output lives in a
+named volume. A container does not mount another topic, the docker socket, or a
+host path outside its own directory. A port, when a topic needs one, binds to
+`127.0.0.1` on a port that topic owns.
 
-`tools/check_container.py` in the topic fails the lint step on any of those
-rules, so widening the boundary is a build failure rather than a review
-question.
+The checker `tools/container/check.py` fails the lint step on any of those rules,
+so widening the boundary is a build failure rather than a review question. A
+topic copies it beside its code and cites the commit it came from.
 
 ## CI cells
 
@@ -112,13 +114,15 @@ cell is an entry for a GitHub Actions matrix, and `.github/tools/matrix.py`
 joins the cells from every topic and selects the ones a change touched.
 
 ```json
-{"cells": [{"id": "gate", "runner": "ubuntu-latest", "image": "topic", "target": "lint test", "scope": "software"}]}
+{"cells": [{"id": "gate", "runner": "ubuntu-latest", "image": "cad", "target": "lint test", "scope": "software"}]}
 ```
 
-`image` is `topic` for the topic's own container, or a stage of the toolbox image:
-`core`, `cad`, `riscv`, `rust`, or `toolbox`. `scope` is `software`, which CI runs, or `hardware`,
-which stays in the map for a bench. `platform` defaults to `linux/amd64`, and
-`device` and `transport` name the part a cell builds or drives.
+`image` is a stage of the toolbox image: `core`, `cad`, `riscv`, `rust`, or
+`toolbox`. CI builds the stage from this tree, so a change under `tools/` is
+verified as it stands, and the published stage is its cache. `scope` is
+`software`, which CI runs, or `hardware`, which stays in the map for a bench.
+`platform` defaults to `linux/amd64`, and `device` and `transport` name the part
+a cell builds or drives.
 
 A change under a topic's directory selects that topic; a change under `tools/`,
 `libs/`, or `.github/` selects every topic. A topic with a `ci.json` leaves the

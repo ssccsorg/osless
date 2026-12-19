@@ -27,6 +27,7 @@ tools/<capability>/<part>/
 | [toolchain/riscv](toolchain/riscv/README.md) | resolves the RISC-V compiler, Spike, and pk |
 | [openroad/orfs](openroad/orfs/README.md) | runs the ORFS standard cell flow |
 | [compose](compose/README.md) | plans a scenario against the unit tree |
+| [container](container/README.md) | checks a topic's compose against the isolation rules |
 | [Dockerfile](Dockerfile), [run.sh](run.sh) | builds and runs the toolbox image |
 
 ## Copy and cite
@@ -107,16 +108,23 @@ reaches every lab at once.
 
 One image with the toolset a bare-metal experiment needs: the compilers, the emulators, the
 flashers, and the host utilities. A developer starts a container and the bench is already
-provisioned.
+provisioned. The image is published, so a lab composes on a stage instead of building a toolchain
+of its own.
 
-Build:
+Pull:
+
+    docker pull ghcr.io/ssccsorg/osless/toolbox:cad
+
+Build locally from a change to `Dockerfile`:
 
     docker build -t osless/toolbox .
     docker build -t osless/toolbox:cad --target cad .
 
-The stages are `core`, `cad`, `riscv`, `rust`, and `toolbox` (the default). A `ci.json` cell that
-names an image other than `topic` names one of them, so a cell builds only the layers its bench
-reads.
+The stages are `core`, `cad`, `riscv`, `rust`, and `toolbox` (the default). Each is published as
+`ghcr.io/ssccsorg/osless/toolbox:<stage>`, and `latest` is `toolbox`. The publish workflow
+(`.github/workflows/images.yml`) builds them for linux/amd64 and writes inline cache metadata, so
+the published image is also the build cache. A `ci.json` cell names a stage, so a cell builds only
+the layers its bench reads.
 
 Probe:
 
@@ -193,15 +201,15 @@ from the gate, and `ci.json` selects the image stage for each build cell.
 - Every stage was built on linux/arm64 and probed inside the container: the apt layer, OSS CAD
   Suite, the newlib RISC-V bench, the bare-metal Rust targets, `espflash 4.7.0`, `probe-rs 0.32.0`,
   `adafruit-nrfutil 0.5.3.post16`, and the Xtensa GCC that `tools/toolchain/esp32-s3` finds from a
-  shell that never sourced `export-esp.sh`. The image has not been built for linux/amd64 here.
+  shell that never sourced `export-esp.sh`. The published image is built for linux/amd64 by the
+  publish workflow.
 - `libudev-dev`, `libusb-1.0-0-dev`, and `libssl-dev` are present because the flashers link
   against them on Linux.
 - The first build downloads the Rust toolchain, the Xtensa toolchain, and the crates, so it is slow
   once and cached after.
-- The image carries OSS CAD Suite's Verilator, which reads IEEE 1800-2023 declaration order. A lab
-  written against an older Verilator stops on `USEBEFOREDECL`: `make sim` in
-  `labs/metasmile/execution-witness` fails here and passes in that topic's own image, while
-  `make synth` runs here.
+- The image carries OSS CAD Suite's Verilator, which reads IEEE 1800-2023 declaration order. The
+  execution-witness RTL declares `d_count` above the function that reads it, so the lab runs on the
+  same Verilator as every other stage.
 - `uhubctl` switches a hub port, which needs `sudo -n` inside the container and a hub that can
   switch. A hub the host cannot switch stays unswitchable here.
 - A device path, a port, or a disk number is still forbidden inside the container. The utilities in

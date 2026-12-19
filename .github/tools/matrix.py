@@ -12,7 +12,7 @@ A cell states:
 
     id         unique in the topic
     runner     the GitHub runner label
-    image      `topic` for the topic's container, or a toolbox stage
+    image      a stage of the toolbox image: core, cad, riscv, rust, toolbox
     target     the make targets the cell runs
     scope      `software`, or `hardware` for a cell that needs a board
     platform   the build platform, default linux/amd64
@@ -32,7 +32,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 REQUIRED = ("id", "runner", "image", "target", "scope")
-IMAGES = {"topic", "core", "cad", "riscv", "rust", "toolbox"}
+IMAGES = {"core", "cad", "riscv", "rust", "toolbox"}
 SCOPES = {"software", "hardware"}
 SHARED = ("tools/", "libs/", ".github/")
 KEEP = ("id", "runner", "image", "target", "scope", "platform", "device", "transport")
@@ -100,14 +100,6 @@ def main():
             held.append(cell)
 
     matrix = {"include": held}
-    # One cell per image writes the build cache. Two cells building the same target would export
-    # the same layers twice, and the second export cannot improve on the first.
-    written = set()
-    for cell in held:
-        if cell["image"] == "topic" or cell["image"] in written:
-            continue
-        written.add(cell["image"])
-        cell["cache_to"] = "true"
 
     if args.json:
         json.dump(matrix, sys.stdout, separators=(",", ":"))

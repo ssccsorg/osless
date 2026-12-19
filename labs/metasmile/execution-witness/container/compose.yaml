@@ -1,13 +1,11 @@
-# One compose project per topic. The name carries the lab and the topic, the
-# network is off, and the only host path is this topic's own directory.
+# One compose project per topic. The image is the published cad stage of the
+# toolbox, the network is off, and the only host path is this topic's own
+# directory. Set OSLESS_IMAGE to a locally built stage to run against a change.
 name: metasmile-execution-witness
 
 services:
   gate:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    image: metasmile-execution-witness:local
+    image: ${OSLESS_IMAGE:-ghcr.io/ssccsorg/osless/toolbox:cad}
     working_dir: /work
     network_mode: none
     read_only: true
@@ -22,6 +20,7 @@ services:
     volumes:
       - ..:/work:ro
       - gate-build:/work/build
+    pull_policy: missing
     command: ["make", "lint", "test"]
 
 volumes:

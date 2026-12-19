@@ -4,7 +4,7 @@
       "id": "gate",
       "runner": "ubuntu-latest",
       "platform": "linux/amd64",
-      "image": "topic",
+      "image": "cad",
       "target": "lint test",
       "scope": "software"
     },
