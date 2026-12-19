@@ -2,7 +2,7 @@
 
 Exploring beyond OS abstractions.
 
-[![Gitter](https://img.shields.io/badge/Gitter-Join%20chat-2ea043?style=flat)](https://matrix.to/#/#osless:gitter.im)
+[![Gitter](https://img.shields.io/matrix/osless:gitter.im?server_fqdn=matrix.org&logo=matrix&label=Gitter)](https://matrix.to/#/#osless:gitter.im)
 
 Source for [osless.net](https://osless.net), and the repository the site describes.
 The page is the summary for a visitor. This file is the working model.
