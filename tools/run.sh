@@ -7,7 +7,7 @@
 # out and run the flasher themselves.
 set -eu
 
-image=${OSLESS_IMAGE:-osless/toolbox}
+image=${OSLESS_IMAGE:-ghcr.io/ssccsorg/osless/toolbox:latest}
 
 if [ "$#" -eq 0 ]; then
     echo "usage: run.sh <work-directory> [command ...]" >&2
