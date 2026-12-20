@@ -437,13 +437,19 @@ class Board(unittest.TestCase):
         render.validate(board, runs)
         self.assertEqual(
             manifest["projects"],
-            ["metasmile__execution-witness", "metasmile__shrincs-ecp5"],
+            [
+                "metasmile__execution-witness",
+                "metasmile__mediafact",
+                "metasmile__shrincs-ecp5",
+            ],
         )
         self.assertEqual(
             manifest["runs"],
             [
                 "metasmile__execution-witness",
                 "metasmile__execution-witness__2",
+                "metasmile__mediafact",
+                "metasmile__mediafact__2",
                 "metasmile__shrincs-ecp5",
                 "metasmile__shrincs-ecp5__2",
                 "metasmile__shrincs-ecp5__3",
