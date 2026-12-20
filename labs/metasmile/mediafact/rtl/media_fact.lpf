@@ -1,0 +1,9 @@
+# iCESugar-Pro v1.3, LFE5U-25F-6BG256C: fixture proof top.
+LOCATE COMP "clk"       SITE "P6"; IOBUF PORT "clk"       IO_TYPE=LVCMOS33; FREQUENCY PORT "clk" 25 MHZ;
+LOCATE COMP "uart_tx"   SITE "B9"; IOBUF PORT "uart_tx"   IO_TYPE=LVCMOS25;
+LOCATE COMP "led_g"     SITE "A11"; IOBUF PORT "led_g"    IO_TYPE=LVCMOS25;
+LOCATE COMP "lcd_cs_n"  SITE "T6"; IOBUF PORT "lcd_cs_n"  IO_TYPE=LVCMOS33;
+LOCATE COMP "lcd_mosi"  SITE "R5"; IOBUF PORT "lcd_mosi"  IO_TYPE=LVCMOS33;
+LOCATE COMP "lcd_dc"    SITE "R4"; IOBUF PORT "lcd_dc"    IO_TYPE=LVCMOS33;
+LOCATE COMP "lcd_sck"   SITE "R3"; IOBUF PORT "lcd_sck"   IO_TYPE=LVCMOS33;
+LOCATE COMP "lcd_rst_n" SITE "T3"; IOBUF PORT "lcd_rst_n" IO_TYPE=LVCMOS33;

@@ -1,0 +1,39 @@
+{
+  "cells": [
+    {
+      "id": "gate",
+      "runner": "ubuntu-latest",
+      "platform": "linux/amd64",
+      "image": "cad",
+      "target": "lint test",
+      "scope": "software"
+    },
+    {
+      "id": "synth",
+      "runner": "ubuntu-latest",
+      "platform": "linux/amd64",
+      "image": "cad",
+      "target": "synth",
+      "scope": "software"
+    },
+    {
+      "id": "bitstream",
+      "runner": "ubuntu-latest",
+      "platform": "linux/amd64",
+      "image": "cad",
+      "target": "bitstreams camera-bitstream",
+      "scope": "software",
+      "device": "--25k --package CABGA256 --speed 6"
+    },
+    {
+      "id": "ecp5-hw",
+      "runner": "ubuntu-latest",
+      "platform": "linux/amd64",
+      "image": "cad",
+      "target": "hw-check",
+      "scope": "hardware",
+      "device": "--25k --package CABGA256 --speed 6",
+      "transport": "icelink"
+    }
+  ]
+}
