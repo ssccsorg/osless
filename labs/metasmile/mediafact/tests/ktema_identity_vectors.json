@@ -1,0 +1,40 @@
+{
+  "format": "ktema-identity-vectors/0.1",
+  "derivation": "content_id",
+  "implementation": "nex-fih",
+  "source": "https://github.com/ssccsorg/nexus",
+  "revision": "332b2fed7caf7c4a25640d72fb1e3e1dcac77c5a",
+  "rule": "SHA-256 over the content hash, the entity as a u16 little endian, the origin bytes, and the creator bytes, in that order, encoded most significant first in base 11172 into 20 coordinates, each rendered as three base-36 digits. from_label is content_id(0, \"label\", \"fixture\", SHA-256(label)).",
+  "vectors": [
+    {
+      "name": "fact",
+      "input": {
+        "payload_utf8": "k",
+        "payload_sha256": "8254c329a92850f6d539dd376f4816ee2764517da5e0235514af433164480d7a",
+        "entity": 0,
+        "origin": "ktema",
+        "creator": "ktema"
+      },
+      "identifier": "0013ez4oq07f3ho6ox2vw3yp8dw07v1ni44q7g506c4hz81c6eb22d2ac6ex"
+    },
+    {
+      "name": "origin",
+      "input": {
+        "payload_utf8": "k",
+        "payload_sha256": "8254c329a92850f6d539dd376f4816ee2764517da5e0235514af433164480d7a",
+        "entity": 0,
+        "origin": "ktema-2",
+        "creator": "ktema"
+      },
+      "identifier": "0007uo1t718p5ff8dm1go5dy5g908n78s25a8kf1qv5731pw05w0xt43n6k8"
+    },
+    {
+      "name": "label",
+      "input": {
+        "label": "verify/0cdab34/host/shape/2026-11-28T20:11:11Z"
+      },
+      "identifier": "0011k47af7th5k730f6jy59939d0xg3wm6gv64y5ol3b67cb6zk2oa23177m"
+    }
+  ],
+  "note": "The label vector is the identifier of the shape record deposited at 0cdab34, so it names a record the corpus holds rather than a value made for this document."
+}
